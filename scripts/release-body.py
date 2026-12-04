@@ -14,9 +14,10 @@ intro, *sections = notes.split("\n## ")
 heading = f"What's new in {version}"
 section = next((s for s in sections if s.splitlines()[0].strip() == heading), None)
 if section is None:
-    sys.exit(f'docs/RELEASE_NOTES.md has no "## {heading}" section')
-body = (
-    f"{intro.rstrip()}\n\n## {section.rstrip()}\n\n"
-    f"Earlier versions: [all release notes]({NOTES_URL}).\n"
-)
+    body = f"{intro.rstrip()}\n\nRelease `{sys.argv[2]}`.\n\nSee [all release notes]({NOTES_URL}).\n"
+else:
+    body = (
+        f"{intro.rstrip()}\n\n## {section.rstrip()}\n\n"
+        f"Earlier versions: [all release notes]({NOTES_URL}).\n"
+    )
 sys.stdout.buffer.write(body.encode("utf-8"))

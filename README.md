@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/brand/png/app-icon-256.png" width="120" alt="Nexus">
+  <img src="assets/brand/png/ndm-banner.png" width="540" alt="NDM — Nexus Download Manager">
 </p>
 
-<h1 align="center">Nexus</h1>
+<h1 align="center">Nexus Download Manager</h1>
 
 <p align="center">
   <b>One beam. Many rays.</b><br>
-  The fast, beautiful, open-source download manager for Windows, macOS and Linux.
+  The fast, beautiful, open-source download manager for Windows, macOS, Linux, and Android.
 </p>
 
 <p align="center">
@@ -70,6 +70,8 @@ Grab the file for your system from the **[latest release](https://github.com/sha
 | System | File |
 |---|---|
 | **Windows** 10 / 11 | `Nexus_<version>_x64-setup.exe` — recommended, no admin rights needed<br>`…_x64_en-US.msi` for all users · `…-windows-x64-portable.zip` for USB sticks |
+| **Android** 7.0+ (ARM64) | `Nexus_<version>_android-arm64.apk` — recommended for modern phones |
+| **Android** 7.0+ (32-bit ARM) | `Nexus_<version>_android-armv7.apk` |
 | **macOS** 11+ Apple Silicon | `Nexus_<version>_aarch64.dmg` |
 | **macOS** 11+ Intel | `Nexus_<version>_x64.dmg` |
 | **Ubuntu / Debian / Mint** | `Nexus_<version>_amd64.deb` |

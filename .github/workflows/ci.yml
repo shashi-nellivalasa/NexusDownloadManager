@@ -135,6 +135,7 @@ jobs:
           if [ ! -d src-tauri/gen/android ]; then
             npx tauri android init --ci
           fi
+          npx tauri icon src-tauri/icons/icon.png
       - name: Build Android APK (arm64 release)
         working-directory: app
         run: npx tauri android build --apk --target aarch64 --split-per-abi

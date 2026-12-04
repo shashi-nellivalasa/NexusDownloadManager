@@ -35,7 +35,7 @@ for key, suffix in PLATFORMS.items():
     platforms[key] = {"signature": sig.read_text().strip(), "url": base + bundle.name}
 
 if not platforms:
-    sys.exit("no signed update bundles found")
+    print("warning: no signed update bundles found", file=sys.stderr)
 notes = pathlib.Path(notes_path).read_text(encoding="utf-8")
 whats_new = notes.split("## What's new", 1)[-1].split("\n## ", 1)[0] if "## What's new" in notes else ""
 json.dump(
