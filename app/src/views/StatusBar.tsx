@@ -42,7 +42,7 @@ export function StatusBar() {
     const load = () => {
       void api.freeSpace(dir).then(setFree, () => setFree(null));
       void api.nextScheduleRuns().then(setNext, () => setNext([]));
-      if (compact) void api.integrationStatus().then((s) => setIntegrationOk(!!s.extensionConnected || s.browsers.some((b) => b.registered)), () => setIntegrationOk(null));
+      if (compact) void api.integrationStatus().then((s) => setIntegrationOk(s.supported === false ? null : !!s.extensionConnected || (s.browsers ?? []).some((b) => b.registered)), () => setIntegrationOk(null));
     };
     load();
     const timer = window.setInterval(load, 60_000);

@@ -377,3 +377,30 @@
 .whatsnew__star { display: flex; align-items: flex-start; gap: 8px; margin: 6px 2px 0; padding-top: 14px; border-top: 1px solid var(--divider); }
 .whatsnew__star .icon { flex: none; margin-top: 1px; }
 .about__star { font-size: 12.5px; }
+
+@media (max-width: 768px) {
+  .settings { flex-direction: column; }
+  .snav { width: 100%; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding: 8px 10px; border-bottom: 1px solid var(--divider); scrollbar-width: none; }
+  .snav::-webkit-scrollbar { display: none; }
+  .snav .grp, .snav__none { display: none; }
+  .snav .side-item { width: auto; flex: none; white-space: nowrap; }
+  .scontent { border-inline-start: 0; }
+  .sbody { padding: 16px; }
+  .srow { flex-wrap: wrap; gap: 10px; padding: 10px 12px; }
+  .srow > .input, .srow > label.input, .srow > .textarea, .srow .withbtn { width: 100%; }
+  .twocol { grid-template-columns: 1fr; }
+  .sched { grid-template-columns: 1fr; }
+  .sched__list { flex-direction: row; overflow-x: auto; max-height: 76px; }
+  .sched__pane { border-inline-start: 0; border-top: 1px solid var(--divider); }
+  .frow { grid-template-columns: 1fr; gap: 6px; }
+  .after { grid-template-columns: repeat(2, 1fr); }
+  .kp { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kp > div + div { border-inline-start: 0; padding-inline-start: 0; }
+  .onboard__steps { padding: 14px 16px 0; }
+  .onboard__body { padding: 14px 16px 10px; }
+  .onboard__hero { padding: 20px 8px 8px; }
+  .onboard__hero h1 { font-size: 26px; }
+  .themes--onboard { flex-wrap: wrap; }
+  .themes--onboard .tcard { min-width: 110px; }
+  .onboard__star { flex-wrap: wrap; }
+}

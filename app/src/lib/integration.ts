@@ -6,6 +6,7 @@ import type { IntegrationStatus } from "./api";
  * another Nexus copy (its row says "Needs repair") — also while another browser is connected.
  */
 export function needsRepair(status: IntegrationStatus | null): boolean {
+  if (status?.supported === false) return false;
   if (!status?.extensionConnected || status.extensionOutdated) return true;
-  return status.browsers.some((b) => b.installed && b.supported !== false && !(b.registered && b.pointsToThisHost));
+  return (status.browsers ?? []).some((b) => b.installed && b.supported !== false && !(b.registered && b.pointsToThisHost));
 }

@@ -375,11 +375,12 @@ export interface UpdateInfo {
 }
 
 export interface IntegrationStatus {
+  supported?: boolean;
   hostPath?: string | null;
   hostExists?: boolean;
   extensionId?: string;
   firefoxExtensionId?: string;
-  browsers: BrowserIntegration[];
+  browsers?: BrowserIntegration[];
   extensionConnected?: boolean;
   lastSeen?: number | null;
   /** Version the extension reported; older than `appVersion` = the browser runs old files. */

@@ -67,8 +67,9 @@ export function useExtensionStatus(intervalMs = 2000) {
   return { status, connected: !!status?.extensionConnected };
 }
 
-function pickDefault(browsers: BrowserIntegration[]): string {
-  const installed = ORDER.filter((id) => browsers.some((b) => b.browser === id && b.installed && b.supported !== false));
+function pickDefault(browsers?: BrowserIntegration[]): string {
+  const list = browsers ?? [];
+  const installed = ORDER.filter((id) => list.some((b) => b.browser === id && b.installed && b.supported !== false));
   return installed[0] ?? "chrome";
 }
 
@@ -95,6 +96,18 @@ export function BrowserConnect({ status, connected, hideOwnStatus }: { status: I
   useEffect(() => {
     if (byHand) void api.extensionFolder(firefox).then(setFolder, () => setFolder(null));
   }, [firefox, byHand]);
+
+  if (status?.supported === false) {
+    return (
+      <div className="bstatus">
+        <Icon name="browser" size={16} />
+        <div>
+          <b>{t("Desktop browsers only")}</b>
+          <div className="bstatus__sub">{t("Browser extension integration is available on desktop. On mobile, tap + Add URL or paste any link to download.")}</div>
+        </div>
+      </div>
+    );
+  }
   // A Nexus extension someone loaded by hand earlier ("Load unpacked"): the store version
   // updates by itself, but the browser won't add it while the old one is still installed.
   const manual = !firefox && !byHand && status?.extensionInstallType === "development";
@@ -419,7 +432,7 @@ export function ConnectBanner({ onOpen }: { onOpen: () => void }) {
   });
   const onboarded = useApp((st) => st.settings?.onboardingDone ?? true);
   const outdated = !!outdatedKey && outdatedDismissed !== outdatedKey;
-  const show = outdated || (onboarded && !!status && !status.lastSeen && !dismissed);
+  const show = status?.supported !== false && (outdated || (onboarded && !!status && !status.lastSeen && !dismissed));
   const dismiss = () => {
     if (outdated) {
       setOutdatedDismissed(outdatedKey);

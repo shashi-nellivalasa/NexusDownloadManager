@@ -350,3 +350,14 @@
 .complete__path.is-draggable:hover .complete__grip { opacity: 0.9; }
 .complete__tools { display: flex; align-items: center; gap: 4px; margin: -8px 22px 12px; }
 .complete__tools .btn { color: var(--text-secondary); }
+
+@media (max-width: 768px) {
+  .capture .row-save, .torrent .row-save { grid-template-columns: 1fr; }
+  .vhead { flex-direction: column; align-items: flex-start; }
+  .vthumb { width: 100%; height: 140px; }
+  .batch__head { flex-wrap: wrap; }
+  .batch__head .input { width: 100%; }
+  .batch__save { grid-template-columns: 1fr; }
+  .filecard { flex-wrap: wrap; }
+  .row2, .row3 { grid-template-columns: 1fr; }
+}

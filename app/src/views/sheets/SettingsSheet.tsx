@@ -979,9 +979,13 @@ export function useIntegration() {
 
 export function IntegrationList({ status }: { status: IntegrationStatus | null }) {
   if (!status) return <p className="hint">{t("Checking…")}</p>;
+  const browsers = status.browsers ?? [];
+  if (status.supported === false || browsers.length === 0) {
+    return <p className="hint">{t("Browser extension integration is available on desktop only.")}</p>;
+  }
   return (
     <div className="card">
-      {status.browsers.map((b) => {
+      {browsers.map((b) => {
         const ok = b.registered && b.pointsToThisHost;
         // A Flatpak or Snap browser is sandboxed: it can't start Nexus's helper at all (#170).
         if (b.installed && b.supported === false) {
@@ -1019,6 +1023,20 @@ export function IntegrationList({ status }: { status: IntegrationStatus | null }
 function BrowserIntegration() {
   const { status, busy, repair } = useIntegration();
   const live = useExtensionStatus();
+  if (status?.supported === false) {
+    return (
+      <>
+        <p className="lead">{t("Browser extension integration is available on desktop browsers (Windows, macOS, Linux).")}</p>
+        <div className="banner">
+          <Icon name="browser" size={18} />
+          <div>
+            <b>{t("Mobile mode")}</b>
+            <div className="t-small">{t("On Android, tap + Add URL or paste any link to download files, videos, or torrents.")}</div>
+          </div>
+        </div>
+      </>
+    );
+  }
   return (
     <>
       <p className="lead">{t("The Nexus extension hands downloads and videos to this app through a native messaging host.")}</p>

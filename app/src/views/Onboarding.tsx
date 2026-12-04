@@ -11,12 +11,15 @@ import { pickFolder } from "../lib/win";
 import { BrowserConnect, useExtensionStatus } from "./BrowserConnect";
 import { keyLabel } from "../lib/platform";
 
-const STEPS = ["Welcome", "Browser", "Preferences", "Done"];
+const isMobile = typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const STEPS = isMobile ? ["Welcome", "Preferences", "Done"] : ["Welcome", "Browser", "Preferences", "Done"];
 
 /** First-run guide (settings.onboardingDone === false). */
 export function Onboarding() {
   const done = useApp((s) => s.settings?.onboardingDone ?? true);
   const [step, setStep] = useState(0);
+  const lastStep = STEPS.length - 1;
+  const current = STEPS[step] ?? "Done";
   const finish = () => void patchSettings({ onboardingDone: true });
   return (
     <Modal open={!done} onClose={finish} width={720} height={660} variant="sheet" className="onboard">
@@ -27,27 +30,27 @@ export function Onboarding() {
       </div>
       <div className="onboard__body">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={step} className="onboard__page" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}>
-            {step === 0 && <Welcome />}
-            {step === 1 && <Browser />}
-            {step === 2 && <Preferences />}
-            {step === 3 && <Ready />}
+          <motion.div key={current} className="onboard__page" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}>
+            {current === "Welcome" && <Welcome />}
+            {current === "Browser" && <Browser />}
+            {current === "Preferences" && <Preferences />}
+            {current === "Done" && <Ready />}
           </motion.div>
         </AnimatePresence>
       </div>
       <footer className="dialog__footer">
-        {step > 0 && step < 3 && (
+        {step > 0 && step < lastStep && (
           <button type="button" className="btn btn--ghost" onClick={() => setStep(step - 1)}>
             {t("Back")}
           </button>
         )}
         <span className="spacer" />
-        {step < 3 && (
+        {step < lastStep && (
           <button type="button" className="btn btn--ghost" onClick={finish}>
             {t("Skip")}
           </button>
         )}
-        {step < 3 ? (
+        {step < lastStep ? (
           <button type="button" className="btn btn--primary" onClick={() => setStep(step + 1)} data-autofocus>
             {step === 0 ? t("Get started") : t("Continue")}
           </button>

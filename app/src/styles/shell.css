@@ -258,11 +258,15 @@ button.input:focus-visible { box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3p
 /* ---- main window shape ------------------------------------------------------
    The main window is undecorated and transparent: it paints its own rounded shell
    (square again when maximized or fullscreen, like native windows). */
-:root { --win-radius: 12px; }
+:root { --win-radius: 12px; --safe-top: 0px; --safe-bottom: 0px; }
 :root[data-os="windows"] { --win-radius: 8px; }
 :root[data-os="mac"] { --win-radius: 11px; }
 :root[data-os="android"],
-html[data-mobile="true"] { --win-radius: 0px; }
+html[data-mobile="true"] {
+  --win-radius: 0px;
+  --safe-top: max(env(safe-area-inset-top, 0px), 34px);
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+}
 html[data-window="main"],
 html[data-window="main"] body { background: transparent; }
 html[data-mobile="true"][data-window="main"],
@@ -285,10 +289,6 @@ html[data-window="main"] .modal-scrim { border-radius: var(--win-radius); }
 html[data-window="main"][data-maximized] { --win-radius: 0px; }
 
 /* ---- mobile single-webview overlays & safe areas ---------------------------------- */
-html[data-mobile="true"] .win {
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-}
 html[data-mobile="true"] .caption { display: none; }
 .mobile-overlay {
   position: fixed;
@@ -297,14 +297,38 @@ html[data-mobile="true"] .caption { display: none; }
   display: flex;
   align-items: stretch;
   justify-content: stretch;
-  background: rgb(0 0 0 / 0.55);
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface-base);
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
 }
 .mobile-overlay > .wframe {
+  position: relative;
   width: 100%;
   height: 100%;
   border-radius: 0;
+}
+
+@media (max-width: 768px) {
+  .modal-scrim {
+    padding: calc(var(--safe-top) + 10px) 10px calc(var(--safe-bottom) + 10px);
+  }
+  .modal {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+  .modal--sheet {
+    height: 100% !important;
+  }
+  .toast-stack {
+    inset-inline-start: 12px;
+    inset-inline-end: 12px;
+    bottom: calc(var(--safe-bottom) + 40px);
+    justify-items: stretch;
+  }
+  .toast {
+    width: auto;
+  }
 }
 
 /* ---- right-to-left (Arabic) ------------------------------------------------------- */

@@ -350,6 +350,8 @@
 @media (max-width: 768px) {
   .mobile-nav-btn { display: inline-grid; }
   .sidebar {
+    top: var(--safe-top);
+    bottom: var(--safe-bottom);
     transform: translateX(-110%);
     transition: transform var(--dur-normal, 180ms) var(--ease-out, ease-out);
     z-index: 40;
@@ -367,16 +369,43 @@
   }
   .sheet {
     inset: 0;
+    top: var(--safe-top);
+    bottom: var(--safe-bottom);
     border-radius: 0;
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+    padding: 6px 10px 8px;
+    gap: 6px;
   }
   .toolbar__tools {
-    gap: 8px 2px;
+    height: auto;
+    padding: 2px 0;
+    margin-inline-start: 0;
+    gap: 4px 2px;
+    flex: 1 1 auto;
+  }
+  .toolbar .spacer {
+    display: none;
   }
   .toolbar .search {
-    max-width: 150px;
+    order: 10;
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: none;
+    margin-inline-end: 0;
   }
   .toolbar .kbd {
     display: none;
+  }
+  .titlerow {
+    padding: 8px 12px 6px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .titlerow h1 {
+    font-size: 17px;
   }
   .pane__speed {
     grid-template-columns: 1fr;

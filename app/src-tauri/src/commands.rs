@@ -816,7 +816,17 @@ pub async fn integration_status(core: State<'_, Core>) -> CmdResult<serde_json::
     }
     #[cfg(any(target_os = "android", target_os = "ios"))]
     {
-        Ok(with_extension_state(serde_json::json!({ "supported": false }), &core))
+        Ok(with_extension_state(
+            serde_json::json!({
+                "supported": false,
+                "browsers": [],
+                "hostPath": "",
+                "hostExists": false,
+                "extensionDir": null,
+                "needsManualReload": false
+            }),
+            &core,
+        ))
     }
 }
 

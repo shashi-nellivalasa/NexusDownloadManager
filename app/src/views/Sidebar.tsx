@@ -273,6 +273,7 @@ function SideFooter() {
     const timer = window.setInterval(load, 30_000);
     return () => window.clearInterval(timer);
   }, []);
+  const supported = status?.supported !== false;
   const ok = !!status?.extensionConnected;
   // Set up before but quiet now: the browser is closed (the extension says hello on browser
   // start and every few minutes while it runs). Not a warning: it connects when the browser opens.
@@ -280,19 +281,23 @@ function SideFooter() {
   const resolved = document.documentElement.dataset.theme;
   return (
     <div className="side-foot">
-      <button
-        type="button"
-        className="side-foot__status"
-        onClick={() => useUi.getState().openSheet({ kind: "settings", section: "browser" })}
-        data-tip={ok ? t("The browser extension is connected") : closed ? t("Nexus connects when your browser is open") : t("Set up browser integration")}
-      >
-        <Icon name="browser" size={15} />
-        <span className="ellipsis">
-          {tr("Browser {status}", {
-            status: <span className={ok ? "text-success" : closed ? "text-tertiary" : "text-warning"}>{status ? (ok ? t("connected") : closed ? t("closed") : t("not connected")) : "…"}</span>,
-          })}
-        </span>
-      </button>
+      {supported ? (
+        <button
+          type="button"
+          className="side-foot__status"
+          onClick={() => useUi.getState().openSheet({ kind: "settings", section: "browser" })}
+          data-tip={ok ? t("The browser extension is connected") : closed ? t("Nexus connects when your browser is open") : t("Set up browser integration")}
+        >
+          <Icon name="browser" size={15} />
+          <span className="ellipsis">
+            {tr("Browser {status}", {
+              status: <span className={ok ? "text-success" : closed ? "text-tertiary" : "text-warning"}>{status ? (ok ? t("connected") : closed ? t("closed") : t("not connected")) : "…"}</span>,
+            })}
+          </span>
+        </button>
+      ) : (
+        <span className="spacer" />
+      )}
       <button
         type="button"
         className="tb-btn"
