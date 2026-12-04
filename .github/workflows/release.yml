@@ -16,6 +16,7 @@ jobs:
       matrix: ${{ steps.parse.outputs.matrix }}
       has_desktop: ${{ steps.parse.outputs.has_desktop }}
       android: ${{ steps.parse.outputs.android }}
+      tag: ${{ steps.parse.outputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,9 +31,15 @@ jobs:
           ]' "$cfg")
           has_desktop=$(jq -r '(.windows or .ubuntu or .macos)' "$cfg")
           android=$(jq -r '.android // false' "$cfg")
+          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            tag="${{ github.ref_name }}"
+          else
+            tag="v$(jq -r '.version' app/src-tauri/tauri.conf.json)"
+          fi
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "has_desktop=$has_desktop" >> "$GITHUB_OUTPUT"
           echo "android=$android" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
   build:
     name: Build ${{ matrix.name }}
@@ -227,8 +234,8 @@ jobs:
 
   publish:
     name: Publish GitHub release
-    needs: [build, android]
-    if: always() && startsWith(github.ref, 'refs/tags/v') && (needs.build.result == 'success' || needs.build.result == 'skipped') && (needs.android.result == 'success' || needs.android.result == 'skipped') && (needs.build.result == 'success' || needs.android.result == 'success')
+    needs: [config, build, android]
+    if: always() && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && (needs.build.result == 'success' || needs.build.result == 'skipped') && (needs.android.result == 'success' || needs.android.result == 'skipped') && (needs.build.result == 'success' || needs.android.result == 'success')
     runs-on: ubuntu-latest
     env:
       # Where the in-app updater downloads its bundles from. Publishing there needs the
@@ -251,19 +258,20 @@ jobs:
       - name: Collect installers and checksums
         env:
           UPDATES_TOKEN: ${{ secrets.UPDATES_TOKEN }}
+          RELEASE_TAG: ${{ needs.config.outputs.tag }}
         run: |
           mkdir -p out
           find artifacts -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.dmg' -o -name '*.deb' \
             -o -name '*.rpm' -o -name '*.AppImage' -o -name '*.zip' -o -name '*.app.tar.gz' -o -name '*.apk' \) -exec cp {} out/ \;
           # Manifest for the in-app updater (signatures come from the .sig files).
           if [ -n "$UPDATES_TOKEN" ]; then
-            export UPDATE_BASE_URL="https://github.com/${UPDATES_REPO}/releases/download/${GITHUB_REF_NAME}/"
+            export UPDATE_BASE_URL="https://github.com/${UPDATES_REPO}/releases/download/${RELEASE_TAG}/"
           else
             echo "::warning::No UPDATES_TOKEN secret: latest.json points at this release's own files."
           fi
-          python3 scripts/make-latest-json.py artifacts "${GITHUB_REF_NAME}" docs/RELEASE_NOTES.md > latest.json
+          python3 scripts/make-latest-json.py artifacts "${RELEASE_TAG}" docs/RELEASE_NOTES.md > latest.json
           # The release page: only this version's notes, not every earlier one above the files.
-          python3 scripts/release-body.py docs/RELEASE_NOTES.md "${GITHUB_REF_NAME}" > release-body.md
+          python3 scripts/release-body.py docs/RELEASE_NOTES.md "${RELEASE_TAG}" > release-body.md
           cat latest.json
           cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
           if [ "$(jq '.platforms | length' ../latest.json)" -gt 0 ]; then
@@ -280,19 +288,21 @@ jobs:
       - name: Publish the update bundles
         env:
           GH_TOKEN: ${{ secrets.UPDATES_TOKEN }}
+          RELEASE_TAG: ${{ needs.config.outputs.tag }}
         run: |
           [ -n "$GH_TOKEN" ] || exit 0
           [ -f out/latest.json ] || exit 0
           files=$(jq -r '.platforms[].url | sub(".*/"; "out/")' out/latest.json)
-          gh release view "$GITHUB_REF_NAME" --repo "$UPDATES_REPO" > /dev/null 2>&1 \
-            || gh release create "$GITHUB_REF_NAME" --repo "$UPDATES_REPO" --target main --title "$GITHUB_REF_NAME" --notes ""
-          gh release upload "$GITHUB_REF_NAME" $files --repo "$UPDATES_REPO" --clobber
+          gh release view "$RELEASE_TAG" --repo "$UPDATES_REPO" > /dev/null 2>&1 \
+            || gh release create "$RELEASE_TAG" --repo "$UPDATES_REPO" --target main --title "$RELEASE_TAG" --notes ""
+          gh release upload "$RELEASE_TAG" $files --repo "$UPDATES_REPO" --clobber
           for url in $(jq -r '.platforms[].url' out/latest.json); do
             curl -fsSIL -o /dev/null "$url" || { echo "::error::$url doesn't answer"; exit 1; }
           done
       - name: Create release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
+          tag_name: ${{ needs.config.outputs.tag }}
           files: out/*
           body_path: release-body.md
           fail_on_unmatched_files: true
