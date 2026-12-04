@@ -2,8 +2,13 @@ name: Release builds
 
 on:
   push:
+    branches: [main]
     tags: ["v*"]
   workflow_dispatch:
+
+concurrency:
+  group: release-builds
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -235,7 +240,7 @@ jobs:
   publish:
     name: Publish GitHub release
     needs: [config, build, android]
-    if: always() && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && (needs.build.result == 'success' || needs.build.result == 'skipped') && (needs.android.result == 'success' || needs.android.result == 'skipped') && (needs.build.result == 'success' || needs.android.result == 'success')
+    if: always() && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && (needs.build.result == 'success' || needs.build.result == 'skipped') && (needs.android.result == 'success' || needs.android.result == 'skipped') && (needs.build.result == 'success' || needs.android.result == 'success')
     runs-on: ubuntu-latest
     env:
       # Where the in-app updater downloads its bundles from. Publishing there needs the
