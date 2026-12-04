@@ -470,7 +470,7 @@ mod tests {
         // The same string nexus_core::ipc's test expects.
         assert_eq!(
             health_proof("0123456789abcdef0123456789abcdef", "00ff"),
-            "5676cfddd7e1b564e6a4853e0942105cf0290fa105d1ab6fa5b3c01efdc08b5a"
+            "70563b2979e31944e7b694b8c08a04b5bd6991f0ad5ffdccf920b1e84f7120b2"
         );
         let a = new_challenge().unwrap();
         assert_eq!(a.len(), 64);
