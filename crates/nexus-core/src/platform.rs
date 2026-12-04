@@ -291,6 +291,21 @@ mod imp {
     }
 }
 
+#[cfg(not(any(windows, target_os = "linux", target_os = "macos")))]
+mod imp {
+    use super::*;
+
+    pub fn power(_action: PowerAction) -> PResult<()> {
+        Err(PlatformError::Unsupported)
+    }
+
+    pub fn set_keep_awake(_on: bool) {}
+
+    pub fn schedule_wake(_unix_secs: i64) -> PResult<()> {
+        Err(PlatformError::Unsupported)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     #[test]

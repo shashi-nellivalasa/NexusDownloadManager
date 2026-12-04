@@ -7,6 +7,10 @@ rust-version.workspace = true
 description = "Nexus Download Manager"
 default-run = "nexus"
 
+[lib]
+name = "nexus_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
 [[bin]]
 name = "nexus"
 path = "src/main.rs"
@@ -16,19 +20,11 @@ tauri-build = { version = "2.7", features = [] }
 
 [dependencies]
 nexus-core = { workspace = true }
-nexus-native-host = { path = "../../crates/nexus-native-host" }
 nexus-torrent = { path = "../../crates/nexus-torrent" }
-tauri = { version = "2.12", features = ["tray-icon", "image-png", "macos-private-api"] }
-tauri-plugin-single-instance = "2.5"
+tauri = { version = "2.12", features = ["image-png"] }
 tauri-plugin-notification = "2.6"
-tauri-plugin-autostart = "2.7"
 tauri-plugin-dialog = "2.8"
 tauri-plugin-opener = "2.7"
-tauri-plugin-window-state = "2.5"
-tauri-plugin-global-shortcut = "2.4"
-tauri-plugin-updater = "2"
-tauri-plugin-process = "2"
-window-vibrancy = "0.8"
 tokio = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
@@ -37,13 +33,24 @@ tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 tracing-appender = "0.2"
 url = { workspace = true }
-arboard = { version = "3.6", default-features = false }
 
 [dev-dependencies]
 tempfile = { workspace = true }
 
 [features]
 default = []
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+nexus-native-host = { path = "../../crates/nexus-native-host" }
+tauri = { version = "2.12", features = ["tray-icon", "image-png", "macos-private-api"] }
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-autostart = "2.7"
+tauri-plugin-window-state = "2.5"
+tauri-plugin-global-shortcut = "2.4"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+window-vibrancy = "0.8"
+arboard = { version = "3.6", default-features = false }
 
 [target.'cfg(any(windows, target_os = "macos"))'.dependencies]
 drag = "2"

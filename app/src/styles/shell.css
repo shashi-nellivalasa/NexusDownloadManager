@@ -261,8 +261,12 @@ button.input:focus-visible { box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3p
 :root { --win-radius: 12px; }
 :root[data-os="windows"] { --win-radius: 8px; }
 :root[data-os="mac"] { --win-radius: 11px; }
+:root[data-os="android"],
+html[data-mobile="true"] { --win-radius: 0px; }
 html[data-window="main"],
 html[data-window="main"] body { background: transparent; }
+html[data-mobile="true"][data-window="main"],
+html[data-mobile="true"][data-window="main"] body { background: var(--surface-base); }
 html[data-window="main"] .win {
   border-radius: var(--win-radius);
   isolation: isolate;
@@ -276,8 +280,32 @@ html[data-window="main"] .win::after {
   pointer-events: none;
   z-index: 2147483000;
 }
+html[data-mobile="true"] .win::after { display: none; }
 html[data-window="main"] .modal-scrim { border-radius: var(--win-radius); }
 html[data-window="main"][data-maximized] { --win-radius: 0px; }
+
+/* ---- mobile single-webview overlays & safe areas ---------------------------------- */
+html[data-mobile="true"] .win {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+html[data-mobile="true"] .caption { display: none; }
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  background: rgb(0 0 0 / 0.55);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.mobile-overlay > .wframe {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
 
 /* ---- right-to-left (Arabic) ------------------------------------------------------- */
 /* Layout mirrors through logical properties; these cover what doesn't. */

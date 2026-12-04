@@ -90,6 +90,8 @@ interface UiState extends Persisted {
   toasts: Toast[];
   searchFocus: number;
   dragOver: boolean;
+  mobileNavOpen: boolean;
+  mobileOverlays: string[];
 
   openSheet: (s: Sheet) => void;
   closeSheet: () => void;
@@ -101,6 +103,10 @@ interface UiState extends Persisted {
   setBottom: (p: Partial<Pick<Persisted, "bottomOpen" | "bottomTab" | "bottomHeight">>) => void;
   setWidth: (key: ColumnKey, w: number) => void;
   setDragOver: (v: boolean) => void;
+  toggleMobileNav: () => void;
+  closeMobileNav: () => void;
+  pushMobileOverlay: (hash: string) => void;
+  popMobileOverlay: () => void;
   dismissToast: (id: number) => void;
 }
 
@@ -116,10 +122,12 @@ export const useUi = create<UiState>((set, get) => ({
   toasts: [],
   searchFocus: 0,
   dragOver: false,
+  mobileNavOpen: false,
+  mobileOverlays: [],
 
-  openSheet: (sheet) => set({ sheet, menu: null }),
+  openSheet: (sheet) => set({ sheet, menu: null, mobileNavOpen: false }),
   closeSheet: () => set({ sheet: null, menu: null }),
-  openDialog: (dialog) => set({ dialog, menu: null }),
+  openDialog: (dialog) => set({ dialog, menu: null, mobileNavOpen: false }),
   closeDialog: () => set({ dialog: null, menu: null }),
   openMenu: (menu) => set({ menu }),
   closeMenu: () => set({ menu: null }),
@@ -133,6 +141,12 @@ export const useUi = create<UiState>((set, get) => ({
     save(persisted(get()));
   },
   setDragOver: (dragOver) => set({ dragOver }),
+  toggleMobileNav: () => set({ mobileNavOpen: !get().mobileNavOpen }),
+  closeMobileNav: () => {
+    if (get().mobileNavOpen) set({ mobileNavOpen: false });
+  },
+  pushMobileOverlay: (hash) => set({ mobileOverlays: [...get().mobileOverlays, hash], menu: null, mobileNavOpen: false }),
+  popMobileOverlay: () => set({ mobileOverlays: get().mobileOverlays.slice(0, -1), menu: null }),
   dismissToast: (id) => set({ toasts: get().toasts.filter((x) => x.id !== id) }),
 }));
 

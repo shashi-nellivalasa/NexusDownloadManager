@@ -23,7 +23,10 @@ function NavItem({ view, icon, label, extra, onContext }: { view: View; icon: Ic
       type="button"
       className="side-item"
       aria-current={current ? "true" : undefined}
-      onClick={() => useApp.getState().setView(view)}
+      onClick={() => {
+        useApp.getState().setView(view);
+        useUi.getState().closeMobileNav();
+      }}
       onContextMenu={
         onContext &&
         ((e) => {

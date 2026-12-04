@@ -1,7 +1,7 @@
 {
-  "windows": false,
+  "windows": true,
   "ubuntu": false,
   "macos": false,
-  "android": false,
+  "android": true,
   "pages": true
 }

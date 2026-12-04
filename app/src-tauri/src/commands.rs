@@ -1,5 +1,6 @@
 //! `invoke` commands exposed to the UI. Thin wrappers over `nexus_core::Core`.
 
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 use crate::windows;
 use nexus_core::events::{BatchInfo, CaptureInfo, CaptureSource, VideoCapture};
 use nexus_core::grabber::GrabberConfig;
@@ -39,7 +40,10 @@ pub async fn update_settings(
 #[tauri::command]
 pub async fn toggle_speed_limiter(core: State<'_, Core>, app: AppHandle) -> CmdResult<bool> {
     let on = core.toggle_speed_limiter().map_err(err)?;
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
     crate::tray::refresh(&app);
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    let _ = app;
     Ok(on)
 }
 
@@ -403,7 +407,7 @@ pub fn media_clear(core: State<'_, Core>) -> Vec<nexus_core::media::MediaJob> {
 /// Open (or bring forward) the Tools window: `{tab, paths?, preset?}`.
 #[tauri::command]
 pub async fn open_tools(app: AppHandle, request: serde_json::Value) -> CmdResult<()> {
-    windows::open_tools(&app, &request).map_err(err)
+    crate::open_tools_route(&app, &request)
 }
 
 /// Open a file (a Tools result). A file that's gone is an error, not a new folder.
@@ -806,14 +810,29 @@ pub async fn update_ytdlp(core: State<'_, Core>) -> CmdResult<serde_json::Value>
 
 #[tauri::command]
 pub async fn integration_status(core: State<'_, Core>) -> CmdResult<serde_json::Value> {
-    Ok(with_extension_state(crate::integration::status(), &core))
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    {
+        Ok(with_extension_state(crate::integration::status(), &core))
+    }
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    {
+        Ok(with_extension_state(serde_json::json!({ "supported": false }), &core))
+    }
 }
 
 #[tauri::command]
 pub async fn repair_integration(core: State<'_, Core>) -> CmdResult<serde_json::Value> {
-    crate::integration::register()
-        .map(|s| with_extension_state(s, &core))
-        .map_err(err)
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    {
+        crate::integration::register()
+            .map(|s| with_extension_state(s, &core))
+            .map_err(err)
+    }
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    {
+        let _ = core;
+        Err("Browser extension integration is not supported on mobile".into())
+    }
 }
 
 fn with_extension_state(mut status: serde_json::Value, core: &Core) -> serde_json::Value {
@@ -832,17 +851,41 @@ fn with_extension_state(mut status: serde_json::Value, core: &Core) -> serde_jso
 
 #[tauri::command]
 pub async fn extension_dir(app: AppHandle) -> CmdResult<Option<PathBuf>> {
-    Ok(crate::integration::extension_dir(&app))
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    {
+        Ok(crate::integration::extension_dir(&app))
+    }
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    {
+        let _ = app;
+        Ok(None)
+    }
 }
 
 #[tauri::command]
 pub async fn extension_folder(app: AppHandle, firefox: bool) -> CmdResult<Option<PathBuf>> {
-    Ok(crate::integration::extension_folder(&app, firefox))
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    {
+        Ok(crate::integration::extension_folder(&app, firefox))
+    }
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    {
+        let _ = (app, firefox);
+        Ok(None)
+    }
 }
 
 #[tauri::command]
 pub async fn open_browser(browser: String) -> CmdResult<()> {
-    crate::integration::open_browser(&browser)
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    {
+        crate::integration::open_browser(&browser)
+    }
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    {
+        let _ = browser;
+        Err("Opening desktop browsers is not supported on mobile".into())
+    }
 }
 
 /// Opens Nexus's Chrome Web Store page in `browser`, or in the default browser when that one
@@ -898,55 +941,87 @@ pub async fn play_sound(
 
 #[tauri::command]
 pub async fn open_extension_store(app: AppHandle, browser: String) -> CmdResult<()> {
-    if crate::integration::open_extension_store(&browser).is_ok() {
-        return Ok(());
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    {
+        if crate::integration::open_extension_store(&browser).is_ok() {
+            return Ok(());
+        }
+        return app
+            .opener()
+            .open_url(crate::integration::store_url(&browser), None::<&str>)
+            .map_err(err);
     }
-    app.opener()
-        .open_url(crate::integration::store_url(&browser), None::<&str>)
-        .map_err(err)
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    {
+        let _ = (app, browser);
+        Err("Browser extensions are not supported on mobile".into())
+    }
 }
 
 // ----- shell / windows ---------------------------------------------------------------------
 
 #[tauri::command]
 pub async fn open_details(app: AppHandle, id: String) -> CmdResult<()> {
-    windows::open_details(&app, &id).map_err(err)
+    crate::open_details_route(&app, &id)
 }
 
 #[tauri::command]
 pub async fn open_window(app: AppHandle, kind: String, id: Option<String>) -> CmdResult<()> {
-    windows::open(&app, &kind, id.as_deref()).map_err(err)
+    crate::open_ui_route(&app, &kind, id.as_deref())
 }
 
 /// Closes the calling window for good (a dialog; the main window has its own close request).
 #[tauri::command]
 pub async fn dispose_window(window: tauri::WebviewWindow) -> CmdResult<()> {
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
     if window.label() != "main" {
         windows::dispose(&window);
     }
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    let _ = window;
     Ok(())
 }
 
 #[tauri::command]
 pub async fn toggle_mini(app: AppHandle) -> CmdResult<bool> {
-    windows::toggle_mini(&app).map_err(err)
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    {
+        windows::toggle_mini(&app).map_err(err)
+    }
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    {
+        let _ = app;
+        Ok(false)
+    }
 }
 
 #[tauri::command]
 pub async fn toggle_dropzone(app: AppHandle) -> CmdResult<bool> {
-    windows::toggle_dropzone(&app).map_err(err)
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    {
+        windows::toggle_dropzone(&app).map_err(err)
+    }
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    {
+        let _ = app;
+        Ok(false)
+    }
 }
 
 #[tauri::command]
 pub async fn main_window_starts_visible(core: State<'_, Core>) -> CmdResult<bool> {
-    // The main window is created hidden and the UI shows it after its first paint, unless
-    // Nexus started in the background (autostart) or "Start minimized" is on: then it stays
-    // in the tray until the user opens it. A main window created again (after it was closed in
-    // the tray, see windows::release_main_later) is one the user asked for.
-    use std::sync::atomic::Ordering;
-    let background = crate::STARTED_IN_BACKGROUND.load(Ordering::Relaxed);
-    Ok(crate::windows::MAIN_WANTED.load(Ordering::SeqCst)
-        || (!background && !core.settings().general.start_minimized))
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    {
+        use std::sync::atomic::Ordering;
+        let background = crate::STARTED_IN_BACKGROUND.load(Ordering::Relaxed);
+        Ok(crate::windows::MAIN_WANTED.load(Ordering::SeqCst)
+            || (!background && !core.settings().general.start_minimized))
+    }
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    {
+        let _ = core;
+        Ok(true)
+    }
 }
 
 /// Identifies this run of Nexus, so a main window created again after a while in the tray can
@@ -966,8 +1041,11 @@ pub fn app_run_id() -> u64 {
 #[tauri::command]
 pub async fn set_ui_language(app: AppHandle, language: String) -> CmdResult<()> {
     if crate::i18n::set_language(&language) {
+        #[cfg(not(any(target_os = "android", target_os = "ios")))]
         crate::tray::relabel(&app);
     }
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    let _ = app;
     Ok(())
 }
 
@@ -986,19 +1064,30 @@ pub async fn remove_old_finished(core: State<'_, Core>) -> CmdResult<usize> {
 
 #[tauri::command]
 pub async fn show_main(app: AppHandle) -> CmdResult<()> {
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
     windows::show_main(&app);
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    let _ = app;
     Ok(())
 }
 
 #[tauri::command]
 pub async fn set_autostart(app: AppHandle, enabled: bool) -> CmdResult<bool> {
-    use tauri_plugin_autostart::ManagerExt;
-    if let Some(result) = crate::packaged::set_autostart(enabled) {
-        return result;
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    {
+        use tauri_plugin_autostart::ManagerExt;
+        if let Some(result) = crate::packaged::set_autostart(enabled) {
+            return result;
+        }
+        let al = app.autolaunch();
+        if enabled { al.enable() } else { al.disable() }.map_err(err)?;
+        al.is_enabled().map_err(err)
     }
-    let al = app.autolaunch();
-    if enabled { al.enable() } else { al.disable() }.map_err(err)?;
-    al.is_enabled().map_err(err)
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    {
+        let _ = (app, enabled);
+        Ok(false)
+    }
 }
 
 #[tauri::command]
@@ -1013,18 +1102,33 @@ pub async fn free_space(path: PathBuf) -> CmdResult<Option<u64>> {
 
 #[tauri::command]
 pub async fn clipboard_read() -> CmdResult<String> {
-    Ok({
-        arboard::Clipboard::new()
-            .and_then(|mut c| c.get_text())
-            .unwrap_or_default()
-    })
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    {
+        Ok({
+            arboard::Clipboard::new()
+                .and_then(|mut c| c.get_text())
+                .unwrap_or_default()
+        })
+    }
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    {
+        Err("Native clipboard command is not supported on mobile".into())
+    }
 }
 
 #[tauri::command]
 pub async fn clipboard_write(text: String) -> CmdResult<()> {
-    arboard::Clipboard::new()
-        .and_then(|mut c| c.set_text(text))
-        .map_err(err)
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    {
+        arboard::Clipboard::new()
+            .and_then(|mut c| c.set_text(text))
+            .map_err(err)
+    }
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    {
+        let _ = text;
+        Err("Native clipboard command is not supported on mobile".into())
+    }
 }
 
 #[tauri::command]

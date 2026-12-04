@@ -57,6 +57,7 @@ export function Toolbar() {
       {/* The buttons that don't fit a narrow window (or long labels) drop out of sight; the
           search and the window buttons always stay (#182), and Settings in the compact view. */}
       <div className="toolbar__tools" data-tauri-drag-region>
+      {!compact && <IconButton icon="sidebar" className="mobile-nav-btn" label={t("Navigation")} onClick={() => ui().toggleMobileNav()} />}
       <button type="button" className="btn btn--primary" onClick={actions.openAddUrl} data-tip={t("Add a download address")} data-kbd="Ctrl N">
         <Icon name="plus" size={16} strokeWidth={2} />
         {t("Add URL")}

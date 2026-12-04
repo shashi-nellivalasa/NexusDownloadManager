@@ -33,6 +33,7 @@ export function MainWindow() {
   const bottomOpen = useUi((s) => s.bottomOpen);
   const bottomHeight = useUi((s) => s.bottomHeight);
   const dragOver = useUi((s) => s.dragOver);
+  const mobileNavOpen = useUi((s) => s.mobileNavOpen);
   // Settings › Appearance › "Compact view": just the list (no sidebar, details pane or tips).
   const compact = useApp((s) => s.settings?.appearance.compactView ?? false);
   const detailsOpen = bottomOpen && !compact;
@@ -60,7 +61,13 @@ export function MainWindow() {
   // Square corners while maximized / fullscreen, rounded otherwise (see shell.css).
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.os = /Mac/i.test(navigator.userAgent) ? "mac" : /Windows/i.test(navigator.userAgent) ? "windows" : "linux";
+    root.dataset.os = /Android/i.test(navigator.userAgent)
+      ? "android"
+      : /Mac/i.test(navigator.userAgent)
+        ? "mac"
+        : /Windows/i.test(navigator.userAgent)
+          ? "windows"
+          : "linux";
     const sync = () => void win.isMaximized().then((m) => root.toggleAttribute("data-maximized", m));
     sync();
     let off: (() => void) | undefined;
@@ -92,7 +99,13 @@ export function MainWindow() {
   };
 
   return (
-    <div className={compact ? "win canvas win--compact" : "win canvas"} onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}>
+    <div
+      className={`win canvas${compact ? " win--compact" : ""}${mobileNavOpen ? " win--nav-open" : ""}`}
+      onDragOver={onDragOver}
+      onDragLeave={onDragLeave}
+      onDrop={onDrop}
+    >
+      {mobileNavOpen && <div className="sidebar-scrim" onClick={() => useUi.getState().closeMobileNav()} />}
       {!compact && <Sidebar />}
       <main className="sheet" style={{ ["--bottom-h" as string]: detailsOpen ? `${bottomHeight}px` : "0px" }}>
         <Toolbar />

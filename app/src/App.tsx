@@ -7,9 +7,9 @@ import { setLanguage, t } from "./lib/i18n";
 import { applyPreviewParams } from "./lib/previewParams";
 import { type Route, parseRoute } from "./lib/route";
 import { patchSettings } from "./lib/actions";
-import { api } from "./lib/api";
+import { api, onAppEvent } from "./lib/api";
 import { useApp } from "./lib/store";
-import { attempt } from "./lib/ui";
+import { attempt, useUi } from "./lib/ui";
 import { stepScale } from "./lib/zoom";
 import { MainWindow } from "./views/MainWindow";
 
@@ -87,15 +87,25 @@ export function App() {
   const [route, setRoute] = useState(() => parseRoute(location.hash));
   const ready = useApp((s) => s.ready);
   const reduced = useApp((s) => s.settings?.appearance.motion);
+  const mobileOverlays = useUi((s) => s.mobileOverlays);
   // Set before the views render; changing the language remounts them in the new one.
   const lang = setLanguage(useApp((s) => s.settings?.general.language));
   useZoomKeys();
 
   useEffect(() => {
+    const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (mobile) document.documentElement.dataset.mobile = "true";
     const on = () => setRoute(parseRoute(location.hash));
     window.addEventListener("hashchange", on);
+    let offMobileRoute: (() => void) | undefined;
+    void onAppEvent<string>("mobile-route", (hash) => {
+      useUi.getState().pushMobileOverlay(hash);
+    }).then((u) => (offMobileRoute = u));
     void attempt(useApp.getState().init(), t("Nexus could not start")).then(applyPreviewParams);
-    return () => window.removeEventListener("hashchange", on);
+    return () => {
+      window.removeEventListener("hashchange", on);
+      offMobileRoute?.();
+    };
   }, []);
 
   useEffect(() => {
@@ -112,6 +122,11 @@ export function App() {
       {ready && (
         <Suspense fallback={null}>
           <View key={lang} route={route} />
+          {mobileOverlays.map((hash, idx) => (
+            <div className="mobile-overlay" key={`${idx}-${hash}`}>
+              <View key={`${lang}-${idx}-${hash}`} route={parseRoute(hash)} />
+            </div>
+          ))}
         </Suspense>
       )}
       <TooltipHost />

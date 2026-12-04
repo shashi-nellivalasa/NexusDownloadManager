@@ -13,7 +13,10 @@
     "build:sidecar": "node ../scripts/build-sidecar.mjs",
     "build:sidecar:debug": "node ../scripts/build-sidecar.mjs --debug",
     "tauri:build": "npm run build:sidecar && tauri build",
-    "tauri:dev": "npm run build:sidecar:debug && tauri dev"
+    "tauri:dev": "npm run build:sidecar:debug && tauri dev",
+    "tauri:android:init": "tauri android init",
+    "tauri:android:dev": "tauri android dev",
+    "tauri:android:build": "tauri android build --apk"
   },
   "dependencies": {
     "@tanstack/react-virtual": "^3.14.19",

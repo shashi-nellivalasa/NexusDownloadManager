@@ -5,8 +5,11 @@
 
 use std::path::PathBuf;
 
-/// Environment variable that overrides the data directory (tests, portable mode).
+/// Environment variable that overrides the data directory (tests, portable mode, Android).
 pub const DATA_DIR_ENV: &str = "NEXUS_DATA_DIR";
+
+/// Environment variable that overrides the default downloads directory (Android).
+pub const DOWNLOAD_DIR_ENV: &str = "NEXUS_DOWNLOAD_DIR";
 
 /// Per-user application data directory.
 ///
@@ -56,6 +59,15 @@ pub fn tools_dir() -> PathBuf {
 /// Default folder for finished downloads (`~/Downloads/Nexus` style is avoided:
 /// IDM users expect category sub-folders directly under Downloads).
 pub fn default_download_dir() -> PathBuf {
+    if let Some(dir) = std::env::var_os(DOWNLOAD_DIR_ENV) {
+        return PathBuf::from(dir);
+    }
+    if cfg!(target_os = "android") {
+        let public = PathBuf::from("/storage/emulated/0/Download");
+        if public.is_dir() {
+            return public;
+        }
+    }
     dirs::download_dir()
         .or_else(|| dirs::home_dir().map(|h| h.join("Downloads")))
         .unwrap_or_else(|| PathBuf::from("."))

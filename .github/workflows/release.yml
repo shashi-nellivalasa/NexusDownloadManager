@@ -170,6 +170,14 @@ jobs:
         run: |
           npm ci --prefix app
           npm run build --prefix app
+      - name: Initialize Android project
+        working-directory: app
+        env:
+          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.0.12077973
+        run: |
+          if [ ! -d src-tauri/gen/android ]; then
+            npx tauri android init --ci
+          fi
       - name: Build Android APK
         working-directory: app
         env:
