@@ -120,7 +120,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: stable
-          targets: aarch64-linux-android,armv7-linux-androideabi
+          targets: aarch64-linux-android
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -135,11 +135,41 @@ jobs:
           if [ ! -d src-tauri/gen/android ]; then
             npx tauri android init --ci
           fi
-      - name: Build Android APK (debug)
+      - name: Build Android APK (arm64 release)
         working-directory: app
-        run: npx tauri android build --apk --debug
+        run: npx tauri android build --apk --target aarch64 --split-per-abi
+      - name: Sign Android APK
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          mkdir -p out-apk
+          APK=$(find app/src-tauri/gen/android/app/build/outputs/apk -type f -name '*.apk' | head -n 1)
+          echo "Found APK: $APK ($(du -h "$APK" | cut -f1))"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > /tmp/release.keystore
+            KS="/tmp/release.keystore"
+            KS_PASS="$ANDROID_KEYSTORE_PASSWORD"
+            ALIAS="$ANDROID_KEY_ALIAS"
+            KEY_PASS="${ANDROID_KEY_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}"
+            echo "Signing with release keystore ($ALIAS)"
+          else
+            rm -f /tmp/debug.keystore
+            keytool -genkeypair -noprompt -keystore /tmp/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+            KS="/tmp/debug.keystore"
+            KS_PASS="android"
+            ALIAS="androiddebugkey"
+            KEY_PASS="android"
+            echo "Signing with ephemeral debug keystore (set ANDROID_KEYSTORE_BASE64 secret for persistent signing)"
+          fi
+          "$ANDROID_HOME/build-tools/34.0.0/zipalign" -p -f 4 "$APK" /tmp/aligned.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" sign --ks "$KS" --ks-pass "pass:$KS_PASS" --ks-key-alias "$ALIAS" --key-pass "pass:$KEY_PASS" --out out-apk/nexus-android-arm64.apk /tmp/aligned.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs out-apk/nexus-android-arm64.apk
+          ls -lh out-apk/nexus-android-arm64.apk
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: nexus-android-debug-apk
-          path: app/src-tauri/gen/android/app/build/outputs/apk/**/*.apk
-          if-no-files-found: ignore
+          name: nexus-android-arm64-apk
+          path: out-apk/nexus-android-arm64.apk
+          if-no-files-found: error
