@@ -1,0 +1,12 @@
+{
+  "bundle": {
+    "externalBin": [
+      "binaries/nexus-native-host"
+    ],
+    "resources": {
+      "../../extension/build/chromium/": "extension/chromium/",
+      "../../extension/build/firefox/": "extension/firefox/",
+      "../../packaging/linux/README-extension.txt": "extension/README.txt"
+    }
+  }
+}

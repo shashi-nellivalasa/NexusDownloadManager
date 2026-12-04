@@ -57,9 +57,6 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "externalBin": [
-      "binaries/nexus-native-host"
-    ],
     "fileAssociations": [
       {
         "ext": [
@@ -112,11 +109,6 @@
       "minimumSystemVersion": "11.0",
       "entitlements": "../../packaging/macos/entitlements.plist",
       "signingIdentity": "-"
-    },
-    "resources": {
-      "../../extension/build/chromium/": "extension/chromium/",
-      "../../extension/build/firefox/": "extension/firefox/",
-      "../../packaging/linux/README-extension.txt": "extension/README.txt"
     }
   },
   "plugins": {
