@@ -20,7 +20,7 @@ html, body { margin: 0; overflow: hidden; }
     radial-gradient(40% 45% at 20% 100%, rgb(110 225 190 / .35) 0%, transparent 70%),
     linear-gradient(160deg, #eef0f8 0%, #e3e6ef 100%);
 }
-/* faint wallpaper geometry: large soft prism planes */
+/* faint wallpaper geometry: large soft nexus planes */
 .desktop::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:

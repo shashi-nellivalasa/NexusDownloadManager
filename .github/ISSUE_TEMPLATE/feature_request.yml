@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an idea for Prism
+description: Suggest an idea for Nexus
 labels: [enhancement]
 body:
   - type: textarea

@@ -1,4 +1,4 @@
-# Prism — posters & ad banners
+# Nexus — posters & ad banners
 
 Every file comes in `-dark` and `-light`. All compositions are HTML in `src/`, rendered with headless Edge.
 
@@ -8,7 +8,7 @@ These are A2 portrait posters, 4961 × 7016 px at 300 dpi.
 
 | File | Theme |
 |---|---|
-| `poster-beam-{dark,light}-A2.png` / `.pdf` | **One beam. Many rays.** Key visual: a glass prism splitting one beam into segmented spectral rays. |
+| `poster-beam-{dark,light}-A2.png` / `.pdf` | **One beam. Many rays.** Key visual: a glass nexus splitting one beam into segmented spectral rays. |
 | `poster-engine-{dark,light}-A2.png` / `.pdf` | **16 connections. One file.** Connection lanes plus the measured figures: 966 MiB/s, ≈15×, crash-safe resume. |
 | `poster-video-{dark,light}-A2.png` / `.pdf` | **Any video. MP4 or MP3.** The real video dialog, with the MP4 / MP3 choice. |
 
@@ -74,4 +74,4 @@ Scale factors:
 
 To make the PDFs: `Image.open(png).save(pdf, "PDF", resolution=300, quality=95)` (Pillow).
 
-**Blender key visual:** add `&kv=../../keyvisual/<still>.png` to `poster.html?p=beam` or to any `banner.html` key-visual format. That replaces the SVG prism with the raster still. `marketing/keyvisual/` was still empty when these files were rendered.
+**Blender key visual:** add `&kv=../../keyvisual/<still>.png` to `poster.html?p=beam` or to any `banner.html` key-visual format. That replaces the SVG nexus with the raster still. `marketing/keyvisual/` was still empty when these files were rendered.

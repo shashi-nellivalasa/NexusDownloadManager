@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup of a Debian/Ubuntu (e.g. WSL) build environment for Prism's Linux bundles.
+# One-time setup of a Debian/Ubuntu (e.g. WSL) build environment for Nexus's Linux bundles.
 #   wsl -d Ubuntu-22.04 -u root -- bash scripts/wsl-setup.sh
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive

@@ -1,6 +1,6 @@
-# Prism — marketing assets
+# Nexus — marketing assets
 
-All graphics are built from the real app UI (demo backend, captured at 2×) and the Prism
+All graphics are built from the real app UI (demo backend, captured at 2×) and the Nexus
 design system (`app/src/design`), composed as HTML in `src/` and rendered with headless Edge.
 Every composition exists in a dark and a light variant unless noted.
 
@@ -38,18 +38,18 @@ Every composition exists in a dark and a light variant unless noted.
 ## Logo pack — `logo-pack/`
 
 `svg/`
-- `prism-mark.svg`: full-colour mark that works on both light and dark backgrounds.
-- `prism-mark-on-dark.svg`: white-glass mark for dark backgrounds.
-- `prism-mark-mono.svg`: one colour, uses `currentColor`.
-- `prism-mark-white.svg`, `prism-mark-black.svg`: single-colour versions.
-- `prism-wordmark-for-dark-bg.svg`, `prism-wordmark-for-light-bg.svg`: mark plus the “Prism” name in outlined Inter.
-- `prism-app-icon.svg`: 1024 px app icon. `prism-app-icon-small.svg`: simplified version for 32 px and below.
+- `nexus-mark.svg`: full-colour mark that works on both light and dark backgrounds.
+- `nexus-mark-on-dark.svg`: white-glass mark for dark backgrounds.
+- `nexus-mark-mono.svg`: one colour, uses `currentColor`.
+- `nexus-mark-white.svg`, `nexus-mark-black.svg`: single-colour versions.
+- `nexus-wordmark-for-dark-bg.svg`, `nexus-wordmark-for-light-bg.svg`: mark plus the “Nexus” name in outlined Inter.
+- `nexus-app-icon.svg`: 1024 px app icon. `nexus-app-icon-small.svg`: simplified version for 32 px and below.
 
 `png/`
-- Each mark (`prism-mark`, `-on-dark`, `-white`, `-black`) at 128, 512 and 1024 px.
-- `prism-app-icon` at 128, 512 and 1024 px.
+- Each mark (`nexus-mark`, `-on-dark`, `-white`, `-black`) at 128, 512 and 1024 px.
+- `nexus-app-icon` at 128, 512 and 1024 px.
 - Each wordmark at 600, 1200 and 2400 px wide.
-- `prism-lockup-{dark,light}-1600x900.png`: wordmark centred on a brand background.
+- `nexus-lockup-{dark,light}-1600x900.png`: wordmark centred on a brand background.
 
 Source of truth: `assets/brand/` (see `docs/design-system.md` §10).
 

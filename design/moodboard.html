@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-accent="prism">
+<html lang="en" data-theme="dark" data-accent="nexus">
 <head>
 <meta charset="utf-8">
-<title>Prism — Moodboard</title>
+<title>Nexus — Moodboard</title>
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="../app/src/design/fonts.css">
 <link rel="stylesheet" href="../app/src/design/tokens.css">
@@ -24,7 +24,7 @@
   .hero { position: relative; height: 560px; margin: 0 -64px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 0 64px;
     background: radial-gradient(50% 70% at 75% 50%, rgb(var(--accent-rgb) / .22), transparent 70%), radial-gradient(30% 40% at 95% 20%, rgb(47 203 230 / .15), transparent 70%), var(--bg-canvas); }
   .hero h1 { font-size: 72px; letter-spacing: -0.045em; line-height: .95; font-weight: 650; }
-  .hero h1 span { background: var(--gradient-prism); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero h1 span { background: var(--gradient-nexus); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p { margin-top: 20px; font-size: 17px; line-height: 1.5; color: var(--text-secondary); max-width: 480px; }
   .hero .tags { display: flex; gap: 8px; margin-top: 26px; flex-wrap: wrap; }
   .hero .tags span { font-size: 12px; padding: 5px 10px; border-radius: 14px; color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--border-default); }
@@ -113,7 +113,7 @@
 <div class="page">
   <div class="hero">
     <div>
-      <div class="brandrow"><span class="tile" id="tile"></span>Prism</div>
+      <div class="brandrow"><span class="tile" id="tile"></span>Nexus</div>
       <h1>One beam.<br><span>Many rays.</span></h1>
       <p>A download manager that splits every file into parallel segments — and a visual language built on the same idea: calm obsidian surfaces, liquid glass for the chrome, and a single spectral accent that only appears where light is actually moving.</p>
       <div class="tags"><span>Liquid glass</span><span>Obsidian solids</span><span>Dense, calm data</span><span>Spectral segments</span><span>Inter + JetBrains Mono</span></div>
@@ -215,7 +215,7 @@
 <script>
   var light = document.documentElement.dataset.theme === "light";
   document.getElementById("tile").innerHTML = logoMark(40);
-  // hero beam illustration: white beam → glass prism → 8 segmented spectral rays
+  // hero beam illustration: white beam → glass nexus → 8 segmented spectral rays
   (function () {
     var cols = ["#ff7f8f", "#f2c14e", "#7ad66a", "#2ed3a9", "#2fcbe6", "#46a8ff", "#6a8cff", "#8b7bff"];
     var s = '<defs><linearGradient id="pg" x1="180" y1="90" x2="380" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".30"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>' +
@@ -235,9 +235,9 @@
     document.getElementById("beam").innerHTML = s;
   })();
 
-  var acc = [["Prism", "#6461f2", "#8e8cff", "#5653ea", "#4f4be0", "signature"], ["Cyan", "#36c5e6", "#4fd3ee", "#0b7fa0", "#0a7899"], ["Emerald", "#2fc489", "#46d99c", "#087f53", "#087f53"], ["Amber", "#f2b54a", "#f5bd55", "#a86200", "#a35f00"], ["Rose", "#d03a64", "#ff8aa5", "#cf3760", "#c42d58"], ["Graphite", "#e6e8ee", "#d6d9e2", "#1f2229", "#2b2f38"]];
+  var acc = [["Nexus", "#6461f2", "#8e8cff", "#5653ea", "#4f4be0", "signature"], ["Cyan", "#36c5e6", "#4fd3ee", "#0b7fa0", "#0a7899"], ["Emerald", "#2fc489", "#46d99c", "#087f53", "#087f53"], ["Amber", "#f2b54a", "#f5bd55", "#a86200", "#a35f00"], ["Rose", "#d03a64", "#ff8aa5", "#cf3760", "#c42d58"], ["Graphite", "#e6e8ee", "#d6d9e2", "#1f2229", "#2b2f38"]];
   document.getElementById("accents").innerHTML = acc.map(function (a) {
-    return '<div class="sw accent-pair"><div class="c"><span style="background:' + a[1] + ';color:' + (a[0] === "Prism" || a[0] === "Rose" ? "#fff" : "#111") + '">' + a[1] + '</span><span style="background:' + a[3] + ';color:#fff">' + a[3] + '</span></div><div class="l"><b>' + a[0] + (a[5] ? ' <span class="badge badge--accent" style="margin-left:4px">default</span>' : "") + "</b><code>text " + a[2] + " / " + a[4] + "</code></div></div>";
+    return '<div class="sw accent-pair"><div class="c"><span style="background:' + a[1] + ';color:' + (a[0] === "Nexus" || a[0] === "Rose" ? "#fff" : "#111") + '">' + a[1] + '</span><span style="background:' + a[3] + ';color:#fff">' + a[3] + '</span></div><div class="l"><b>' + a[0] + (a[5] ? ' <span class="badge badge--accent" style="margin-left:4px">default</span>' : "") + "</b><code>text " + a[2] + " / " + a[4] + "</code></div></div>";
   }).join("");
   var rd = [["canvas", "#07080b"], ["sunken", "#090a0e"], ["base", "#0d0e13"], ["raised", "#14151c"], ["overlay", "#1a1b23"], ["text-3", "#888da1"], ["text-2", "#a3a7b5"], ["text-1", "#eceef4"]];
   var rl = [["canvas", "#e6e8ee"], ["sunken", "#f0f1f5"], ["base", "#fbfbfd"], ["raised", "#ffffff"], ["text-3", "#5e6373"], ["text-2", "#4a4f5c"], ["text-1", "#111318"]];

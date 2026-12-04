@@ -1,12 +1,12 @@
 // 4 · The app (43.2 – 66.6 s): the real UI (captured live from the demo backend with a virtual
 // clock) floating as glass windows: details window, main window, accents, Download File dialog
 // with a click, completion dialog with burst, mini window.
-import { h, st, clamp, lerp, seg, E, T, Seq, KText, spring, drawSparks, glowDot, decay, noise1, ASSET, GRAD_PRISM, C, spec, setSrc } from "../lib.js";
+import { h, st, clamp, lerp, seg, E, T, Seq, KText, spring, drawSparks, glowDot, decay, noise1, ASSET, GRAD_NEXUS, C, spec, setSrc } from "../lib.js";
 import { Win, ambient, cursor, chip } from "./common.js";
 import { DW } from "./s3_engine.js";
 
 const U = (p) => `${ASSET.work}/ui/${p}`;
-const ACCENTS = [["prism", "#6461f2"], ["cyan", "#36c5e6"], ["emerald", "#2fc489"], ["amber", "#f2b54a"], ["rose", "#d03a64"], ["graphite", "#c9ccd6"]];
+const ACCENTS = [["nexus", "#6461f2"], ["cyan", "#36c5e6"], ["emerald", "#2fc489"], ["amber", "#f2b54a"], ["rose", "#d03a64"], ["graphite", "#c9ccd6"]];
 let amb, pool, det, detSeq, mainW, mainSeq, dlg, dlgSeq, cmpW, cmpSeq, mini, miniSeq, cur, cv, cx;
 let tMeet, tLanes, tGlance, tEvery, tCalm, tGlass, tDark, tDense, tCalm2, tYours, tYoursSub, tAdd, tDone, tVer, shaChip, tWay, tWaySub;
 let c1, c2;
@@ -31,15 +31,15 @@ export default {
     cx = cv.getContext("2d");
     cur = cursor(root);
     const L = { x: 150, size: 112, weight: 740, tracking: -0.05, mask: true };
-    tMeet = new KText(root, "Meet Prism.", { ...L, y: 470, size: 116 }).anim("in", T("txt_meet"), "rise", { stagger: 0.04 }).anim("out", T("main_in") - 0.2, "up", { dur: 0.3, stagger: 0.012 });
+    tMeet = new KText(root, "Meet Nexus.", { ...L, y: 470, size: 116 }).anim("in", T("txt_meet"), "rise", { stagger: 0.04 }).anim("out", T("main_in") - 0.2, "up", { dur: 0.3, stagger: 0.012 });
     c1 = chip(root, `<span style="width:10px;height:10px;border-radius:50%;background:${C.accent};box-shadow:0 0 10px ${C.accent}"></span>16 live connection lanes`, { left: "150px", top: "620px", opacity: "0" });
     c2 = chip(root, `<span style="width:10px;height:10px;border-radius:50%;background:#2fcbe6;box-shadow:0 0 10px #2fcbe6"></span>Speed · ETA · file map at a glance`, { left: "150px", top: "690px", opacity: "0" });
     tEvery = new KText(root, "Every download.", { ...L, y: 420, size: 96 }).anim("in", T("txt_everydl"), "rise", { stagger: 0.025 }).anim("out", T("glass_sweep") - 0.15, "up", { dur: 0.28, stagger: 0.01 });
-    tCalm = new KText(root, "One calm list.", { ...L, y: 530, size: 96, gradient: GRAD_PRISM, seed: 2 }).anim("in", T("txt_calmlist"), "rise", { stagger: 0.03 }).anim("out", T("glass_sweep") - 0.12, "up", { dur: 0.28, stagger: 0.01 });
+    tCalm = new KText(root, "One calm list.", { ...L, y: 530, size: 96, gradient: GRAD_NEXUS, seed: 2 }).anim("in", T("txt_calmlist"), "rise", { stagger: 0.03 }).anim("out", T("glass_sweep") - 0.12, "up", { dur: 0.28, stagger: 0.01 });
     tGlass = new KText(root, "Liquid glass.", { ...L, y: 360, size: 104 }).anim("in", T("glass_sweep"), "track", { dur: 0.7, stagger: 0.0 }).anim("out", T("accent1") - 0.2, "up", { dur: 0.25, stagger: 0.01 });
     tDark = new KText(root, "Dark.", { ...L, y: 520, size: 84, color: "#c3c6d0", mask: false }).anim("in", T("txt_dark"), "snap", { dur: 0.4, stagger: 0.02 }).anim("out", T("accent1") - 0.2, "blur", { dur: 0.25, stagger: 0 });
     tDense = new KText(root, "Dense.", { ...L, y: 620, size: 84, color: "#c3c6d0", mask: false }).anim("in", T("txt_dense"), "snap", { dur: 0.4, stagger: 0.02 }).anim("out", T("accent1") - 0.17, "blur", { dur: 0.25, stagger: 0 });
-    tCalm2 = new KText(root, "Calm.", { ...L, y: 720, size: 84, gradient: GRAD_PRISM, mask: false, seed: 4 }).anim("in", T("txt_calm"), "snap", { dur: 0.4, stagger: 0.02 }).anim("out", T("accent1") - 0.14, "blur", { dur: 0.25, stagger: 0 });
+    tCalm2 = new KText(root, "Calm.", { ...L, y: 720, size: 84, gradient: GRAD_NEXUS, mask: false, seed: 4 }).anim("in", T("txt_calm"), "snap", { dur: 0.4, stagger: 0.02 }).anim("out", T("accent1") - 0.14, "blur", { dur: 0.25, stagger: 0 });
     tYours = new KText(root, "Make it yours.", { ...L, y: 440, size: 104 }).anim("in", T("accent2"), "rise", { stagger: 0.03 }).anim("out", T("dialog_pop") - 0.2, "up", { dur: 0.25, stagger: 0.01 });
     tYoursSub = new KText(root, "Six accents · light & dark · comfortable or compact", { x: 154, y: 545, size: 30, weight: 560, color: "#a3a7b5", tracking: -0.01, mask: true }).anim("in", T("accent4"), "rise", { stagger: 0.006 }).anim("out", T("dialog_pop") - 0.2, "up", { dur: 0.25, stagger: 0.002 });
     tAdd = new KText(root, "Add a link. That’s it.", { x: 960, y: 105, size: 76, weight: 720, align: "center", tracking: -0.04, mask: true }).anim("in", T("txt_addlink"), "rise", { stagger: 0.025 }).anim("out", T("click_start") + 0.1, "up", { dur: 0.3, stagger: 0.008 });

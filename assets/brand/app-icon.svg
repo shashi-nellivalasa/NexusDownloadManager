@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
-  <title>Prism</title>
+  <title>Nexus</title>
   <defs>
     <clipPath id="tile"><rect x="64" y="64" width="896" height="896" rx="206"/></clipPath>
     <linearGradient id="bg" x1="512" y1="64" x2="512" y2="960" gradientUnits="userSpaceOnUse"><stop stop-color="#262741"/><stop offset=".55" stop-color="#11121c"/><stop offset="1" stop-color="#08090e"/></linearGradient>

@@ -1,4 +1,4 @@
-const FULLSCREEN_MESSAGE = 'prism-video-fullscreen';
+const FULLSCREEN_MESSAGE = 'nexus-video-fullscreen';
 
 /** Tracks fullscreen in this document and in ancestor documents across frame origins. */
 export class FullscreenState {

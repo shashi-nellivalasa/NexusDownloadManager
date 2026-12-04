@@ -1,6 +1,6 @@
 {
-  "name": "Prism Download Manager",
-  "short_name": "Prism",
+  "name": "Nexus Download Manager",
+  "short_name": "Nexus",
   "description": "The fast, beautiful, open-source download manager.",
   "start_url": "./",
   "scope": "./",

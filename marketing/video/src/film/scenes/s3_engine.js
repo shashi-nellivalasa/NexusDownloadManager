@@ -1,7 +1,7 @@
-// 3 · The engine (21.0 – 43.4 s): beam hits the prism → 16 rays become 16 connection lanes,
+// 3 · The engine (21.0 – 43.4 s): beam hits the nexus → 16 rays become 16 connection lanes,
 // 15× benchmark slam, up to 32 connections, work stealing, 966 MiB/s, pull-the-plug resume,
 // then the lanes fly into the real details window (match cut to scene 4).
-import { h, st, clamp, lerp, seg, E, T, Seq, KText, Odo, neonLine, drawSparks, glowDot, beatPulse, decay, noise1, rng, spec, ASSET, GRAD_PRISM, C, SPECTRUM } from "../lib.js";
+import { h, st, clamp, lerp, seg, E, T, Seq, KText, Odo, neonLine, drawSparks, glowDot, beatPulse, decay, noise1, rng, spec, ASSET, GRAD_NEXUS, C, SPECTRUM } from "../lib.js";
 import { loadGeom } from "./common.js";
 
 const LANE_Y = (k) => 252 + 38 * k;
@@ -54,7 +54,7 @@ export default {
     t16 = new KText(crt, "16 connections.", { x: 150, y: 136, size: 92, weight: 720, tracking: -0.045, mask: true });
     t16.anim("in", T("txt_16conn"), "rise", { dur: 0.6, stagger: 0.025 }).anim("out", T("compare") - 0.25, "up", { dur: 0.25, stagger: 0.008 });
     t16.pulse(T("txt_onefile"), 0.03);
-    tFile = new KText(crt, "One file.", { x: 150, y: 930, size: 92, weight: 720, tracking: -0.045, gradient: GRAD_PRISM, mask: true, seed: 5 });
+    tFile = new KText(crt, "One file.", { x: 150, y: 930, size: 92, weight: 720, tracking: -0.045, gradient: GRAD_NEXUS, mask: true, seed: 5 });
     tFile.anim("in", T("txt_onefile"), "rise", { dur: 0.6, stagger: 0.035 }).anim("out", T("compare") - 0.25, "down", { dur: 0.25, stagger: 0.01 });
     odoLab = h("div", "mono", crt, { position: "absolute", right: "80px", top: "70px", fontSize: "20px", color: "#888da1", letterSpacing: "0.12em" });
     odoLab.textContent = "SPEED";
@@ -80,7 +80,7 @@ export default {
     };
     rowA = row(330, '<span style="color:#8a8fa0">curl</span> &nbsp;·&nbsp; <span style="color:#a3a7b5;font-weight:500">1 connection</span>');
     barA = h("div", "", rowA.track, { position: "absolute", left: "0", top: "0", bottom: "0", width: "0", background: "linear-gradient(90deg,#5a5e6c,#8a8fa0)" });
-    rowB = row(540, 'Prism &nbsp;·&nbsp; <span style="color:#a3a7b5;font-weight:500">16 connections</span>');
+    rowB = row(540, 'Nexus &nbsp;·&nbsp; <span style="color:#a3a7b5;font-weight:500">16 connections</span>');
     for (let k = 0; k < 16; k++) {
       const s = h("div", "", rowB.track, { position: "absolute", top: "0", bottom: "0", left: (k * 1600) / 16 + "px", width: "0", background: SPECTRUM[k % 8], boxShadow: `0 0 18px ${SPECTRUM[k % 8]}` });
       const hd = h("div", "", rowB.track, { position: "absolute", top: "0", bottom: "0", width: "3px", background: "#fff", boxShadow: "0 0 10px #fff" });
@@ -90,26 +90,26 @@ export default {
     valB = rowB.val;
     doneChip = h("div", "chip", cmp, { left: "1460px", top: "600px", color: C.success, fontSize: "22px", opacity: "0" });
     doneChip.innerHTML = "✓ &nbsp;Done · SHA-256 verified";
-    big15 = new KText(cmp, "15×", { x: 150, y: 820, size: 300, weight: 800, tracking: -0.06, gradient: GRAD_PRISM, seed: 3 });
+    big15 = new KText(cmp, "15×", { x: 150, y: 820, size: 300, weight: 800, tracking: -0.06, gradient: GRAD_NEXUS, seed: 3 });
     big15.anim("in", T("slam15x"), "zoom", { dur: 0.45, stagger: 0.04, ease: E.outExpo }).anim("out", T("lanes32") - 0.3, "blur", { dur: 0.3, stagger: 0 });
     faster = new KText(cmp, "faster on throttled servers", { x: 700, y: 800, size: 58, weight: 620, color: C.text, tracking: -0.025, mask: true });
     faster.anim("in", T("txt_faster"), "rise", { dur: 0.55, stagger: 0.012 }).anim("out", T("lanes32") - 0.3, "up", { dur: 0.25, stagger: 0.004 });
     foot = h("div", "footnote", cmp, { left: "703px", top: "860px" });
-    foot.textContent = "1 GiB · server limits each connection to 4 MiB/s · Prism 61.8 MiB/s vs curl 4.0 MiB/s (docs/benchmarks.md, scenario A)";
+    foot.textContent = "1 GiB · server limits each connection to 4 MiB/s · Nexus 61.8 MiB/s vs curl 4.0 MiB/s (docs/benchmarks.md, scenario A)";
 
     // ---- 32 lanes, stealing, 966, plug
     t32 = new KText(root, "Up to 32 connections.", { x: 150, y: 110, size: 84, weight: 720, tracking: -0.045, mask: true });
     t32.anim("in", T("lanes32") + 0.15, "rise", { dur: 0.6, stagger: 0.018 }).anim("out", T("slam966") - 0.2, "up", { dur: 0.2, stagger: 0.005 });
     steal = h("div", "chip", root, { left: "150px", top: "968px", fontSize: "24px", color: C.text, opacity: "0" });
     steal.innerHTML = `<span style="color:${C.accent}">⤷</span>&nbsp; Done early? It takes half of the biggest remaining range.`;
-    odo966 = new Odo(root, { x: 960, y: 500, size: 300, weight: 800, digits: 3, decimals: 0, suffix: "MiB/s", align: "center", suffixSize: 0.22, gradient: GRAD_PRISM });
+    odo966 = new Odo(root, { x: 960, y: 500, size: 300, weight: 800, digits: 3, decimals: 0, suffix: "MiB/s", align: "center", suffixSize: 0.22, gradient: GRAD_NEXUS });
     odo966.root.style.opacity = "0";
     sub966 = new KText(root, "raw throughput · 2 GiB written in 2.1 s", { x: 960, y: 690, size: 40, weight: 560, color: "#c3c6d0", align: "center", tracking: -0.01, mask: true });
     sub966.anim("in", T("slam966") + 0.6, "rise", { dur: 0.5, stagger: 0.008 }).anim("out", T("plug") - 0.5, "up", { dur: 0.3, stagger: 0.003 });
     plug = new KText(ln, "Pull the plug.", { x: 960, y: 520, size: 150, weight: 780, align: "center", tracking: -0.05, color: "#ffffff" });
     plug.anim("in", T("plug") - 0.35, "snap", { dur: 0.35, stagger: 0.02 });
     typed = h("div", "mono", root, { position: "absolute", left: "960px", top: "540px", transform: "translate(-50%,-50%)", fontSize: "30px", color: "#9aa0b4", whiteSpace: "pre" });
-    lose = new KText(root, "Lose nothing.", { x: 960, y: 150, size: 120, weight: 760, align: "center", tracking: -0.05, gradient: GRAD_PRISM, mask: true, seed: 8 });
+    lose = new KText(root, "Lose nothing.", { x: 960, y: 150, size: 120, weight: 760, align: "center", tracking: -0.05, gradient: GRAD_NEXUS, mask: true, seed: 8 });
     lose.anim("in", T("txt_losenothing"), "rise", { dur: 0.6, stagger: 0.03 }).anim("out", T("engine_out"), "up", { dur: 0.35, stagger: 0.01 });
     safeChip = h("div", "chip", root, { left: "960px", top: "950px", transform: "translate(-50%,-50%)", color: C.success, opacity: "0", fontSize: "24px" });
     safeChip.innerHTML = "✓ &nbsp;Crash-safe resume · ETag / If-Range validated · data fsynced before state";

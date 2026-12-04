@@ -1,7 +1,7 @@
 // Shared scene building blocks.
 import { h, svgEl, st, clamp, lerp, seg, E, setSrc, ASSET, C, SPECTRUM, decay } from "../lib.js";
 
-/** load per-frame projected geometry exported by prism_scene.py */
+/** load per-frame projected geometry exported by nexus_scene.py */
 export async function loadGeom(shot, n) {
   const out = new Array(n).fill(null);
   const B = 48;
@@ -22,7 +22,7 @@ export async function loadGeom(shot, n) {
   return out;
 }
 
-/** the Prism logo mark as an animatable inline SVG (geometry from assets/brand/logo-mark.svg) */
+/** the Nexus logo mark as an animatable inline SVG (geometry from assets/brand/logo-mark.svg) */
 export function logoMark(parent, size, style = {}) {
   const svg = svgEl("svg", { viewBox: "0 0 64 64", width: size, height: size, fill: "none", style: "position:absolute;overflow:visible" }, parent);
   Object.assign(svg.style, style);

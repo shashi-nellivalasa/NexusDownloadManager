@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Prism — website styles
+   Nexus — website styles
    Builds on tokens.css (copied 1:1 from app/src/design/tokens.css).
    All sizes in rem so the whole page scales up on very large screens.
    ========================================================================== */
@@ -59,14 +59,14 @@
   --nav-tint-scrolled: rgb(14 15 20 / 0.72);
   --beam: #ffffff;
   --beam-glow: rgb(255 255 255 / 0.55);
-  --prism-fill-a: rgb(255 255 255 / 0.10);
-  --prism-fill-b: rgb(140 136 255 / 0.05);
-  --prism-stroke: rgb(255 255 255 / 0.75);
+  --nexus-fill-a: rgb(255 255 255 / 0.10);
+  --nexus-fill-b: rgb(140 136 255 / 0.05);
+  --nexus-stroke: rgb(255 255 255 / 0.75);
   --ray-op: 1;
   --shot-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 2px 4px rgb(0 0 0 / 0.4), 0 40px 100px -24px rgb(0 0 0 / 0.85);
   --code-bg: #0b0c11;
   --grid-line: rgb(255 255 255 / 0.035);
-  --bench-prism: #7471ee;
+  --bench-nexus: #7471ee;
   --bench-aria: #1f9c8e;
   --bench-curl: #b5852c;
   --mock-bg: #111218;
@@ -97,14 +97,14 @@
   --glass-fallback-strong: rgb(250 249 245 / 0.99);
   --beam: #2a2c38;
   --beam-glow: rgb(80 76 200 / 0.35);
-  --prism-fill-a: rgb(255 255 255 / 0.75);
-  --prism-fill-b: rgb(120 116 240 / 0.10);
-  --prism-stroke: rgb(40 40 70 / 0.55);
+  --nexus-fill-a: rgb(255 255 255 / 0.75);
+  --nexus-fill-b: rgb(120 116 240 / 0.10);
+  --nexus-stroke: rgb(40 40 70 / 0.55);
   --ray-op: 0.92;
   --shot-shadow: 0 0 0 1px rgb(16 20 40 / 0.08), 0 2px 4px rgb(16 20 40 / 0.06), 0 40px 90px -28px rgb(30 30 80 / 0.35);
   --code-bg: #fbfaf6;
   --grid-line: rgb(16 20 40 / 0.045);
-  --bench-prism: #5653ea;
+  --bench-nexus: #5653ea;
   --bench-aria: #14907f;
   --bench-curl: #b07a12;
   --mock-bg: #fbfaf6;
@@ -397,7 +397,7 @@ section { position: relative; }
 .hero-video.is-playing { opacity: 0.85; }
 [data-hero-video="on"] .hero-video.is-playing ~ .hero-scene { opacity: 0; transition: opacity 1.2s; }
 /* With the loop on, its first frame (the poster) is there from the first paint and the loop
-   starts from that same frame: no drawn prism, then a still render, then the video one after
+   starts from that same frame: no drawn nexus, then a still render, then the video one after
    another while the page loads. Without motion (reduced motion, data saver) the frame stays. */
 [data-hero-video="on"] .hero-video { opacity: 0.85; transition: none; }
 [data-hero-video="on"] :is(.hero-scene, .hero-kv) { display: none !important; }
@@ -427,10 +427,10 @@ section { position: relative; }
   [data-theme="light"] .hero-scrim { background: linear-gradient(180deg, transparent 0%, rgb(243 241 236 / 0.75) 40%); }
 }
 
-/* Prism scene parts */
+/* Nexus scene parts */
 .beam-core { stroke: var(--beam); }
 .beam-glow { stroke: var(--beam-glow); }
-.prism-body { fill: url(#prismFill); stroke: url(#prismRim); }
+.nexus-body { fill: url(#nexusFill); stroke: url(#nexusRim); }
 .ray-core { stroke-dasharray: 44 16 22 16; animation: ray-flow 2.6s linear infinite; }
 .ray-core:nth-child(2n) { animation-duration: 3.1s; }
 .ray-core:nth-child(3n) { animation-duration: 2.2s; }
@@ -454,7 +454,7 @@ section { position: relative; }
   background: var(--accent-solid); color: var(--accent-contrast); font-size: 0.75rem; font-weight: 650; letter-spacing: 0.01em;
 }
 .hero-pill .i { width: 0.95rem; height: 0.95rem; }
-/* The big slogan is a <p>; the h1 is the tagline below it (it says what Prism is). */
+/* The big slogan is a <p>; the h1 is the tagline below it (it says what Nexus is). */
 .hero .hero-title { font-size: var(--fs-hero); line-height: 0.98; letter-spacing: -0.05em; font-weight: 700; text-wrap: balance; }
 .hero .hero-title .line { display: block; }
 .hero .tagline { margin-top: 1.5rem; font-size: clamp(1.25rem, 2.1vw, 1.7rem); line-height: 1.35; letter-spacing: -0.022em; font-weight: 550; color: var(--text-primary); }
@@ -479,7 +479,7 @@ section { position: relative; }
 @media (max-width: 760px) {
   .hero { padding-top: calc(var(--nav-h) + 16rem); }
   .hero-scene { top: 3.75rem; left: -68%; right: auto; width: 170%; height: 15rem; }
-  /* Below the bar, with the prism a third in from the left rather than cut by the edge. */
+  /* Below the bar, with the nexus a third in from the left rather than cut by the edge. */
   .hero-video { top: 3rem; height: 20rem; object-position: 30% 50%; }
   .cta-row { gap: 0.6rem; }
   .cta-row .btn { flex: 1 1 auto; padding: 0 1rem; font-size: 0.98rem; }
@@ -709,7 +709,7 @@ section { position: relative; }
 .player {
   position: absolute; left: 0; top: 12%; z-index: 0; width: 46%; aspect-ratio: 16/10; border-radius: 0.8rem; overflow: hidden;
   box-shadow: var(--shot-shadow);
-  /* A frame of the "silk" Prism wallpaper, in the theme's own version. */
+  /* A frame of the "silk" Nexus wallpaper, in the theme's own version. */
   background: #0b0c13 url("../img/video-player-dark.webp") center / cover no-repeat;
   background-image: image-set(url("../img/video-player-dark.avif") type("image/avif"), url("../img/video-player-dark.webp") type("image/webp"));
 }
@@ -817,7 +817,7 @@ section { position: relative; }
 .bars { list-style: none; padding: 0; margin-top: 1.3rem; display: grid; gap: 0.65rem; }
 .bar { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); align-items: center; gap: 0.8rem; font-size: 0.82rem; }
 .bar-label { color: var(--text-secondary); white-space: nowrap; font-weight: 520; }
-.bar.is-prism .bar-label { color: var(--text-primary); font-weight: 650; }
+.bar.is-nexus .bar-label { color: var(--text-primary); font-weight: 650; }
 .bar-track { position: relative; height: 1.75rem; display: flex; align-items: center; margin-right: 8.6rem; }
 .bar-fill {
   position: absolute; left: 0; top: 0; bottom: 0;
@@ -1315,7 +1315,7 @@ html.overlay-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
    sheen sweeping across and a glint orbiting its rim.
    -------------------------------------------------------------------------- */
 [data-gh-star] { --glow: 206 200 255; }                 /* GitHub: starlight */
-:is(.demo-btn, .demo-link.btn) { --glow: 47 203 230; }  /* the cursor: prism cyan */
+:is(.demo-btn, .demo-link.btn) { --glow: 47 203 230; }  /* the cursor: nexus cyan */
 .cta-row .btn-glass[href="#download"] { --glow: 142 140 255; }  /* all downloads: the accent */
 [data-theme="dark"] .theme-toggle { --glow: 255 184 107; }      /* the sun */
 [data-theme="light"] .theme-toggle { --glow: 98 92 232; }       /* the moon */
@@ -1340,7 +1340,7 @@ html.overlay-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
 :is(.nav-dl, .cta-row .btn-primary):is(:hover, :focus-visible) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 0 0 1px rgb(var(--accent-rgb) / 0.35), 0 0 22px rgb(var(--accent-rgb) / 0.42), 0 14px 38px -10px rgb(var(--accent-rgb) / 0.95); }
 
 /* The way into the live demo over the engine graphic: a solid dark pill with one hairline rim
-   running through the prism's colours and a soft glow, so it reads clearly over the busy bars. */
+   running through the nexus's colours and a soft glow, so it reads clearly over the busy bars. */
 .try-live {
   border: 1px solid transparent;
   background:
@@ -1374,7 +1374,7 @@ p a:not(.btn):hover, .acc-body a:not(.btn):hover, .link:hover {
 }
 [data-theme="light"] :is(p a:not(.btn), .acc-body a:not(.btn), .link):hover { color: var(--accent); text-shadow: none; }
 
-/* Chips (formats, browsers): each one lights in a prism colour when the pointer is on it. */
+/* Chips (formats, browsers): each one lights in a nexus colour when the pointer is on it. */
 .chip { --c: 139 123 255; transition: transform 0.18s var(--ease-out), box-shadow 0.25s, color 0.2s, background-color 0.25s; cursor: default; }
 .chip:nth-child(5n + 1) { --c: 255 127 143; }
 .chip:nth-child(5n + 2) { --c: 242 193 78; }

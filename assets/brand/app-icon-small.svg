@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
-  <title>Prism</title>
+  <title>Nexus</title>
   <defs>
     <linearGradient id="bg" x1="16" y1="1" x2="16" y2="31" gradientUnits="userSpaceOnUse"><stop stop-color="#2c2d4a"/><stop offset="1" stop-color="#0b0c13"/></linearGradient>
     <radialGradient id="gl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(8 7) scale(18 16)"><stop stop-color="#7c78ff" stop-opacity=".6"/><stop offset="1" stop-color="#7c78ff" stop-opacity="0"/></radialGradient>

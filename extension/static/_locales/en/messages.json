@@ -1,12 +1,12 @@
 {
   "extensionName": {
-    "message": "Prism Download Manager"
+    "message": "Nexus Download Manager"
   },
   "extensionDescription": {
-    "message": "Hand downloads, videos and links to the Prism download manager."
+    "message": "Hand downloads, videos and links to the Nexus download manager."
   },
   "extensionOptions": {
-    "message": "Prism — Extension options"
+    "message": "Nexus — Extension options"
   },
   "downloadManager": {
     "message": "Download manager"
@@ -23,14 +23,14 @@
   "integrationMissing": {
     "message": "Browser integration isn’t installed"
   },
-  "prismUnreachable": {
-    "message": "Prism isn’t reachable"
+  "nexusUnreachable": {
+    "message": "Nexus isn’t reachable"
   },
   "repairHint": {
-    "message": "Fix: open Prism › Settings › Browser integration and click Repair."
+    "message": "Fix: open Nexus › Settings › Browser integration and click Repair."
   },
   "startOrRepairHint": {
-    "message": "Start Prism, or open Prism › Settings › Browser integration › Repair. Downloads stay in the browser meanwhile."
+    "message": "Start Nexus, or open Nexus › Settings › Browser integration › Repair. Downloads stay in the browser meanwhile."
   },
   "details": {
     "message": "Details: $value1$",
@@ -40,8 +40,8 @@
       }
     }
   },
-  "startPrism": {
-    "message": "Start Prism"
+  "startNexus": {
+    "message": "Start Nexus"
   },
   "retry": {
     "message": "Retry"
@@ -55,8 +55,8 @@
   "capturePaused": {
     "message": "Paused — the browser downloads files itself"
   },
-  "matchingOpenInPrism": {
-    "message": "Matching files open in Prism"
+  "matchingOpenInNexus": {
+    "message": "Matching files open in Nexus"
   },
   "pauseCapture": {
     "message": "Pause capture"
@@ -82,20 +82,20 @@
   "allVideos": {
     "message": "All videos"
   },
-  "openPrism": {
-    "message": "Open Prism"
+  "openNexus": {
+    "message": "Open Nexus"
   },
   "options": {
     "message": "Options"
   },
-  "sentToPrism": {
-    "message": "Sent to Prism"
+  "sentToNexus": {
+    "message": "Sent to Nexus"
   },
   "sentOne": {
-    "message": "Sent 1 item to Prism"
+    "message": "Sent 1 item to Nexus"
   },
   "sentMany": {
-    "message": "Sent $value1$ items to Prism",
+    "message": "Sent $value1$ items to Nexus",
     "placeholders": {
       "value1": {
         "content": "$1"
@@ -109,19 +109,19 @@
     "message": "Something went wrong"
   },
   "extensionRestarting": {
-    "message": "Prism extension is restarting — try again"
+    "message": "Nexus extension is restarting — try again"
   },
   "browserIntegration": {
-    "message": "Prism browser integration"
+    "message": "Nexus browser integration"
   },
   "settingsFollowApp": {
-    "message": "Settings follow the Prism app."
+    "message": "Settings follow the Nexus app."
   },
-  "syncFromPrism": {
-    "message": "Sync from Prism"
+  "syncFromNexus": {
+    "message": "Sync from Nexus"
   },
   "captureHint": {
-    "message": "Hand matching browser downloads to Prism."
+    "message": "Hand matching browser downloads to Nexus."
   },
   "showVideoButton": {
     "message": "Show “Download” button on videos"
@@ -133,7 +133,7 @@
     "message": "Small button"
   },
   "smallButtonHint": {
-    "message": "Just a round Prism icon, to cover less of the video."
+    "message": "Just a round Nexus icon, to cover less of the video."
   },
   "bypassKey": {
     "message": "Bypass key"
@@ -196,7 +196,7 @@
     }
   },
   "videoSites": {
-    "message": "Sites resolved by Prism (quality picker)"
+    "message": "Sites resolved by Nexus (quality picker)"
   },
   "videoSitesHint": {
     "message": "On these sites the video button asks the app for available formats."
@@ -208,7 +208,7 @@
     "message": "Save"
   },
   "localOverridesApp": {
-    "message": "Settings follow the Prism app$value1$. Saving here overrides them locally.",
+    "message": "Settings follow the Nexus app$value1$. Saving here overrides them locally.",
     "placeholders": {
       "value1": {
         "content": "$1"
@@ -216,7 +216,7 @@
     }
   },
   "usingLocalSettings": {
-    "message": "Using local settings. “Sync from Prism” goes back to the app’s settings."
+    "message": "Using local settings. “Sync from Nexus” goes back to the app’s settings."
   },
   "saved": {
     "message": "Saved."
@@ -227,14 +227,14 @@
   "defaultsRestored": {
     "message": "Defaults restored — click Save to keep them."
   },
-  "askingPrism": {
-    "message": "Asking Prism…"
+  "askingNexus": {
+    "message": "Asking Nexus…"
   },
   "settingsSynced": {
-    "message": "Settings synced from Prism."
+    "message": "Settings synced from Nexus."
   },
   "syncFailed": {
-    "message": "Couldn’t reach Prism: $value1$. Is the app running?",
+    "message": "Couldn’t reach Nexus: $value1$. Is the app running?",
     "placeholders": {
       "value1": {
         "content": "$1"
@@ -244,29 +244,29 @@
   "noAnswer": {
     "message": "no answer"
   },
-  "downloadWithPrism": {
-    "message": "Download with Prism"
+  "downloadWithNexus": {
+    "message": "Download with Nexus"
   },
-  "downloadSelectionWithPrism": {
-    "message": "Download selection links with Prism"
+  "downloadSelectionWithNexus": {
+    "message": "Download selection links with Nexus"
   },
-  "downloadAllLinksWithPrism": {
-    "message": "Download all links with Prism"
+  "downloadAllLinksWithNexus": {
+    "message": "Download all links with Nexus"
   },
-  "downloadAllImagesWithPrism": {
-    "message": "Download all images with Prism"
+  "downloadAllImagesWithNexus": {
+    "message": "Download all images with Nexus"
   },
-  "downloadAllVideosWithPrism": {
-    "message": "Download all videos with Prism"
+  "downloadAllVideosWithNexus": {
+    "message": "Download all videos with Nexus"
   },
   "downloadThisVideo": {
-    "message": "Download this video with Prism"
+    "message": "Download this video with Nexus"
   },
-  "hidePrismForVideo": {
-    "message": "Hide Prism for this video"
+  "hideNexusForVideo": {
+    "message": "Hide Nexus for this video"
   },
-  "hidePrismUntilReload": {
-    "message": "Hide Prism for this video until the page is reloaded"
+  "hideNexusUntilReload": {
+    "message": "Hide Nexus for this video until the page is reloaded"
   },
   "findingQualities": {
     "message": "Finding qualities…"
@@ -281,7 +281,7 @@
     "message": "Detected"
   },
   "overlayRestarting": {
-    "message": "Prism extension is restarting — try again in a moment."
+    "message": "Nexus extension is restarting — try again in a moment."
   },
   "thisVideo": {
     "message": "This video"
@@ -310,14 +310,14 @@
   "sending": {
     "message": "Sending…"
   },
-  "prismUnavailable": {
-    "message": "Prism unavailable"
+  "nexusUnavailable": {
+    "message": "Nexus unavailable"
   },
   "failed": {
     "message": "Failed"
   },
-  "couldNotReachPrism": {
-    "message": "Could not reach Prism"
+  "couldNotReachNexus": {
+    "message": "Could not reach Nexus"
   },
   "badgeUnreachable": {
     "message": "not reachable"
@@ -334,31 +334,31 @@
     }
   },
   "videoIntegrationMissing": {
-    "message": "Browser integration is not installed — open Prism › Settings › Browser integration."
+    "message": "Browser integration is not installed — open Nexus › Settings › Browser integration."
   },
-  "videoPrismNotRunning": {
-    "message": "Prism isn't running — showing streams found on this page."
+  "videoNexusNotRunning": {
+    "message": "Nexus isn't running — showing streams found on this page."
   },
   "videoProbeTimeout": {
-    "message": "Prism took too long to read this page — showing streams found on this page."
+    "message": "Nexus took too long to read this page — showing streams found on this page."
   },
   "videoCookiesFailed": {
-    "message": "Prism couldn't read your browser's cookies (Settings › Video & streams › Cookies from browser) — showing streams found on this page."
+    "message": "Nexus couldn't read your browser's cookies (Settings › Video & streams › Cookies from browser) — showing streams found on this page."
   },
   "videoLoginRequired": {
     "message": "This video needs you to be signed in: sign in to the site in this browser and try again."
   },
   "videoFormatsFailed": {
-    "message": "Prism couldn't get this video's formats — showing streams found on this page (some may be video or audio only)."
+    "message": "Nexus couldn't get this video's formats — showing streams found on this page (some may be video or audio only)."
   },
   "videoSiteExcluded": {
-    "message": "Prism is off on this site (Never capture on these sites)."
+    "message": "Nexus is off on this site (Never capture on these sites)."
   },
   "videoNoFormats": {
-    "message": "Prism found no downloadable formats on this page."
+    "message": "Nexus found no downloadable formats on this page."
   },
   "videoDeclined": {
-    "message": "Prism declined the video"
+    "message": "Nexus declined the video"
   },
   "mediaGone": {
     "message": "media item is gone (page navigated?)"

@@ -14,7 +14,7 @@ import { BrowserConnect, useExtensionStatus } from "../BrowserConnect";
 type Change = { since: string; icon: IconName; title: string; body: string; credit?: string; action?: "sounds" | "language" | "appearance" | "model" | "tools" | "statistics" | "automation" };
 
 /**
- * What this version brings (shown once after an update, and from About Prism), then what the
+ * What this version brings (shown once after an update, and from About Nexus), then what the
  * version before brought, for people updating from older ones. Titles and bodies are translated
  * where they're shown; `since` is the version that brought it; `credit` is the contributor's handle.
  */
@@ -22,8 +22,8 @@ const CHANGES: Change[] = [
   {
     since: "1.3.0",
     icon: "terminal",
-    title: tk("Prism for AI agents"),
-    body: tk("Claude, Cursor and other AI agents can download with Prism through its MCP server, and your scripts through the command line. Off until you turn it on."),
+    title: tk("Nexus for AI agents"),
+    body: tk("Claude, Cursor and other AI agents can download with Nexus through its MCP server, and your scripts through the command line. Off until you turn it on."),
     action: "automation",
   },
   {
@@ -42,7 +42,7 @@ const CHANGES: Change[] = [
     since: "1.3.0",
     icon: "globe",
     title: tk("Japanese"),
-    body: tk("Prism and its browser extension speak Japanese."),
+    body: tk("Nexus and its browser extension speak Japanese."),
     credit: "syumari",
   },
   // 1.2.17
@@ -57,7 +57,7 @@ const CHANGES: Change[] = [
     since: "1.2.17",
     icon: "search",
     title: tk("Interface size"),
-    body: tk("Settings › Appearance makes every Prism window bigger or smaller. Ctrl+plus and Ctrl+minus do it too."),
+    body: tk("Settings › Appearance makes every Nexus window bigger or smaller. Ctrl+plus and Ctrl+minus do it too."),
     action: "appearance",
   },
   {
@@ -95,7 +95,7 @@ export function WhatsNewSheet() {
       <header className="whatsnew__head">
         <BrandTile size={52} />
         <div>
-          <h2>{t("Prism {version} is here", { version })}</h2>
+          <h2>{t("Nexus {version} is here", { version })}</h2>
           <p className="text-secondary">{t("AI agents and the command line, Start all, selecting by dragging and Japanese.")}</p>
         </div>
       </header>
@@ -104,9 +104,9 @@ export function WhatsNewSheet() {
         <div className="whatsnew__storehead">
           <Icon name="puzzle" size={18} className="text-accent" />
           <div>
-            <b>{t("Add Prism to your browser in one click")}</b>
+            <b>{t("Add Nexus to your browser in one click")}</b>
             <div className="t-small text-secondary">
-              {t("From the Chrome Web Store, for Chrome, Edge, Brave, Opera, Vivaldi and Helium. It updates by itself, so there's nothing to reload after a Prism update.")}
+              {t("From the Chrome Web Store, for Chrome, Edge, Brave, Opera, Vivaldi and Helium. It updates by itself, so there's nothing to reload after a Nexus update.")}
             </div>
           </div>
         </div>
@@ -116,7 +116,7 @@ export function WhatsNewSheet() {
               <Icon name="check" size={16} strokeWidth={2.4} />
             </span>
             <div>
-              <b>{t("You're all set.")}</b> {t("Your browser runs Prism from the Chrome Web Store.")}
+              <b>{t("You're all set.")}</b> {t("Your browser runs Nexus from the Chrome Web Store.")}
             </div>
           </div>
         ) : (
@@ -134,7 +134,7 @@ export function WhatsNewSheet() {
       <p className="whatsnew__star t-small text-secondary">
         <Icon name="star" size={14} className="text-accent" />
         <span>
-          {t("Enjoying Prism? A star on GitHub helps more people find it.")}{" "}
+          {t("Enjoying Nexus? A star on GitHub helps more people find it.")}{" "}
           <button type="button" className="linkbtn" onClick={() => void openUrl(REPO_URL)}>
             {t("Star on GitHub")}
           </button>
@@ -202,7 +202,7 @@ function ChangeList({ changes }: { changes: Change[] }) {
 }
 
 /**
- * Opens "What's new" once after Prism was updated, when the main window is on screen (not while
+ * Opens "What's new" once after Nexus was updated, when the main window is on screen (not while
  * it starts hidden in the tray). A fresh install shows the onboarding instead and only records
  * the version.
  */

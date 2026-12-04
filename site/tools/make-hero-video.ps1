@@ -4,14 +4,14 @@
 
 .DESCRIPTION
   1. Hero loop  — cuts a short, silent, seamlessly looping clip from the teaser
-                  (marketing/video/prism-teaser-30s.mp4) into
+                  (marketing/video/nexus-teaser-30s.mp4) into
                   site/assets/video/hero-loop.mp4 (H.264, faststart) and hero-loop.webm (AV1 or VP9),
                   keeps the MP4 under -MaxMB, then sets data-hero-video="on" in site/index.html.
-  2. Film poster — if marketing/video/prism-promo-poster-frame.png exists, re-encodes
+  2. Film poster — if marketing/video/nexus-promo-poster-frame.png exists, re-encodes
                   site/assets/img/film-poster.{webp,avif} (1280x720) from it.
-  3. Key visual  — encodes marketing/keyvisual/prism-kv-04-burst-3840x2160.png (or -KeyVisual) into
+  3. Key visual  — encodes marketing/keyvisual/nexus-kv-04-burst-3840x2160.png (or -KeyVisual) into
                   site/assets/img/keyvisual{,-1280}.{webp,avif} and sets data-hero-art="kv"
-                  (used in the dark theme; the light theme keeps the vector prism).
+                  (used in the dark theme; the light theme keeps the vector nexus).
                   The committed files were made by build-images.py; re-run only to switch the image.
 
   Each step is skipped (with a message) when its source file is missing, so the script can be
@@ -23,12 +23,12 @@
 #>
 [CmdletBinding()]
 param(
-  [string]$Teaser      = "marketing/video/prism-teaser-30s.mp4",
+  [string]$Teaser      = "marketing/video/nexus-teaser-30s.mp4",
   [double]$Start       = 2,      # seconds into the teaser where the loop starts
   [double]$Duration    = 9,      # seconds taken from the teaser (loop is Duration-1 s after the crossfade)
   [int]   $Width       = 1600,   # 1280–1920
   [double]$MaxMB       = 6,
-  [string]$PosterFrame = "marketing/video/prism-promo-poster-frame.png",
+  [string]$PosterFrame = "marketing/video/nexus-promo-poster-frame.png",
   [string]$KeyVisual   = ""
 )
 
@@ -83,7 +83,7 @@ if (Test-Path $Teaser) {
   if (Test-Path $webm) { Write-Host ("  hero-loop.webm: {0:N2} MB" -f ((Get-Item $webm).Length / 1MB)) }
   Set-HtmlFlag "data-hero-video" "on"
 } else {
-  Write-Host "  skipped: $Teaser not found (hero keeps the animated SVG prism)."
+  Write-Host "  skipped: $Teaser not found (hero keeps the animated SVG nexus)."
 }
 
 # ---------------------------------------------------------------- 2. film poster
@@ -102,13 +102,13 @@ if (Test-Path $PosterFrame) {
   }
   Write-Host "  film-poster updated from $PosterFrame"
 } else {
-  Write-Host "  skipped: $PosterFrame not found (keeps the rendered prism poster)."
+  Write-Host "  skipped: $PosterFrame not found (keeps the rendered nexus poster)."
 }
 
 # ---------------------------------------------------------------- 3. key visual
 Write-Host "3) Key visual"
 if (-not $KeyVisual) {
-  $preferred = "marketing/keyvisual/prism-kv-04-burst-3840x2160.png"   # prism right of centre, left half empty for the headline
+  $preferred = "marketing/keyvisual/nexus-kv-04-burst-3840x2160.png"   # nexus right of centre, left half empty for the headline
   if (Test-Path $preferred) { $KeyVisual = $preferred }
   else {
     $cands = Get-ChildItem "marketing/keyvisual" -File -Include *.png, *.jpg, *.jpeg, *.webp -Recurse -ErrorAction SilentlyContinue |

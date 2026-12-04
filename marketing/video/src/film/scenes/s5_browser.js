@@ -1,7 +1,7 @@
 // 5 · Browser + video (66.6 – 88.8 s): app shatters into a (generic, logo-free) browser; a click
-// opens Prism in 257 ms; a video page gets the floating "Download video" pill + quality menu;
+// opens Nexus in 257 ms; a video page gets the floating "Download video" pill + quality menu;
 // "Thousands of sites"; spectral rays bend into a download arrow that dives into the montage.
-import { h, st, clamp, lerp, seg, E, T, KText, Odo, Shatter, spring, neonLine, glowDot, drawSparks, decay, beatPulse, noise1, rng, spec, ASSET, GRAD_PRISM, C, setSrc, SPECTRUM } from "../lib.js";
+import { h, st, clamp, lerp, seg, E, T, KText, Odo, Shatter, spring, neonLine, glowDot, drawSparks, decay, beatPulse, noise1, rng, spec, ASSET, GRAD_NEXUS, C, setSrc, SPECTRUM } from "../lib.js";
 import { Win, ambient, cursor } from "./common.js";
 
 const U = (p) => `${ASSET.work}/ui/${p}`;
@@ -55,7 +55,7 @@ export default {
       <div style="color:#5e6373;border-bottom:1px solid #e3e5ea;margin-bottom:6px">Name<span style="position:absolute;left:900px">Last modified</span><span style="position:absolute;left:1180px">Size</span></div>
       ${[["Parent Directory", "", "-"], ["SHA256SUMS", "2026-09-06 10:12", "1.1K"], ["SHA256SUMS.sign", "2026-09-06 10:12", "833"], ["debian-13.1.0-amd64-DVD-1.iso", "2026-09-06 10:09", "3.7G"], ["debian-13.1.0-amd64-DVD-2.iso", "2026-09-06 10:09", "4.4G"], ["debian-13.1.0-amd64-DVD-3.iso", "2026-09-06 10:10", "4.4G"], ["debian-update-13.1.0-amd64-DVD-1.iso", "2026-09-06 10:11", "4.2G"]].map(([n, d, s], i) => `<div id="row${i}" style="position:relative"><span style="color:#2a5bd7;text-decoration:underline;text-underline-offset:4px">${n}</span><span style="position:absolute;left:836px;color:#5e6373">${d}</span><span style="position:absolute;left:1116px;color:#5e6373">${s}</span></div>`).join("")}
       </div>`;
-    // page 2: video page (dark), player shows our own prism film
+    // page 2: video page (dark), player shows our own nexus film
     page2 = h("div", "layer", bro.content, { background: "#0f1014", color: "#e6e7ee", fontFamily: "InterVariable" });
     player = h("div", "", page2, { position: "absolute", left: "64px", top: "28px", width: "1040px", height: "585px", borderRadius: "14px", overflow: "hidden", background: "#000" });
     playerImg = h("img", "", player, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" });
@@ -63,8 +63,8 @@ export default {
     h("div", "", scrub, { position: "absolute", left: "20px", right: "20px", bottom: "22px", height: "5px", borderRadius: "3px", background: "rgba(255,255,255,0.25)" });
     this.prog = h("div", "", scrub, { position: "absolute", left: "20px", bottom: "22px", height: "5px", borderRadius: "3px", background: "#ff7f8f", width: "30%" });
     const meta = h("div", "", page2, { position: "absolute", left: "64px", top: "636px", width: "1040px" });
-    meta.innerHTML = `<div style="font-size:28px;font-weight:700;letter-spacing:-0.02em">One beam. Many rays. — Prism launch film (4K HDR)</div>
-      <div style="display:flex;align-items:center;gap:14px;margin-top:18px;color:#a3a7b5;font-size:18px"><span style="width:44px;height:44px;border-radius:50%;background:${GRAD_PRISM}"></span><span><b style="color:#e6e7ee">Prism Studio</b><br>2.4M views · 2 days ago</span></div>`;
+    meta.innerHTML = `<div style="font-size:28px;font-weight:700;letter-spacing:-0.02em">One beam. Many rays. — Nexus launch film (4K HDR)</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:18px;color:#a3a7b5;font-size:18px"><span style="width:44px;height:44px;border-radius:50%;background:${GRAD_NEXUS}"></span><span><b style="color:#e6e7ee">Nexus Studio</b><br>2.4M views · 2 days ago</span></div>`;
     const side = h("div", "", page2, { position: "absolute", left: "1140px", top: "28px", width: "240px" });
     side.innerHTML = Array.from({ length: 5 }, (_, i) => `<div style="height:120px;border-radius:12px;margin-bottom:18px;background:linear-gradient(135deg, ${spec(i * 2)}55, #1b1c22)"></div>`).join("");
     // floating in-page pill (design: dialogs.html)
@@ -88,14 +88,14 @@ export default {
     cx = cv.getContext("2d");
     cur = cursor(root);
     tClick = new KText(root, "Click any link.", { x: 960, y: 80, size: 72, weight: 720, align: "center", tracking: -0.04, mask: true }).anim("in", T("txt_clickany"), "rise", { stagger: 0.025 }).anim("out", T("txt_257") - 0.2, "up", { dur: 0.25, stagger: 0.01 });
-    odo257 = new Odo(root, { x: 150, y: 170, size: 150, weight: 800, digits: 3, decimals: 0, suffix: "ms", align: "left", suffixSize: 0.4, gradient: GRAD_PRISM });
+    odo257 = new Odo(root, { x: 150, y: 170, size: 150, weight: 800, digits: 3, decimals: 0, suffix: "ms", align: "left", suffixSize: 0.4, gradient: GRAD_NEXUS });
     odo257.root.style.opacity = "0";
-    t257sub = new KText(root, "from a browser click to Prism", { x: 154, y: 270, size: 34, weight: 560, color: "#a3a7b5", mask: true, tracking: -0.01 }).anim("in", T("txt_257") + 0.3, "rise", { stagger: 0.008 }).anim("out", T("video_in") - 0.3, "up", { dur: 0.25, stagger: 0.003 });
+    t257sub = new KText(root, "from a browser click to Nexus", { x: 154, y: 270, size: 34, weight: 560, color: "#a3a7b5", mask: true, tracking: -0.01 }).anim("in", T("txt_257") + 0.3, "rise", { stagger: 0.008 }).anim("out", T("video_in") - 0.3, "up", { dur: 0.25, stagger: 0.003 });
     tAny = new KText(root, "Any video.", { x: 150, y: 140, size: 120, weight: 760, tracking: -0.05, mask: true }).anim("in", T("txt_anyvideo"), "rise", { stagger: 0.04 }).anim("out", T("txt_8k") - 0.15, "up", { dur: 0.25, stagger: 0.01 });
-    t8k = new KText(root, "Up to 8K HDR.", { x: 150, y: 140, size: 120, weight: 760, tracking: -0.05, mask: true, gradient: GRAD_PRISM, seed: 9 }).anim("in", T("txt_8k"), "rise", { stagger: 0.03 }).anim("out", T("txt_sound") - 0.15, "up", { dur: 0.25, stagger: 0.01 });
+    t8k = new KText(root, "Up to 8K HDR.", { x: 150, y: 140, size: 120, weight: 760, tracking: -0.05, mask: true, gradient: GRAD_NEXUS, seed: 9 }).anim("in", T("txt_8k"), "rise", { stagger: 0.03 }).anim("out", T("txt_sound") - 0.15, "up", { dur: 0.25, stagger: 0.01 });
     tSound = new KText(root, "Or just the sound.", { x: 150, y: 140, size: 120, weight: 760, tracking: -0.05, mask: true }).anim("in", T("txt_sound"), "rise", { stagger: 0.025 }).anim("out", T("txt_sites") - 0.3, "up", { dur: 0.25, stagger: 0.01 });
     tSites = new KText(root, "Thousands of sites.", { x: 960, y: 540, size: 140, weight: 780, align: "center", tracking: -0.05 }).anim("in", T("txt_sites"), "zoom", { dur: 0.6, stagger: 0.02, order: "center" }).anim("out", T("arrow_form") - 0.1, "zoom", { dur: 0.3, stagger: 0.01 });
-    tEvery = new KText(root, "Download everything.", { x: 960, y: 930, size: 104, weight: 780, align: "center", tracking: -0.05, gradient: GRAD_PRISM, seed: 14 }).anim("in", T("arrow_slam"), "snap", { dur: 0.45, stagger: 0.02, order: "center" }).anim("out", T("arrow_dive") + 0.3, "down", { dur: 0.4, stagger: 0.01 });
+    tEvery = new KText(root, "Download everything.", { x: 960, y: 930, size: 104, weight: 780, align: "center", tracking: -0.05, gradient: GRAD_NEXUS, seed: 14 }).anim("in", T("arrow_slam"), "snap", { dur: 0.45, stagger: 0.02, order: "center" }).anim("out", T("arrow_dive") + 0.3, "down", { dur: 0.4, stagger: 0.01 });
     sh = new Shatter(root, ctx.W, ctx.H, { origin: [960, 540], cols: 11, rows: 7, seed: 9, dur: 0.8 });
   },
   update(t, ctx) {
@@ -121,7 +121,7 @@ export default {
     const sw = seg(t, tvi - 0.15, tvi + 0.35, E.inOutQuart);
     st(page1, { transform: `translateX(${(-sw * 100).toFixed(2)}%)` });
     st(page2, { transform: `translateX(${((1 - sw) * 100).toFixed(2)}%)` });
-    bro.addr.innerHTML = t < tvi ? `<span style="color:#6d7284">⌂</span>&nbsp;https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/` : `<span style="color:#6d7284">⌂</span>&nbsp;https://video.example.com/watch?v=prism-launch`;
+    bro.addr.innerHTML = t < tvi ? `<span style="color:#6d7284">⌂</span>&nbsp;https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/` : `<span style="color:#6d7284">⌂</span>&nbsp;https://video.example.com/watch?v=nexus-launch`;
     // hover/click highlight on the ISO row
     const row = page1.querySelector("#row3");
     if (row) row.style.background = t > tcl - 0.5 && t < tcl + 1 ? "rgba(42,91,215,0.10)" : "transparent";
@@ -165,7 +165,7 @@ export default {
       for (const c of clicks) if (t >= c && t < c + 0.5) { cd = t - c; press = t < c + 0.1 ? 1 : 0; }
       cur.at(cp[0], cp[1], press, cd);
     }
-    // ---- Prism capture dialog pops out of the browser at the click
+    // ---- Nexus capture dialog pops out of the browser at the click
     const dt = t - (tcl + 0.18);
     const dsp = spring(dt, 2.2, 0.5);
     const shrink = seg(t, T("click_start2") + 0.1, T("click_start2") + 0.6, E.inCubic);

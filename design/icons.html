@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-accent="prism">
+<html lang="en" data-theme="dark" data-accent="nexus">
 <head>
 <meta charset="utf-8">
-<title>Prism — Icons</title>
+<title>Nexus — Icons</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="../app/src/design/fonts.css">
@@ -44,7 +44,7 @@
 <body>
 <header>
   <div>
-    <h1>Prism Icons</h1>
+    <h1>Nexus Icons</h1>
     <p>Original set · 24 × 24 grid · 1.75 stroke · round caps & joins · currentColor</p>
   </div>
   <div class="meta"><span><b id="count"></b> icons</span><span>Shown at <b>48</b> · <b>24</b> · <b>18</b> · <b>16</b> px</span></div>
@@ -59,7 +59,7 @@
   <div class="strip accent" id="strip14"></div>
 </section>
 <script>
-  var G = window.PRISM_ICON_GROUPS, root = document.getElementById("root"), total = 0;
+  var G = window.NEXUS_ICON_GROUPS, root = document.getElementById("root"), total = 0;
   var titles = { toolbar: "Toolbar", categories: "Categories", files: "File types", status: "Download status", actions: "Actions & system", window: "Window & navigation", media: "Media" };
   Object.keys(G).forEach(function (g) {
     var s = document.createElement("section");
@@ -73,7 +73,7 @@
     s.appendChild(grid); root.appendChild(s);
   });
   document.getElementById("count").textContent = total;
-  var all = Object.keys(window.PRISM_ICONS).sort();
+  var all = Object.keys(window.NEXUS_ICONS).sort();
   document.getElementById("strip16").innerHTML = all.map(function (n) { return icon(n, 16); }).join("");
   document.getElementById("strip14").innerHTML = all.map(function (n) { return icon(n, 14, "", 2); }).join("");
   if (location.search.indexOf("grid") >= 0) document.body.classList.add("grid-on");

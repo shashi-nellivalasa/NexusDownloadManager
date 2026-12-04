@@ -3,7 +3,7 @@
 (function () {
   var q = new URLSearchParams(location.search);
   document.documentElement.dataset.theme = q.get("theme") || "dark";
-  document.documentElement.dataset.accent = "prism";
+  document.documentElement.dataset.accent = "nexus";
 
   /** Spectral fan of segmented rays (the brand motif) as an SVG string. */
   window.raysSvg = function (opts) {

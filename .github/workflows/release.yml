@@ -9,28 +9,40 @@ permissions:
   contents: read
 
 jobs:
+  config:
+    name: Load release config
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.parse.outputs.matrix }}
+      has_desktop: ${{ steps.parse.outputs.has_desktop }}
+      android: ${{ steps.parse.outputs.android }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/ci-config.json
+          persist-credentials: false
+      - id: parse
+        run: |
+          cfg=".github/ci-config.json"
+          matrix=$(jq -c '[
+            (if .windows then {"name":"windows-x64","os":"windows-latest","target":"x86_64-pc-windows-msvc","bundles":"nsis,msi"} else empty end),
+            (if .ubuntu then {"name":"linux-x64","os":"ubuntu-22.04","target":"x86_64-unknown-linux-gnu","bundles":"deb,rpm,appimage"} else empty end),
+            (if .macos then {"name":"macos-arm64","os":"macos-15","target":"aarch64-apple-darwin","bundles":"app,dmg"}, {"name":"macos-x64","os":"macos-15","target":"x86_64-apple-darwin","bundles":"app,dmg"} else empty end)
+          ]' "$cfg")
+          has_desktop=$(jq -r '(.windows or .ubuntu or .macos)' "$cfg")
+          android=$(jq -r '.android // false' "$cfg")
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "has_desktop=$has_desktop" >> "$GITHUB_OUTPUT"
+          echo "android=$android" >> "$GITHUB_OUTPUT"
+
   build:
     name: Build ${{ matrix.name }}
+    needs: config
+    if: needs.config.outputs.has_desktop == 'true'
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - name: windows-x64
-            os: windows-latest
-            target: x86_64-pc-windows-msvc
-            bundles: nsis,msi
-          - name: linux-x64
-            os: ubuntu-22.04
-            target: x86_64-unknown-linux-gnu
-            bundles: deb,rpm,appimage
-          - name: macos-arm64
-            os: macos-15
-            target: aarch64-apple-darwin
-            bundles: app,dmg
-          - name: macos-x64
-            os: macos-15            # cross-compiles x86_64 on Apple Silicon (Intel runners are being retired)
-            target: x86_64-apple-darwin
-            bundles: app,dmg
+        include: ${{ fromJson(needs.config.outputs.matrix) }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -88,23 +100,23 @@ jobs:
           M=target/${{ matrix.target }}/release/bundle/macos
           V=$(node -p "require('./app/src-tauri/tauri.conf.json').version")
           A=$([ "${{ matrix.target }}" = aarch64-apple-darwin ] && echo aarch64 || echo x64)
-          mv "$M/Prism.app.tar.gz" "$M/Prism_${V}_${A}.app.tar.gz"
-          mv "$M/Prism.app.tar.gz.sig" "$M/Prism_${V}_${A}.app.tar.gz.sig"
+          mv "$M/Nexus.app.tar.gz" "$M/Nexus_${V}_${A}.app.tar.gz"
+          mv "$M/Nexus.app.tar.gz.sig" "$M/Nexus_${V}_${A}.app.tar.gz.sig"
       - name: DMG with the browser extension next to the app (macOS)
         if: runner.os == 'macOS'
         run: |
           set -euo pipefail
           B=target/${{ matrix.target }}/release/bundle
           DMG=$(ls "$B"/dmg/*.dmg)
-          STAGE=$(mktemp -d)/Prism
+          STAGE=$(mktemp -d)/Nexus
           mkdir -p "$STAGE/Browser Extension"
-          cp -R "$B/macos/Prism.app" "$STAGE/"
+          cp -R "$B/macos/Nexus.app" "$STAGE/"
           ln -s /Applications "$STAGE/Applications"
           cp -R extension/build/chromium "$STAGE/Browser Extension/Chrome, Edge, Brave"
           cp -R extension/build/firefox "$STAGE/Browser Extension/Firefox"
           cp packaging/macos/README-extension.txt "$STAGE/Browser Extension/How to install.txt"
           rm -f "$DMG"
-          hdiutil create -volname "Prism" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
+          hdiutil create -volname "Nexus" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
           hdiutil imageinfo "$DMG" | head -5
       - name: Portable zip (Windows)
         if: runner.os == 'Windows'
@@ -112,7 +124,7 @@ jobs:
         run: ./scripts/make-portable.ps1 -Target ${{ matrix.target }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: prism-${{ matrix.name }}
+          name: nexus-${{ matrix.name }}
           path: |
             target/${{ matrix.target }}/release/bundle/**/*.exe
             target/${{ matrix.target }}/release/bundle/**/*.msi
@@ -127,19 +139,58 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: runner.os == 'Linux'
         with:
-          name: prism-extension
+          name: nexus-extension
           path: extension/build/*.zip
+
+  android:
+    name: Build android-apk
+    needs: config
+    if: needs.config.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - name: Install Android NDK
+        run: sdkmanager "ndk;27.0.12077973" "platforms;android-34" "build-tools;34.0.0"
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+          targets: aarch64-linux-android,armv7-linux-androideabi
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install dependencies & build frontend
+        run: |
+          npm ci --prefix app
+          npm run build --prefix app
+      - name: Build Android APK
+        working-directory: app
+        env:
+          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.0.12077973
+        run: npx tauri android build --apk
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nexus-android-apk
+          path: app/src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: ignore
 
   publish:
     name: Publish GitHub release
-    needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, android]
+    if: always() && startsWith(github.ref, 'refs/tags/v') && (needs.build.result == 'success' || needs.build.result == 'skipped') && (needs.android.result == 'success' || needs.android.result == 'skipped') && (needs.build.result == 'success' || needs.android.result == 'success')
     runs-on: ubuntu-latest
     env:
       # Where the in-app updater downloads its bundles from. Publishing there needs the
       # UPDATES_TOKEN secret (a fine-grained token with Contents: read and write on that
       # repository only); without it, latest.json points at this release's own files.
-      UPDATES_REPO: FortoGraphy/prism-updates
+      UPDATES_REPO: FortoGraphy/nexus-updates
     permissions:
       contents: write
       # Build provenance: a Sigstore certificate for the signature, then storing the attestation.
@@ -159,7 +210,7 @@ jobs:
         run: |
           mkdir -p out
           find artifacts -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.dmg' -o -name '*.deb' \
-            -o -name '*.rpm' -o -name '*.AppImage' -o -name '*.zip' -o -name '*.app.tar.gz' \) -exec cp {} out/ \;
+            -o -name '*.rpm' -o -name '*.AppImage' -o -name '*.zip' -o -name '*.app.tar.gz' -o -name '*.apk' \) -exec cp {} out/ \;
           # Manifest for the in-app updater (signatures come from the .sig files).
           if [ -n "$UPDATES_TOKEN" ]; then
             export UPDATE_BASE_URL="https://github.com/${UPDATES_REPO}/releases/download/${GITHUB_REF_NAME}/"
@@ -172,7 +223,7 @@ jobs:
           cat latest.json
           cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt && mv ../latest.json .
       # Unsigned binaries can still be traced to this workflow and commit:
-      # gh attestation verify <file> -R FortoGraphy/prism-download-manager
+      # gh attestation verify <file> -R shashi-nellivalasa/NexusDownloadManager
       # Done before the release exists, so no file is ever published without it.
       - name: Attest build provenance
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2

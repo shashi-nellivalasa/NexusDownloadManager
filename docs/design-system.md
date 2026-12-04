@@ -1,4 +1,4 @@
-# Prism Design System
+# Nexus Design System
 
 Direction: **Obsidian Glass** (see `design/DECISION.md`). Calm obsidian solids for data, liquid glass
 for floating chrome, one spectral signature for moving bytes.
@@ -29,7 +29,7 @@ import "./design/components.css";
 ```
 
 ```html
-<html data-theme="dark" data-accent="prism" data-density="comfortable" class="">  <!-- add "no-blur" / "reduce-motion" from settings -->
+<html data-theme="dark" data-accent="nexus" data-density="comfortable" class="">  <!-- add "no-blur" / "reduce-motion" from settings -->
 ```
 
 ---
@@ -63,7 +63,7 @@ Derived: `--accent-soft` (14 %), `--accent-softer` (8 %), `--accent-border` (35 
 
 | Accent | Dark text / solid / on-solid | Light text / solid / on-solid |
 |---|---|---|
-| **prism** (default, signature violet-blue) | `#8e8cff` / `#6461f2` / `#fff` | `#4f4be0` / `#5653ea` / `#fff` |
+| **nexus** (default, signature violet-blue) | `#8e8cff` / `#6461f2` / `#fff` | `#4f4be0` / `#5653ea` / `#fff` |
 | cyan | `#4fd3ee` / `#36c5e6` / `#03141b` | `#0a7899` / `#0b7fa0` / `#fff` |
 | emerald | `#46d99c` / `#2fc489` / `#04150e` | `#087f53` / `#087f53` / `#fff` |
 | amber | `#f5bd55` / `#f2b54a` / `#1a1203` | `#a35f00` / `#a86200` / `#fff` |
@@ -90,7 +90,7 @@ Each status colour has an `-rgb` triplet (`--success-rgb` …) for tinted backgr
 
 `--spectrum-1 … 8` (dark: `#8b7bff #6a8cff #46a8ff #2fcbe6 #2ed3a9 #7ad66a #f2c14e #ff7f8f`; light uses
 deeper variants). Used **only** for: connection n → `--spectrum-((n-1) % 8 + 1)` in segment bars and
-lanes, the logo, the completion burst, and `--gradient-prism` in marketing. Never for buttons, text or status.
+lanes, the logo, the completion burst, and `--gradient-nexus` in marketing. Never for buttons, text or status.
 
 File-type tints for icon tiles: `--type-video | audio | image | archive | document | program | other`.
 
@@ -124,9 +124,9 @@ ambient light pool (worst case).
 | danger `#c42f35` | 5.3 | 5.5 | 4.9 | 4.4 * |
 | info `#0a70a0` | 5.3 | 5.5 | 4.9 | 4.4 * |
 
-**Accents**: accent text on `surface-base` — dark ≥ 6.7:1 (prism 6.7, rose 8.7, others ≥ 10.7),
-light ≥ 4.8:1 (prism 5.95, cyan 4.89, emerald 4.87, amber 4.84, rose 5.26, graphite 13.0).
-Text on accent solids: prism 4.63 / 5.50, cyan 9.19 / 4.61, emerald 8.38 / 5.03, amber 10.15 / 4.76,
+**Accents**: accent text on `surface-base` — dark ≥ 6.7:1 (nexus 6.7, rose 8.7, others ≥ 10.7),
+light ≥ 4.8:1 (nexus 5.95, cyan 4.89, emerald 4.87, amber 4.84, rose 5.26, graphite 13.0).
+Text on accent solids: nexus 4.63 / 5.50, cyan 9.19 / 4.61, emerald 8.38 / 5.03, amber 10.15 / 4.76,
 rose 4.70 / 4.81, graphite 15.2 / 15.9 (dark / light). **All body-text pairs pass AA (4.5:1).**
 
 \* Rule: status and accent colours are used as **text** only on solid surfaces. On glass, coloured
@@ -257,10 +257,10 @@ exits · `--ease-in-out (.65,0,.35,1)` loops · `--ease-spring (.34,1.36,.64,1)`
 
 What animates: progress fills (`transform: scaleX`, linear 250 ms), shimmer on active fills (transform
 only, child of the fill so it never leaks into the track), live write-heads on connection lanes, the
-live status dot pulse, dialogs/popovers (`prism-pop-in`: 4 px rise + fade, 200 ms), toasts, row
+live status dot pulse, dialogs/popovers (`nexus-pop-in`: 4 px rise + fade, 200 ms), toasts, row
 insert/remove (height + fade, 200 ms), segmented thumb, switch knob. **Nothing else moves while idle.**
-Keyframes: `prism-shimmer`, `prism-indeterminate`, `prism-pulse`, `prism-pop-in`, `prism-fade-in`,
-`prism-spin` (+ `.anim-pop-in`, `.anim-fade-in`, `.anim-pulse`, `.anim-spin`).
+Keyframes: `nexus-shimmer`, `nexus-indeterminate`, `nexus-pulse`, `nexus-pop-in`, `nexus-fade-in`,
+`nexus-spin` (+ `.anim-pop-in`, `.anim-fade-in`, `.anim-pulse`, `.anim-spin`).
 
 Reduced motion (`prefers-reduced-motion` or `<html class="reduce-motion">`): loops stop, transitions
 become 1 ms; progress values still update (information, not decoration). Pause shimmer when the window
@@ -305,7 +305,7 @@ file-document, file-pdf, file-exe, file-code, file-font, disk-image, torrent) ·
 · `actions` (folder-open, open-file, copy, link, refresh-url, retry, move, rename, properties, checksum,
 shield, power, sleep, lock, lock-closed, lock-open, key, sound, sound-off, clipboard, browser, puzzle,
 globe, proxy, hard-drive, activity, bolt, calendar, clock, history, eye, user, bell, tag, star, list,
-grid, sidebar, x-circle, prism) · `window` (chevron-*, chevrons-up-down, chevrons-right, arrow-*,
+grid, sidebar, x-circle, nexus) · `window` (chevron-*, chevrons-up-down, chevrons-right, arrow-*,
 close, minimize, maximize, restore, pin, mini-mode, sun, moon, monitor, check, plus, minus, info,
 warning, play, external, drag-handle, sort-asc, sort-desc) · `media` (magnet, subtitle, hdr,
 music-note, playlist, thumbnail, picture-in-picture).
@@ -331,7 +331,7 @@ music-note, playlist, thumbnail, picture-in-picture).
 | Menu / context menu | `.menu.glass-strong.blur-sm` + `.menu__item` (`.kbd-hint`, `--danger`), `.menu__sep`, `.menu__label` | min 220 w, 5 px padding, radius 10; items 28 h, radius 6, icon 15 secondary; hover = accent solid with contrast text. Destructive item last, red. |
 | Tooltip | `.tooltip` | Inverse surface, 12/500, radius 7, 5 × 8 padding, optional `.kbd`. Delay 500 ms in, 0 out; 140 ms fade. |
 | Toast | `.toast.glass-strong.blur-md` | 320+ w, radius 12, 12 padding, 32 px status tile, one action button. Bottom-right, stack upward, 5 s auto-dismiss (pause on hover). |
-| Dialog | `.dialog` (+ `__header`, `__title`, `__body`, `__footer`) on `.glass-strong` | Radius 16, `--shadow-4`; header 16/600 title; footer with `--divider` top, secondary actions left, Cancel + primary right. Enter: `prism-pop-in` 200 ms; scrim `--scrim` for in-window modals. |
+| Dialog | `.dialog` (+ `__header`, `__title`, `__body`, `__footer`) on `.glass-strong` | Radius 16, `--shadow-4`; header 16/600 title; footer with `--divider` top, secondary actions left, Cancel + primary right. Enter: `nexus-pop-in` 200 ms; scrim `--scrim` for in-window modals. |
 | Window caption | `.caption` + `.caption__btn(--close)` | 44–46 × bar height, close hover `#c42b1c` (Windows convention). Custom title bars use `.drag-region` / `.no-drag`. |
 
 ---
@@ -359,12 +359,12 @@ music-note, playlist, thumbnail, picture-in-picture).
 
 | File | Use |
 |---|---|
-| `logo-mark.svg` | Universal mark (indigo glass prism, 5 segmented spectral rays) — works on light & dark |
+| `logo-mark.svg` | Universal mark (indigo glass nexus, 5 segmented spectral rays) — works on light & dark |
 | `logo-mark-on-dark.svg` | White-glass mark for dark tiles / dark UI |
 | `logo-mark-mono.svg` | Single colour, `currentColor` |
-| `logo-wordmark-dark.svg` / `-light.svg` | Mark + "Prism" (Inter 640, outlined) for **dark** / **light** backgrounds |
-| `app-icon.svg` | 1024 master: obsidian rounded tile, ambient violet light, glass prism, rays bleeding off the edge |
-| `app-icon-small.svg` | Hand-tuned ≤ 32 px master (solid white prism + 3 rays) |
+| `logo-wordmark-dark.svg` / `-light.svg` | Mark + "Nexus" (Inter 640, outlined) for **dark** / **light** backgrounds |
+| `app-icon.svg` | 1024 master: obsidian rounded tile, ambient violet light, glass nexus, rays bleeding off the edge |
+| `app-icon-small.svg` | Hand-tuned ≤ 32 px master (solid white nexus + 3 rays) |
 | `app-icon.ico` | Multi-size ICO: 16/24/32 from the small master, 48–256 from the full art |
 | `tauri-icons/` | Tauri set (`icon.ico` = hand-tuned ICO, `icon.icns`, PNGs, Windows Store logos) |
 | `tray/tray-{idle,downloading,paused,error}-{light,dark}.svg` | `light` = white glyph for **dark** taskbars, `dark` = ink glyph for light taskbars; state badge bottom-right with a 1 px knock-out |

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Prism — screenshot</title>
+<title>Nexus — screenshot</title>
 <script src="mk.js"></script>
 <link rel="stylesheet" href="mk.css">
 <script src="../../design/assets/icons.js"></script>
@@ -86,15 +86,15 @@
   var light = document.documentElement.dataset.theme === "light";
   var S = {
     main: {
-      eyebrow: "The main window", title: 'Calm, dense, <span class="prism-text">fast.</span>',
+      eyebrow: "The main window", title: 'Calm, dense, <span class="nexus-text">fast.</span>',
       lede: "Every download at a glance — live progress, speed and ETA, with a details pane that shows each connection at work.",
       points: [["activity", "Up to 32 connections per file, tuned automatically"], ["filter", "Categories, queues, filters and instant search"], ["list", "Virtualized list — thousands of rows, no lag"]],
       scene: '<div class="shot" style="left:760px;top:252px;width:1560px"><img data-shot="main" alt=""></div>',
     },
     video: {
-      eyebrow: "Video downloads", title: 'Any video. <span class="prism-text">Up to 8K HDR.</span>',
-      lede: "The browser extension adds a Download button to video pages. Pick a quality and Prism handles the rest.",
-      points: [["hdr", "4K · 8K · HDR · 60 fps, or audio only"], ["subtitle", "Subtitles, chapters and thumbnails embedded"], ["bolt", "Accelerated with Prism’s multi-connection engine"]],
+      eyebrow: "Video downloads", title: 'Any video. <span class="nexus-text">Up to 8K HDR.</span>',
+      lede: "The browser extension adds a Download button to video pages. Pick a quality and Nexus handles the rest.",
+      points: [["hdr", "4K · 8K · HDR · 60 fps, or audio only"], ["subtitle", "Subtitles, chapters and thumbnails embedded"], ["bolt", "Accelerated with Nexus’s multi-connection engine"]],
       scene:
         '<div class="browser" style="left:740px;top:220px;width:1260px;height:1060px">' +
         '<div class="bbar"><div class="btab"><i></i>Big Buck Bunny 60fps 4K — Official Blender…</div><div class="btab off">New tab</div></div>' +
@@ -104,25 +104,25 @@
         '<div class="shot shot--tight" style="left:1620px;top:470px;width:680px"><img data-shot="video" alt=""></div>',
     },
     scheduler: {
-      eyebrow: "Queues & scheduler", title: 'Set it. Sleep. <span class="prism-text">Done.</span>',
+      eyebrow: "Queues & scheduler", title: 'Set it. Sleep. <span class="nexus-text">Done.</span>',
       lede: "Queues run on the days and hours you choose, stop when the work day starts and put the PC to sleep when finished.",
       points: [["calendar", "Once, daily or on chosen weekdays"], ["power", "Sleep, hibernate, shut down, lock or run a command"], ["drag-handle", "Reorder files by dragging"]],
       scene: '<div class="shot" style="left:760px;top:252px;width:1560px"><img data-shot="scheduler" alt=""></div>',
     },
     grabber: {
-      eyebrow: "Site grabber", title: 'Crawl a site. <span class="prism-text">Keep what matters.</span>',
-      lede: "Point Prism at a page, set the depth and file types, and download exactly the files you tick.",
+      eyebrow: "Site grabber", title: 'Crawl a site. <span class="nexus-text">Keep what matters.</span>',
+      lede: "Point Nexus at a page, set the depth and file types, and download exactly the files you tick.",
       points: [["globe", "Depth, scope and exclude rules — with login"], ["images", "Presets for images, video, documents, archives"], ["checksum", "Projects are saved, so you can crawl again later"]],
       scene: '<div class="shot" style="left:760px;top:252px;width:1560px"><img data-shot="grabber" alt=""></div>',
     },
     settings: {
-      eyebrow: "Make it yours", title: 'Light, dark, <span class="prism-text">and six accents.</span>',
+      eyebrow: "Make it yours", title: 'Light, dark, <span class="nexus-text">and six accents.</span>',
       lede: "Two hand-tuned themes, liquid glass you can turn off, compact rows for power users and full keyboard control.",
-      points: [["sun", "Follows your system theme automatically"], ["prism", "Liquid glass with a solid no-blur fallback"], ["list", "Every action has a keyboard shortcut"]],
+      points: [["sun", "Follows your system theme automatically"], ["nexus", "Liquid glass with a solid no-blur fallback"], ["list", "Every action has a keyboard shortcut"]],
       scene: '<div class="shot" style="left:760px;top:252px;width:1560px"><img data-shot="settings" alt=""></div>',
     },
     details: {
-      eyebrow: "Download details", title: 'Watch every <span class="prism-text">ray.</span>',
+      eyebrow: "Download details", title: 'Watch every <span class="nexus-text">ray.</span>',
       lede: "Each connection gets its own lane and colour. Idle connections steal work from slow ones, so the file finishes together.",
       points: [["activity", "Live lanes, file map and a 60-second speed graph"], ["speed-limiter", "Per-download speed limit and connection count"], ["shield", "Resumable, verified, crash-safe"]],
       scene:
@@ -130,7 +130,7 @@
         '<div class="shot shot--tight" style="left:1860px;top:1185px;width:430px"><img data-shot="mini" alt=""></div>',
     },
     desktop: {
-      eyebrow: "Stays out of your way", title: 'Quiet until <span class="prism-text">you need it.</span>',
+      eyebrow: "Stays out of your way", title: 'Quiet until <span class="nexus-text">you need it.</span>',
       lede: "Downloads from the browser open a compact dialog, finish with a gentle notice, and a mini window keeps watch.",
       points: [["download", "Download File dialog with size, resume and space checks"], ["mini-mode", "Always-on-top mini window"], ["status-completed", "Completion dialog: open, show in folder, copy path"]],
       scene:
@@ -142,7 +142,7 @@
   };
   var c = S[key];
   document.getElementById("copy").innerHTML =
-    '<div class="brandrow"><span class="tile" id="tile"></span>Prism</div>' +
+    '<div class="brandrow"><span class="tile" id="tile"></span>Nexus</div>' +
     '<div class="eyebrow">' + c.eyebrow + "</div><h1 class=\"display\">" + c.title + '</h1><p class="lede">' + c.lede + "</p>" +
     "<ul>" + c.points.map(function (p) { return "<li>{{icon:" + p[0] + ":22}}<span>" + p[1] + "</span></li>"; }).join("") + "</ul>";
   document.getElementById("scene").innerHTML = c.scene;

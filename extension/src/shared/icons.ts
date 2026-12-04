@@ -1,11 +1,11 @@
-/** Inline SVG icons (drawn for Prism; no third-party icon sets). */
+/** Inline SVG icons (drawn for Nexus; no third-party icon sets). */
 
 let gradSeq = 0;
 
-/** The Prism mark: a glass prism splitting a white ray into a spectrum. */
-export function prismMark(size = 18): string {
-  const g = `prism-g${++gradSeq}`;
-  return `<svg class="prism-mark" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+/** The Nexus mark: a glass nexus splitting a white ray into a spectrum. */
+export function nexusMark(size = 18): string {
+  const g = `nexus-g${++gradSeq}`;
+  return `<svg class="nexus-mark" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 <defs><linearGradient id="${g}" x1="5" y1="4" x2="19" y2="19" gradientUnits="userSpaceOnUse">
 <stop offset="0" stop-color="#bff3ff"/><stop offset=".55" stop-color="#9fb4ff"/><stop offset="1" stop-color="#c39bff"/></linearGradient></defs>
 <path d="M1.2 13.6 7.6 12.1" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>

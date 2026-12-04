@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Prism — A2 poster</title>
+<title>Nexus — A2 poster</title>
 <script src="pk.js"></script>
 <link rel="stylesheet" href="ps.css">
 <script src="../../../design/assets/icons.js"></script>
@@ -72,9 +72,9 @@
   var stage = document.getElementById("stage");
   var kvSrc = q.get("kv"); // optional raster key visual (e.g. Blender still)
 
-  var bar = '<div class="bar"><span class="word"><span class="tile" id="tile"></span>Prism</span><span class="platforms">Windows · Linux · macOS</span></div>';
+  var bar = '<div class="bar"><span class="word"><span class="tile" id="tile"></span>Nexus</span><span class="platforms">Windows · Linux · macOS</span></div>';
   var foot = function (note) {
-    return '<div class="foot"><div><b>Prism</b> — the multi-connection download manager<br>' + note + '</div><div style="text-align:right">Browser extension for Chromium & Firefox<br>Rust engine · Tauri app</div></div>';
+    return '<div class="foot"><div><b>Nexus</b> — the multi-connection download manager<br>' + note + '</div><div style="text-align:right">Browser extension for Chromium & Firefox<br>Rust engine · Tauri app</div></div>';
   };
   var feats = function (list) {
     return '<div class="feats">' + list.map(function (f) { return '<span class="feat">{{icon:' + f[0] + ':30:1.9}}' + f[1] + "</span>"; }).join("") + "</div>";
@@ -86,8 +86,8 @@
       '<div class="kv" style="left:0;right:0;top:130px;height:910px">' +
       (kvSrc ? '<img src="' + kvSrc + '" style="width:100%;height:100%;object-fit:cover">' : keyVisual({ theme: theme, aspect: "xMidYMid slice" })) + "</div>" +
       bar +
-      '<div class="copy" style="top:1030px"><h1 class="claim display">One beam.<br><span class="prism-text">Many rays.</span></h1>' +
-      '<p class="sub">Prism splits every download into up to 32 parallel connections — and keeps every one of them busy until the very last byte.</p>' +
+      '<div class="copy" style="top:1030px"><h1 class="claim display">One beam.<br><span class="nexus-text">Many rays.</span></h1>' +
+      '<p class="sub">Nexus splits every download into up to 32 parallel connections — and keeps every one of them busy until the very last byte.</p>' +
       feats([["activity", "Up to 32 connections"], ["shield", "Crash-safe resume"], ["browser", "Browser & video capture"]]) +
       "</div>" + foot("Resumes after crashes, reboots and dropped connections.");
   } else if (key === "engine") {
@@ -97,7 +97,7 @@
     html +=
       bar +
       '<div class="lanes-wrap glasspanel"><div class="lh"><span>16 CONNECTIONS</span><span>ONE FILE · 6.2 GB</span></div><div class="lanes2">' + lanes + "</div></div>" +
-      '<div class="copy" style="top:850px"><div class="eyebrow">The Prism engine</div><h1 class="claim display" style="font-size:136px">16 connections.<br><span class="prism-text">One file.</span></h1>' +
+      '<div class="copy" style="top:850px"><div class="eyebrow">The Nexus engine</div><h1 class="claim display" style="font-size:136px">16 connections.<br><span class="nexus-text">One file.</span></h1>' +
       '<p class="sub">Idle connections steal work from slow ones, so the whole file finishes together. Data goes straight to its final place on disk — no merging step.</p>' +
       '<div class="stats"><div class="stat glasspanel"><b class="tnum">966 <small style="font-size:30px;font-weight:600">MiB/s</small></b><span>raw throughput, measured¹</span></div>' +
       '<div class="stat glasspanel"><b>≈15×</b><span>faster than one connection on throttling servers²</span></div>' +
@@ -113,7 +113,7 @@
       '<div class="fmt glasspanel"><div class="ic" style="background:linear-gradient(160deg,#ff8aa5,#e0446e)">{{icon:music-note:44:1.8}}</div><h3>MP3</h3><p>Just the audio, ready for any player.</p>' +
       '<ul><li class="on"><span><b>320 kbps</b></span><em>~25 MB</em></li><li><span>Cover art</span><em>embedded</em></li><li><span>Title & artist</span><em>tagged</em></li></ul></div>' +
       "</div>" +
-      '<h1 class="claim display" style="margin-top:64px;font-size:150px">Any video.<br><span class="prism-text">MP4 or MP3.</span></h1>' +
+      '<h1 class="claim display" style="margin-top:64px;font-size:150px">Any video.<br><span class="nexus-text">MP4 or MP3.</span></h1>' +
       '<p class="sub">Click “Download video” on the page, pick a format — done.</p>' +
       feats([["browser", "One click from the browser"], ["bolt", "Multi-connection speed"]]) +
       "</div>" + foot("Works with sites supported by yt-dlp. Download only what you have the rights to.");

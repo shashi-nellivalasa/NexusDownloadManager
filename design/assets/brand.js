@@ -1,7 +1,7 @@
 // Inline brand marks for the HTML mockups (kept in sync with assets/brand/*.svg).
 (function () {
   var uid = 0;
-  // Full-colour mark: glass prism, white beam in, five segmented spectral rays out.
+  // Full-colour mark: glass nexus, white beam in, five segmented spectral rays out.
   window.logoMark = function (size, ink) {
     var id = "pm" + uid++;
     var W = ink ? "#151826" : "#fff";

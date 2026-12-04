@@ -1,5 +1,5 @@
-# Outlines "Prism" from the bundled Inter variable font (needs fonttools + brotli).
-# python wordmark.py app/src/design/fonts/InterVariable-latin.woff2 Prism 640 32 100 -0.02 > wordmark.json
+# Outlines "Nexus" from the bundled Inter variable font (needs fonttools + brotli).
+# python wordmark.py app/src/design/fonts/InterVariable-latin.woff2 Nexus 640 32 100 -0.02 > wordmark.json
 import sys, json
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont

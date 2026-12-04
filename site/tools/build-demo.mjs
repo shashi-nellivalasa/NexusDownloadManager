@@ -1,4 +1,4 @@
-// Builds the live demo's app (site/demo/app/) from app/: the real Prism UI with its in-memory
+// Builds the live demo's app (site/demo/app/) from app/: the real Nexus UI with its in-memory
 // demo backend (app/src/lib/mock.ts), opened in frames by site/demo/index.html.
 // Run after a release, from the repository root:  node site/tools/build-demo.mjs
 import { execSync } from "node:child_process";

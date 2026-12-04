@@ -17,14 +17,14 @@ Run them from this directory. `corpus/` collects the inputs the fuzzer finds int
 
 | Target | What it feeds | What must hold |
 |---|---|---|
-| `video_index` | the start of a video file to `prism_video::index::parse` | no panic, and a part's span is never empty |
+| `video_index` | the start of a video file to `nexus_video::index::parse` | no panic, and a part's span is never empty |
 | `file_name` | a `Content-Disposition` header and a URL path to the file-name derivation | the name is never empty, at most 200 bytes, with no `/`, `\`, control character or trailing dot or space |
 | `hls_playlist` | a playlist to variant listing, then to variant choice (master) or track building (media) | no panic, the chosen variant exists, and a track's segment URLs fit the URL budget |
 | `dash_manifest` | an MPD to variant listing, then to download planning for each kind of selection | no panic, and every track's segment URLs fit the URL budget |
 | `dash_template` | a `SegmentTemplate` string and its values to the expansion that builds each segment URL | no panic, and the expansion stays within a fixed number of bytes per template byte |
 
 The HLS and DASH targets reach crate-private parsers through the `fuzzing` feature of
-`prism-engine` (`src/fuzzing.rs`), which the app never enables. `dash_manifest` runs with `-O`,
+`nexus-engine` (`src/fuzzing.rs`), which the app never enables. `dash_manifest` runs with `-O`,
 without debug assertions: quick-xml 0.42, under `dash-mpd-core`, trips a `debug_assert_eq!` of its
 deserializer on some malformed XML within seconds, where a release build returns an error.
 

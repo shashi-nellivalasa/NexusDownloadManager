@@ -1,4 +1,4 @@
-// Frame-exact capture of the REAL Prism UI (browser demo backend) with a virtual clock.
+// Frame-exact capture of the REAL Nexus UI (browser demo backend) with a virtual clock.
 //
 // The demo backend animates with setInterval (4 Hz engine ticks) and CSS transitions, so a
 // plain screen recording is neither smooth nor reproducible. This script injects a virtual

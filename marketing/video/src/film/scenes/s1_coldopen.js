@@ -1,5 +1,5 @@
-// 1 · Cold open (0 – 11.4 s): beam → prism → rays; "One beam. Many rays."; logo lockup.
-import { h, st, clamp, lerp, seg, E, T, Seq, KText, drawSparks, glowDot, neonLine, rng, spec, decay, GRAD_PRISM, ASSET, noise1 } from "../lib.js";
+// 1 · Cold open (0 – 11.4 s): beam → nexus → rays; "One beam. Many rays."; logo lockup.
+import { h, st, clamp, lerp, seg, E, T, Seq, KText, drawSparks, glowDot, neonLine, rng, spec, decay, GRAD_NEXUS, ASSET, noise1 } from "../lib.js";
 import { loadGeom, logoMark } from "./common.js";
 
 const RAY_COLORS = ["#ff7f8f", "#f2c14e", "#7ad66a", "#2ed3a9", "#2fcbe6", "#46a8ff", "#6a8cff", "#8b7bff"];
@@ -22,14 +22,14 @@ export default {
     // type block (upper right, above the rays)
     block = h("div", "layer", root);
     txtA = new KText(block, "One beam.", { x: 1080, y: 250, size: 132, weight: 680, tracking: -0.045, mask: true, glow: "0 0 40px rgba(180,180,255,0.25)" });
-    txtB = new KText(block, "Many rays.", { x: 1080, y: 395, size: 132, weight: 680, tracking: -0.045, gradient: GRAD_PRISM, seed: 11 });
+    txtB = new KText(block, "Many rays.", { x: 1080, y: 395, size: 132, weight: 680, tracking: -0.045, gradient: GRAD_NEXUS, seed: 11 });
     txtA.anim("in", T("txt_onebeam"), "rise", { dur: 0.75, stagger: 0.045 });
     txtB.anim("in", T("txt_manyrays"), "rays", { dur: 0.9, stagger: 0.035, order: "rev" });
     txtA.pulse(T("txt_manyrays"), 0.03);
     // lockup
     const lock = h("div", "", block, { position: "absolute", left: "1080px", top: "150px" });
     mark = logoMark(lock, 132, { left: "0", top: "0" });
-    word = new KText(block, "Prism", { x: 1240, y: 216, size: 150, weight: 650, tracking: -0.035, mask: true });
+    word = new KText(block, "Nexus", { x: 1240, y: 216, size: 150, weight: 650, tracking: -0.035, mask: true });
     word.anim("in", T("wordmark_in"), "rise", { dur: 0.8, stagger: 0.05 });
     sub = h("div", "", block);
   },

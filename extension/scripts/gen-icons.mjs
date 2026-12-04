@@ -1,5 +1,5 @@
-// Renders the Prism mark into PNG toolbar/store icons (no dependencies).
-// Same geometry as src/shared/icons.ts → prismMark(). Run: node scripts/gen-icons.mjs
+// Renders the Nexus mark into PNG toolbar/store icons (no dependencies).
+// Same geometry as src/shared/icons.ts → nexusMark(). Run: node scripts/gen-icons.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

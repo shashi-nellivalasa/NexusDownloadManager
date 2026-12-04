@@ -50,13 +50,13 @@ beforeEach(() => {
 
 describe('NativeClient', () => {
   it('sends an envelope with id/type/noLaunch over one long-lived port and correlates replies', async () => {
-    const c = new NativeClient('dev.prism.host');
+    const c = new NativeClient('dev.nexus.host');
     const [a, b] = await Promise.all([
       c.request({ type: 'status' }, { noLaunch: true }),
       c.request({ type: 'open', page: 'main' }),
     ]);
     expect(chromeMock.runtime.connectNative).toHaveBeenCalledTimes(1);
-    expect(chromeMock.runtime.connectNative).toHaveBeenCalledWith('dev.prism.host');
+    expect(chromeMock.runtime.connectNative).toHaveBeenCalledWith('dev.nexus.host');
     const [m1, m2] = ports[0]!.posted;
     expect(m1).toMatchObject({ type: 'status', noLaunch: true });
     expect(typeof m1!.id).toBe('string');

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Prism — banner</title>
+<title>Nexus — banner</title>
 <script src="pk.js"></script>
 <link rel="stylesheet" href="ps.css">
 <script src="../../../design/assets/icons.js"></script>
@@ -51,8 +51,8 @@
     return '<div class="kv" style="' + style + '">' + (kvSrc ? '<img src="' + kvSrc + '" style="width:100%;height:100%;object-fit:cover">' : keyVisual(Object.assign({ theme: theme }, opts || {}))) + "</div>";
   };
   var tile = function (px) { return '<span class="tilebox" style="width:' + px + "px;height:" + px + "px;border-radius:" + px * 0.29 + 'px" data-logo="' + Math.round(px * 0.78) + '"></span>'; };
-  var word = function (px) { return '<span class="word" style="font-size:' + px + "px;gap:" + px * 0.45 + 'px">' + tile(px * 1.6) + "Prism</span>"; };
-  var claim = function (px, a, b, extra) { return '<h1 class="claim display" style="font-size:' + px + "px;" + (extra || "") + '">' + a + (b ? '<br><span class="prism-text">' + b + "</span>" : "") + "</h1>"; };
+  var word = function (px) { return '<span class="word" style="font-size:' + px + "px;gap:" + px * 0.45 + 'px">' + tile(px * 1.6) + "Nexus</span>"; };
+  var claim = function (px, a, b, extra) { return '<h1 class="claim display" style="font-size:' + px + "px;" + (extra || "") + '">' + a + (b ? '<br><span class="nexus-text">' + b + "</span>" : "") + "</h1>"; };
   var sub = function (px, t, extra) { return '<p class="sub" style="font-size:' + px + "px;" + (extra || "") + '">' + t + "</p>"; };
   var chips = function (px, list, extra) { return '<div class="feats" style="gap:' + px * 0.6 + "px;font-size:" + px + "px;" + (extra || "") + '">' + list.map(function (c) { return '<span class="chipx">{{icon:' + c[0] + ":" + Math.round(px * 1.15) + ':1.9}}' + c[1] + "</span>"; }).join("") + "</div>"; };
   var shot = function (name, style, th) { return '<div class="shot abs" style="' + style + '"><img data-shot="' + name + '"' + (th ? ' data-theme="' + th + '"' : "") + ' alt=""></div>'; };
@@ -86,7 +86,7 @@
     youtube: { w: 1280, h: 720, html:
       KV("left:790px;right:-230px;top:120px;bottom:120px", { beamStart: 420 }) +
       '<div class="abs" style="left:253px;top:254px;width:773px;height:212px;display:flex;align-items:center;gap:30px">' + tile(96) +
-      '<div>' + claim(58, 'One beam. <span class="prism-text">Many rays.</span>') + sub(18, "The multi-connection download manager · Windows · Linux · macOS", "margin-top:14px") + "</div></div>" },
+      '<div>' + claim(58, 'One beam. <span class="nexus-text">Many rays.</span>') + sub(18, "The multi-connection download manager · Windows · Linux · macOS", "margin-top:14px") + "</div></div>" },
     // 1500×500
     x: { w: 1500, h: 500, html:
       KV("left:640px;right:-60px;top:-40px;bottom:-40px", { beamStart: 380 }) + '<div class="scrimL" style="right:45%"></div>' +

@@ -6,9 +6,7 @@ on:
     paths:
       - "site/**"
       - ".github/workflows/pages.yml"
-  # Refreshes the README badge data (site/release.json, downloads.json, tests.json): after CI and
-  # release builds finish, and when badge-refresh.yml sees the download badge is out of date.
-  # The schedule is only a fallback: GitHub runs it here every few hours, not every 15 minutes.
+      - ".github/ci-config.json"
   workflow_run:
     workflows: ["CI", "Release builds"]
     types: [completed]
@@ -27,10 +25,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  config:
+    name: Load Pages config
+    runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.parse.outputs.pages }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/ci-config.json
+          persist-credentials: false
+      - id: parse
+        run: |
+          pages=$(jq -r '.pages // false' .github/ci-config.json)
+          echo "pages=$pages" >> "$GITHUB_OUTPUT"
+
   deploy:
     name: Deploy site/
-    # The badge refreshes only in the public repository.
-    if: (github.event_name != 'schedule' && github.event_name != 'workflow_run') || github.repository == 'FortoGraphy/prism-download-manager'
+    needs: config
+    # Only deploy when pages is enabled in .github/ci-config.json.
+    if: needs.config.outputs.pages == 'true' && ((github.event_name != 'schedule' && github.event_name != 'workflow_run') || github.repository == 'shashi-nellivalasa/NexusDownloadManager')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -43,26 +57,25 @@ jobs:
       - name: Drop build-only files
         run: rm -rf site/tools
       - name: Data for the README badges
-        # The badges read these files as shields.io endpoints, so they need no GitHub API token at
-        # shields.io (its token pool sometimes runs dry and the badge shows an error instead).
-        # When a lookup fails, the published file stays.
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           badge() { # file label message color
             printf '{"schemaVersion":1,"label":"%s","message":"%s","color":"%s","cacheSeconds":300}\n' "$2" "$3" "$4" > "site/$1"
           }
-          keep() { curl -fsS "https://prismdl.site/$1" -o "site/$1" || true; }
+          keep() { curl -fsS "https://nexusdl.site/$1" -o "site/$1" || true; }
 
-          # Latest release, as shields.io's github/v/release showed it.
           tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName) || tag=""
           if [ -n "$tag" ]; then badge release.json release "$tag" 7c5cff; else keep release.json; fi
 
-          # Downloads: which files count and the rounding are in scripts/downloads-badge.sh.
-          downloads=$(bash scripts/downloads-badge.sh "$GITHUB_REPOSITORY") || downloads=""
+          downloads=$(gh api "repos/${GITHUB_REPOSITORY}/releases" --paginate --jq '[.[].assets[].download_count] | add // 0') || downloads=""
+          if [ -n "$downloads" ]; then
+            if [ "$downloads" -ge 1000 ]; then
+              downloads=$(awk -v n="$downloads" 'BEGIN { printf "%.1fk", n/1000 }')
+            fi
+          fi
           if [ -n "$downloads" ]; then badge downloads.json downloads "$downloads" 3fb8ff; else keep downloads.json; fi
 
-          # The latest finished CI run on main (cancelled runs were superseded by a newer push).
           ci=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --limit 20 --json status,conclusion \
             --jq '[.[] | select(.status == "completed" and (.conclusion == "success" or .conclusion == "failure"))][0].conclusion // ""') || ci=""
           case "$ci" in

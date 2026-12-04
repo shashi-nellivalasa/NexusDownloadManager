@@ -1,6 +1,6 @@
 """Tell Bing, Yandex, Seznam and other IndexNow search engines that the site's pages changed.
 
-Run from the repository root, only after the site is live on https://prismdl.site/:
+Run from the repository root, only after the site is live on https://nexusdl.site/:
     python site/tools/indexnow.py            # every page in site/sitemap.xml
     python site/tools/indexnow.py /windows/  # just these pages
 
@@ -16,7 +16,7 @@ import sys
 import urllib.request
 
 SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-HOST = "prismdl.site"
+HOST = "nexusdl.site"
 
 keys = [os.path.basename(p)[:-4] for p in glob.glob(os.path.join(SITE, "*.txt"))
         if re.fullmatch(r"[0-9a-f]{32}", os.path.basename(p)[:-4])]

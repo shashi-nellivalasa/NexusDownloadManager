@@ -2,7 +2,7 @@
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use prism_video::index;
+use nexus_video::index;
 
 fuzz_target!(|head: &[u8]| {
     // The file size only matters for WebM: unknown, exactly what was read, or absurd.

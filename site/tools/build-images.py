@@ -65,7 +65,7 @@ if ONLY:
 
 # Film poster: only rebuilt from the real poster frame (the committed fallback poster was
 # rendered from the hero scene; make-hero-video.ps1 also refreshes it).
-poster_src = os.path.join(ROOT, "marketing", "video", "prism-promo-poster-frame.png")
+poster_src = os.path.join(ROOT, "marketing", "video", "nexus-promo-poster-frame.png")
 if os.path.exists(poster_src):
     im = Image.open(poster_src).convert("RGB")
     tw = im.width; th = round(tw * 9 / 16)
@@ -77,7 +77,7 @@ if os.path.exists(poster_src):
     print("film-poster", im.size)
 
 # Hero key visual (dark theme only; see index.html data-hero-art). 3D render from Blender.
-KV = os.path.join(ROOT, "marketing", "keyvisual", "prism-kv-04-burst-3840x2160.png")
+KV = os.path.join(ROOT, "marketing", "keyvisual", "nexus-kv-04-burst-3840x2160.png")
 if os.path.exists(KV):
     kv = Image.open(KV).convert("RGB")
     for w, suffix in ((2400, ""), (1280, "-1280")):

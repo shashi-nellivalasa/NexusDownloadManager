@@ -1,4 +1,4 @@
-"""Synthesize Prism's notification sounds (original, license-free) as 16-bit WAV."""
+"""Synthesize Nexus's notification sounds (original, license-free) as 16-bit WAV."""
 import math, struct, sys, wave
 from pathlib import Path
 

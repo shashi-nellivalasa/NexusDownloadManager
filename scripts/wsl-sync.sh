@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Copy the Windows checkout into the WSL filesystem (fast builds; /mnt/c is slow).
-#   wsl -d Ubuntu-22.04 -u root -- bash /mnt/c/.../scripts/wsl-sync.sh /mnt/c/.../Download_Manager_Claude ~/prism
+#   wsl -d Ubuntu-22.04 -u root -- bash /mnt/c/.../scripts/wsl-sync.sh /mnt/c/.../Download_Manager_Claude ~/nexus
 set -euo pipefail
-SRC="$1"; DST="${2:-$HOME/prism}"
+SRC="$1"; DST="${2:-$HOME/nexus}"
 mkdir -p "$DST"
 cd "$SRC"
 tar --exclude=./target --exclude='./**/node_modules' --exclude=./app/dist --exclude=./extension/build \

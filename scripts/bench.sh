@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Benchmark Prism's engine against aria2c and curl on identical downloads.
+# Benchmark Nexus's engine against aria2c and curl on identical downloads.
 #
 #   ARIA2C=/path/to/aria2c bash scripts/bench.sh [--internet] > bench-results.md
 #
-# Local scenarios use prism-testserver (deterministic content, per-connection throttling,
+# Local scenarios use nexus-testserver (deterministic content, per-connection throttling,
 # connection limits). Every result is verified by SHA-256 against the reference. Each tool
 # writes to its own temp dir; timings are wall-clock from start to verified file on disk.
 set -euo pipefail
@@ -12,9 +12,9 @@ ONLY="${BENCH_ONLY:-A B C D E}"   # e.g. BENCH_ONLY="D E"
 wants() { [[ " $ONLY " == *" $1 "* ]]; }
 ARIA2C="${ARIA2C:-aria2c}"
 EXE=""; [[ "$(uname -s)" == MINGW* || "$(uname -s)" == MSYS* ]] && EXE=".exe"
-cargo build -q --release -p prism-testserver -p prism-engine --example prism-get
-SERVER="target/release/prism-testserver$EXE"
-PRISM="target/release/examples/prism-get$EXE"
+cargo build -q --release -p nexus-testserver -p nexus-engine --example nexus-get
+SERVER="target/release/nexus-testserver$EXE"
+NEXUS="target/release/examples/nexus-get$EXE"
 TMP="$(mktemp -d)"
 PORT=18900
 SRV=""
@@ -42,11 +42,11 @@ run() {
     curl) curl -s -L -o "$dir/out" "$url"|| rc=$? ;;
     aria2c-16) "$ARIA2C" -q -x16 -s16 -k1M --file-allocation=none --allow-overwrite=true -d "$dir" -o out "$url"|| rc=$? ;;
     aria2c-8) "$ARIA2C" -q -x8 -s8 -k1M --file-allocation=none --allow-overwrite=true -d "$dir" -o out "$url"|| rc=$? ;;
-    prism-16) "$PRISM" "$url" -c 16 -o "$dir" >/dev/null|| rc=$? ;;
-    prism-8) "$PRISM" "$url" -c 8 -o "$dir" >/dev/null|| rc=$? ;;
+    nexus-16) "$NEXUS" "$url" -c 16 -o "$dir" >/dev/null|| rc=$? ;;
+    nexus-8) "$NEXUS" "$url" -c 8 -o "$dir" >/dev/null|| rc=$? ;;
   esac
   t1=$(now)
-  file="$(find "$dir" -type f ! -name '*.prismpart' ! -name '*.aria2' | head -1)"
+  file="$(find "$dir" -type f ! -name '*.nexuspart' ! -name '*.aria2' | head -1)"
   got=""; [[ -n "$file" ]] && got="$(sha256sum "$file" | cut -c1-64)"
   local ok="✔"
   if (( rc != 0 )); then ok="✘ failed (exit $rc)"; elif [[ "$got" != "$want" ]]; then ok="✘ hash mismatch"; fi
@@ -64,7 +64,7 @@ SIZE=$((1024 * 1048576))
 start_server --throttle 4M
 URL="http://127.0.0.1:$PORT/file/a.bin?size=$SIZE&seed=101"
 WANT="$(curl -s "http://127.0.0.1:$PORT/file/a.bin?size=$SIZE&seed=101&throttle=0" | sha256sum | cut -c1-64)"
-for t in curl aria2c-16 prism-16; do run "A · 1 GiB, 4 MiB/s per connection" "$t" "$URL" "$WANT" "$SIZE"; done
+for t in curl aria2c-16 nexus-16; do run "A · 1 GiB, 4 MiB/s per connection" "$t" "$URL" "$WANT" "$SIZE"; done
 fi
 
 # B: raw local throughput (no throttling): 2 GiB — measures CPU/disk efficiency.
@@ -73,7 +73,7 @@ SIZE=$((2048 * 1048576))
 start_server
 URL="http://127.0.0.1:$PORT/file/b.bin?size=$SIZE&seed=202"
 WANT="$(curl -s "$URL" | sha256sum | cut -c1-64)"
-for t in curl aria2c-8 prism-8; do run "B · 2 GiB, unthrottled localhost" "$t" "$URL" "$WANT" "$SIZE"; done
+for t in curl aria2c-8 nexus-8; do run "B · 2 GiB, unthrottled localhost" "$t" "$URL" "$WANT" "$SIZE"; done
 fi
 
 # C: server allows only 4 connections (503 beyond), 2 MiB/s each, 256 MiB.
@@ -82,7 +82,7 @@ if wants C; then
 start_server --throttle 2M --max-conn 4 --limit-mode 503
 URL="http://127.0.0.1:$PORT/file/c.bin?size=$SIZE&seed=303"
 WANT="$(curl -s "http://127.0.0.1:$PORT/file/c.bin?size=$SIZE&seed=303&throttle=0" | sha256sum | cut -c1-64)"
-for t in curl aria2c-16 prism-16; do run "C · 256 MiB, server max 4 connections (503)" "$t" "$URL" "$WANT" "$SIZE"; done
+for t in curl aria2c-16 nexus-16; do run "C · 256 MiB, server max 4 connections (503)" "$t" "$URL" "$WANT" "$SIZE"; done
 fi
 
 # D: flaky server: 2% chance per chunk that a connection is dropped, 3 MiB/s each, 256 MiB.
@@ -90,7 +90,7 @@ if wants D; then
 start_server --throttle 3M --drop-prob 0.02
 URL="http://127.0.0.1:$PORT/file/d.bin?size=$SIZE&seed=404"
 WANT="$(curl -s "http://127.0.0.1:$PORT/file/d.bin?size=$SIZE&seed=404&throttle=0&drop_prob=0" | sha256sum | cut -c1-64)"
-for t in aria2c-16 prism-16; do run "D · 256 MiB, random connection drops" "$t" "$URL" "$WANT" "$SIZE"; done
+for t in aria2c-16 nexus-16; do run "D · 256 MiB, random connection drops" "$t" "$URL" "$WANT" "$SIZE"; done
 fi
 
 if [[ "${1:-}" == "--internet" ]] && wants E; then
@@ -100,6 +100,6 @@ if [[ "${1:-}" == "--internet" ]] && wants E; then
     size=$(curl -sIL "$url" | awk 'tolower($1)=="content-length:" {v=$2} END {gsub("\r","",v); print v}')
     [[ -n "$size" ]] || continue
     want="$(curl -sL "$url" | sha256sum | cut -c1-64)"
-    for t in curl aria2c-16 prism-16; do run "E · $(basename "$url") ($(mib "$size") MiB, internet)" "$t" "$url" "$want" "$size"; done
+    for t in curl aria2c-16 nexus-16; do run "E · $(basename "$url") ($(mib "$size") MiB, internet)" "$t" "$url" "$want" "$size"; done
   done
 fi

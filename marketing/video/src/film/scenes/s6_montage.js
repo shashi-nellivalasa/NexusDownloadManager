@@ -1,6 +1,6 @@
 // 6 · Everything else (88.8 – 108.0 s): beat-cut montage — queues & scheduler, site grabber,
 // torrents, light/dark morph, platforms, a feature word-storm, then every lane collapses to a point.
-import { h, st, clamp, lerp, seg, E, T, KText, spring, neonLine, glowDot, decay, beatPulse, noise1, rng, spec, ASSET, GRAD_PRISM, C, SPECTRUM, BEAT } from "../lib.js";
+import { h, st, clamp, lerp, seg, E, T, KText, spring, neonLine, glowDot, decay, beatPulse, noise1, rng, spec, ASSET, GRAD_NEXUS, C, SPECTRUM, BEAT } from "../lib.js";
 import { Win, ambient } from "./common.js";
 
 const U = (p) => `${ASSET.work}/ui/${p}`;
@@ -32,28 +32,28 @@ export default {
     };
     const tS = T("m_sched"), tG = T("m_grab"), tT = T("m_torrent"), tL = T("m_light"), tD = T("m_dark"), tW = T("m_win");
     k("Queues &", { y: 400 }, tS, "rise", tG - 0.18);
-    k("scheduler.", { y: 515, gradient: GRAD_PRISM, seed: 3 }, tS + 0.1, "rise", tG - 0.15);
+    k("scheduler.", { y: 515, gradient: GRAD_NEXUS, seed: 3 }, tS + 0.1, "rise", tG - 0.15);
     k("Set it.", { y: 650, size: 46, weight: 600, color: "#c3c6d0", mask: false }, T("m_sched_txt"), "snap", tG - 0.18, "blur", { dur: 0.3 });
     k("Sleep.", { x: 300, y: 650, size: 46, weight: 600, color: "#c3c6d0", mask: false }, T("m_sched_txt") + 0.3, "snap", tG - 0.18, "blur", { dur: 0.3 });
     k("Done.", { x: 462, y: 650, size: 46, weight: 600, color: "#c3c6d0", mask: false }, T("m_sched_txt") + 0.6, "snap", tG - 0.18, "blur", { dur: 0.3 });
     k("Site grabber.", { y: 440 }, tG + 0.05, "slideR", tT - 0.18, "left", { dur: 0.5, stagger: 0.02 });
     k("Crawl a site. Keep what matters.", { y: 545, size: 40, weight: 560, color: "#a3a7b5", tracking: -0.01 }, tG + 0.45, "rise", tT - 0.18, "up", { stagger: 0.006 });
     k("Torrents &", { y: 400 }, tT + 0.05, "split", tL - 0.18, "split", { dur: 0.55, stagger: 0.015 });
-    k("magnets.", { y: 515, gradient: GRAD_PRISM, seed: 7 }, tT + 0.15, "split", tL - 0.15, "split", { dur: 0.55, stagger: 0.015 });
+    k("magnets.", { y: 515, gradient: GRAD_NEXUS, seed: 7 }, tT + 0.15, "split", tL - 0.15, "split", { dur: 0.55, stagger: 0.015 });
     k("Debian DVD torrent → verified in under 40 s", { y: 640, size: 34, weight: 560, color: "#a3a7b5", tracking: -0.01 }, tT + 0.6, "rise", tL - 0.18, "up", { stagger: 0.005 });
     k("Your light.", { x: 150, y: 140, size: 96, color: "#111318", mask: true }, tL + 0.25, "rise", tD - 0.1, "up");
-    k("Your dark.", { x: 150, y: 140, size: 96, mask: true, gradient: GRAD_PRISM, seed: 1 }, tD + 0.25, "rise", tW - 0.18, "up");
+    k("Your dark.", { x: 150, y: 140, size: 96, mask: true, gradient: GRAD_NEXUS, seed: 1 }, tD + 0.25, "rise", tW - 0.18, "up");
     // platforms
     const P = { x: 960, size: 190, weight: 800, align: "center", tracking: -0.055, mask: false };
     k("Windows", { ...P, y: 300 }, tW, "snap", T("m_storm") - 0.12, "zoom", { dur: 0.35, stagger: 0.02 });
     k("Linux", { ...P, y: 520 }, T("m_linux"), "split", T("m_storm") - 0.12, "zoom", { dur: 0.4, stagger: 0.02 });
-    k("macOS", { ...P, y: 740, gradient: GRAD_PRISM, seed: 21 }, T("m_mac"), "slideR", T("m_storm") - 0.12, "zoom", { dur: 0.4, stagger: 0.02 });
+    k("macOS", { ...P, y: 740, gradient: GRAD_NEXUS, seed: 21 }, T("m_mac"), "slideR", T("m_storm") - 0.12, "zoom", { dur: 0.4, stagger: 0.02 });
     k("MSI · EXE · DEB · RPM · AppImage · DMG", { x: 960, y: 930, size: 34, weight: 560, color: "#a3a7b5", align: "center", tracking: 0.04, font: "mono", mask: true }, T("m_oneapp"), "rise", T("m_storm") - 0.12, "up", { stagger: 0.008 });
     // word storm
     const modes = ["snap", "zoom", "split", "scramble", "track", "flip", "glitch", "rays"];
     WORDS.forEach((w, i) => {
       const t0 = T("m_storm") + i * 0.3;
-      const kt = new KText(root, w, { x: 960, y: 540, size: 150, weight: 800, align: "center", tracking: -0.05, gradient: i % 3 === 2 ? GRAD_PRISM : null, color: "#fff", seed: 30 + i });
+      const kt = new KText(root, w, { x: 960, y: 540, size: 150, weight: 800, align: "center", tracking: -0.05, gradient: i % 3 === 2 ? GRAD_NEXUS : null, color: "#fff", seed: 30 + i });
       kt.anim("in", t0, modes[i % modes.length], { dur: 0.22, stagger: 0.012, order: "center" }).anim("out", t0 + 0.27, "blur", { dur: 0.06, stagger: 0 });
       storm.push(kt);
     });
@@ -84,7 +84,7 @@ export default {
       const a = seg(t, tL - 0.05, tL + 0.3, E.outExpo);
       const b = seg(t, tW - 0.3, tW, E.inExpo);
       const pose = { cx: 1010 + (1 - a) * 1300, cy: 600 + b * 200, s: 0.62 * (1 - 0.3 * b), ry: -10 + (1 - a) * -25, rx: 4 + b * 30, o: 1 - b, sheen: -1 };
-      wDark.src(U("accent_prism/still.png"));
+      wDark.src(U("accent_nexus/still.png"));
       wLight.src(U("main_light/still.png"));
       wDark.pose(pose);
       wLight.pose(pose);

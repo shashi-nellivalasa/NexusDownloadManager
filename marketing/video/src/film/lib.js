@@ -1,4 +1,4 @@
-// Prism film — motion library. Everything is a pure function of time t (seconds), so any frame
+// Nexus film — motion library. Everything is a pure function of time t (seconds), so any frame
 // can be rendered on its own, in any order, by any worker (frame-exact, deterministic).
 
 export const FPS = 60;
@@ -9,7 +9,7 @@ export const C = {
   canvas: "#07080b", base: "#0d0e13", raised: "#14151c", text: "#eceef4", text2: "#a3a7b5", text3: "#888da1",
   accent: "#8e8cff", accentSolid: "#6461f2", success: "#3dd68c", warning: "#f5b544", danger: "#ff6b6b", info: "#5cc8f0",
 };
-export const GRAD_PRISM = "linear-gradient(90deg, #8b7bff 0%, #5d93ff 30%, #2fcbe6 58%, #7ad66a 80%, #f2c14e 100%)";
+export const GRAD_NEXUS = "linear-gradient(90deg, #8b7bff 0%, #5d93ff 30%, #2fcbe6 58%, #7ad66a 80%, #f2c14e 100%)";
 
 // ------------------------------------------------------------------ timeline
 export const TL = { events: {}, data: null };

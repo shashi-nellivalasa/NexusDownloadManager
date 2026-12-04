@@ -42,13 +42,13 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = os.path.join(ROOT, "site")
 SRC = os.path.join(SITE, "tools", "pages")
-BASE = "https://prismdl.site"
+BASE = "https://nexusdl.site"
 
 # Landing pages. Order = order in the sitemap and in the "related" links.
 PAGES = [
-    ("windows", "Prism for Windows", "Installer, MSI or portable for Windows 10 and 11."),
-    ("mac", "Prism for Mac", "Apple Silicon and Intel, macOS 11 or later."),
-    ("linux", "Prism for Linux", "deb, rpm or AppImage for any distribution."),
+    ("windows", "Nexus for Windows", "Installer, MSI or portable for Windows 10 and 11."),
+    ("mac", "Nexus for Mac", "Apple Silicon and Intel, macOS 11 or later."),
+    ("linux", "Nexus for Linux", "deb, rpm or AppImage for any distribution."),
     ("browser-extension", "Browser extension", "Chrome, Edge, Brave, Opera, Vivaldi and Firefox."),
     ("idm-alternative", "An alternative to IDM", "What carries over from Internet Download Manager."),
     ("hugging-face", "Hugging Face models", "GGUF and safetensors, only the files you need."),
@@ -192,12 +192,12 @@ def related(slug):
     return f"""<section class="section" aria-labelledby="related-title" style="padding-top:0">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow">More about Prism</p>
-      <h2 class="h2" id="related-title">Everything else Prism does.</h2>
-      <p class="lede">The <a href="/">Prism home page</a> has the full feature tour, benchmarks and the install guide.</p>
+      <p class="eyebrow">More about Nexus</p>
+      <h2 class="h2" id="related-title">Everything else Nexus does.</h2>
+      <p class="lede">The <a href="/">Nexus home page</a> has the full feature tour, benchmarks and the install guide.</p>
     </div>
     <div class="lp-links reveal">
-      <a class="lp-link" href="/"><b>Prism home</b><span>Features, benchmarks, film and guide.</span></a>
+      <a class="lp-link" href="/"><b>Nexus home</b><span>Features, benchmarks, film and guide.</span></a>
 {links}
     </div>{guide_block}
   </div>
@@ -213,9 +213,9 @@ CTA = """<section class="section cta-final" aria-labelledby="cta-title" style="p
     <div class="cta-row reveal">
       <a class="btn btn-primary btn-xl" href="/#download" data-dl-primary>
         <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
-        <span data-dl-label>Download Prism</span>
+        <span data-dl-label>Download Nexus</span>
       </a>
-      <a class="btn btn-glass btn-xl" href="https://github.com/FortoGraphy/prism-download-manager" data-gh-star>
+      <a class="btn btn-glass btn-xl" href="https://github.com/shashi-nellivalasa/NexusDownloadManager" data-gh-star>
         <svg class="i" aria-hidden="true"><use href="#i-star"/></svg> Star on GitHub <span class="count" data-stars hidden></span>
       </a>
     </div>
@@ -236,7 +236,7 @@ def build_page(path, meta, body):
     if article:
         day = datetime.date.fromisoformat(meta.get("updated") or meta["published"])
         byline = (f'<p class="byline">By <a href="{GRAPH["Person"]["url"]}">{html.escape(GRAPH["Person"]["name"])}</a>, '
-                  f'the developer of Prism · Updated <time datetime="{day.isoformat()}">{day.day} {day:%B %Y}</time></p>')
+                  f'the developer of Nexus · Updated <time datetime="{day.isoformat()}">{day.day} {day:%B %Y}</time></p>')
     body = body.replace("{{related}}", related(slug)).replace("{{cta}}", CTA)
     body = body.replace("{{guides}}", guides(slug)).replace("{{byline}}", byline)
     left = re.findall(r"\{\{[^}]*\}\}", body)
@@ -245,7 +245,7 @@ def build_page(path, meta, body):
 
     title, desc = meta["title"], meta["description"]
     og_title = meta.get("og_title", title)
-    crumbs = [("Prism", BASE + "/")]
+    crumbs = [("Nexus", BASE + "/")]
     if "/" in slug:
         parent = slug.split("/")[0]
         crumbs.append((PARENTS[parent], f"{BASE}/{parent}/"))
@@ -260,7 +260,7 @@ def build_page(path, meta, body):
         "isPartOf": {"@id": GRAPH["WebSite"]["@id"]},
         "breadcrumb": {"@id": url + "#breadcrumb"},
     }
-    # A product page is about Prism; a guide is about its topic and only mentions Prism.
+    # A product page is about Nexus; a guide is about its topic and only mentions Nexus.
     webpage["mentions" if article or slug == HUB[0] else "about"] = {"@id": GRAPH["SoftwareApplication"]["@id"]}
     graph = [
         webpage,
@@ -298,7 +298,7 @@ def build_page(path, meta, body):
     head_seo = '<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">'
     page = f"""<!doctype html>
 <!-- Written by site/tools/build-pages.py from site/tools/pages/{meta["_src"]}. Edit that file, then run the script. -->
-<html lang="en" data-theme="dark" data-accent="prism">
+<html lang="en" data-theme="dark" data-accent="nexus">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -310,7 +310,7 @@ def build_page(path, meta, body):
 <meta name="color-scheme" content="dark light">
 
 <meta property="og:type" content="{"article" if article else "website"}">
-<meta property="og:site_name" content="Prism Download Manager">
+<meta property="og:site_name" content="Nexus Download Manager">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="{e(og_title)}">
 <meta property="og:description" content="{e(desc)}">
@@ -318,7 +318,7 @@ def build_page(path, meta, body):
 <meta property="og:image" content="{BASE}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Prism download manager — One beam. Many rays.">
+<meta property="og:image:alt" content="Nexus download manager — One beam. Many rays.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(og_title)}">
 <meta name="twitter:description" content="{e(desc)}">

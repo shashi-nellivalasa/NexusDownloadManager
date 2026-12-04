@@ -20,7 +20,7 @@ c --url "$B/?theme=dark#/" --out "$U/video_dark" --frames 360 $TW --dpr 2 --post
 c --url "$B/?theme=dark#/mini" --out "$U/mini_dark" --frames 360 $TW --dpr 2
 # stills
 c --url "$B/?theme=light#/" --out "$U/main_light" --dpr 1.5
-for a in prism cyan emerald amber rose graphite; do c --url "$B/?theme=dark#/" --out "$U/accent_$a" --dpr 1.5 --accent $a; done
+for a in nexus cyan emerald amber rose graphite; do c --url "$B/?theme=dark#/" --out "$U/accent_$a" --dpr 1.5 --accent $a; done
 c --url "$B/?theme=dark&sheet=scheduler:night#/" --out "$U/scheduler_dark" --dpr 1.5 --warm 3000
 c --url "$B/?theme=dark&sheet=grabber:g1#/" --out "$U/grabber_dark" --dpr 1.5 --warm 3000
 c --url "$B/?theme=dark&sheet=settings:appearance#/" --out "$U/settings_dark" --dpr 1.5 --warm 3000

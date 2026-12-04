@@ -150,7 +150,7 @@ export function categoryForFiles(files: { path: string; size: number }[], catego
   return match?.id ?? "other";
 }
 
-/** Icons a category can be given in its dialog (#188), from Prism's own set. */
+/** Icons a category can be given in its dialog (#188), from Nexus's own set. */
 export const CATEGORY_ICON_CHOICES: IconName[] = [
   "custom-folder",
   "video",

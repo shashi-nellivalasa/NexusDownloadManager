@@ -1,5 +1,5 @@
 [package]
-name = "prism-fuzz"
+name = "nexus-fuzz"
 version = "0.0.0"
 edition = "2024"
 publish = false
@@ -9,8 +9,8 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4"
-prism-engine = { path = "../crates/prism-engine", features = ["fuzzing"] }
-prism-video = { path = "../crates/prism-video" }
+nexus-engine = { path = "../crates/nexus-engine", features = ["fuzzing"] }
+nexus-video = { path = "../crates/nexus-video" }
 
 # Its own workspace: the targets build with nightly and sanitizers, apart from the app.
 [workspace]

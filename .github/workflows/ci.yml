@@ -17,12 +17,40 @@ permissions:
   contents: read
 
 jobs:
+  config:
+    name: Load CI config
+    runs-on: ubuntu-latest
+    outputs:
+      os_matrix: ${{ steps.parse.outputs.os_matrix }}
+      has_os: ${{ steps.parse.outputs.has_os }}
+      android: ${{ steps.parse.outputs.android }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/ci-config.json
+          persist-credentials: false
+      - id: parse
+        run: |
+          cfg=".github/ci-config.json"
+          os_list=$(jq -c '[
+            (if .windows then "windows-latest" else empty end),
+            (if .ubuntu then "ubuntu-22.04" else empty end),
+            (if .macos then "macos-15" else empty end)
+          ]' "$cfg")
+          has_os=$(jq -r '(.windows or .ubuntu or .macos)' "$cfg")
+          android=$(jq -r '.android // false' "$cfg")
+          echo "os_matrix=$os_list" >> "$GITHUB_OUTPUT"
+          echo "has_os=$has_os" >> "$GITHUB_OUTPUT"
+          echo "android=$android" >> "$GITHUB_OUTPUT"
+
   test:
     name: Test (${{ matrix.os }})
+    needs: config
+    if: needs.config.outputs.has_os == 'true'
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, windows-latest, macos-15]
+        os: ${{ fromJson(needs.config.outputs.os_matrix) }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -45,7 +73,7 @@ jobs:
         with:
           node-version: 24
       - name: Rust tests (engine, core, video, torrent, native host)
-        run: cargo test --workspace --exclude prism-app
+        run: cargo test --workspace --exclude nexus-app
       - name: Frontend deps
         run: |
           npm ci --prefix app
@@ -66,3 +94,37 @@ jobs:
         run: |
           npm run typecheck --prefix extension
           npm test --prefix extension
+
+  android:
+    name: Test & Build (Android APK)
+    needs: config
+    if: needs.config.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - name: Install Android NDK
+        run: sdkmanager "ndk;27.0.12077973" "platforms;android-34" "build-tools;34.0.0"
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+          targets: aarch64-linux-android,armv7-linux-androideabi
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Frontend deps & build
+        run: |
+          npm ci --prefix app
+          npm run build --prefix app
+      - name: Build Android APK (debug)
+        working-directory: app
+        env:
+          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.0.12077973
+        run: npx tauri android build --apk --debug

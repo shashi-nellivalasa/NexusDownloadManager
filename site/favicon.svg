@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <title>Prism</title>
+  <title>Nexus</title>
   <!-- Drawn for a circle: search results and many launchers crop the icon round, so the
-       prism and its rays sit inside the disc with room to spare. -->
+       nexus and its rays sit inside the disc with room to spare. -->
   <defs>
     <linearGradient id="bg" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2f2f52"/><stop offset="1" stop-color="#0b0c13"/></linearGradient>
     <radialGradient id="gl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(22 18) scale(30 26)"><stop stop-color="#7c78ff" stop-opacity=".55"/><stop offset="1" stop-color="#7c78ff" stop-opacity="0"/></radialGradient>

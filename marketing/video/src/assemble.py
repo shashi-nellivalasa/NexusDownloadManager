@@ -86,7 +86,7 @@ if "promo" in STEPS:
     lst = os.path.join(W, "master_parts.txt")
     open(lst, "w").write("".join("file '" + p_.replace(os.sep, "/") + "'" + chr(10) for p_ in parts))
     run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", master])
-    two_pass(["-i", master, "-i", audio], os.path.join(OUTDIR, "prism-promo-2min.mp4"), maps=None, dur=DUR,
+    two_pass(["-i", master, "-i", audio], os.path.join(OUTDIR, "nexus-promo-2min.mp4"), maps=None, dur=DUR,
              vf="null", af="afade=t=out:st=%.2f:d=0.6" % (DUR - 0.6))
 
 
@@ -113,7 +113,7 @@ def recut(segs, vin, out, fade_out=0.8):
 
 
 if "teaser" in STEPS:
-    recut(EDITS["teaser"], master, os.path.join(OUTDIR, "prism-teaser-30s.mp4"))
+    recut(EDITS["teaser"], master, os.path.join(OUTDIR, "nexus-teaser-30s.mp4"))
 
 if "vertical" in STEPS:
     vvid = os.path.join(W, "vertical_video.mp4")
@@ -135,12 +135,12 @@ if "vertical" in STEPS:
     run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", audio, "-filter_complex", ";".join(fc), "-map", "[a]", "-c:a", "pcm_s24le", vaud])
     vaud2 = os.path.join(W, "audio", "vertical_audio.wav")
     loudnorm(vaud, vaud2)
-    two_pass(["-i", vvid, "-i", vaud2], os.path.join(OUTDIR, "prism-vertical-20s.mp4"), maps=["[0:v]null[v]", "[v]", "1:a"], dur=total)
+    two_pass(["-i", vvid, "-i", vaud2], os.path.join(OUTDIR, "nexus-vertical-20s.mp4"), maps=["[0:v]null[v]", "[v]", "1:a"], dur=total)
 
 if "poster" in STEPS:
     t = float(os.environ.get("POSTER_T", "10.6"))
     f = round(t * 60)
     run([PY, os.path.join(HERE, "post", "post.py"), "--frames", os.path.join(W, "frames"), "--out", W, "--png", str(f)], env=ENV)
-    run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", os.path.join(W, f"post_{f:05d}.png"), os.path.join(OUTDIR, "prism-promo-poster-frame.png")])
+    run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", os.path.join(W, f"post_{f:05d}.png"), os.path.join(OUTDIR, "nexus-promo-poster-frame.png")])
 
 print("assembly done:", STEPS)

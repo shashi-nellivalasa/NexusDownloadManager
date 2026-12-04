@@ -13,18 +13,18 @@ const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const PUBLIC_KEY = readFileSync(join(root, 'keys', 'public-key.txt'), 'utf8').trim();
 
 export const CHROME_EXTENSION_ID = 'mmcdeiglkbfbicdjboocmhehodogilfl';
-export const GECKO_ID = 'prism@prismdl.site';
+export const GECKO_ID = 'nexus@nexusdl.site';
 
 const icons = { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png', 48: 'icons/icon-48.png', 128: 'icons/icon-128.png' };
 const common = {
   manifest_version: 3,
   name: '__MSG_extensionName__',
   default_locale: 'en',
-  short_name: 'Prism',
+  short_name: 'Nexus',
   version: pkg.version,
   description: '__MSG_extensionDescription__',
   icons,
-  action: { default_popup: 'popup.html', default_title: 'Prism', default_icon: { 16: icons[16], 32: icons[32] } },
+  action: { default_popup: 'popup.html', default_title: 'Nexus', default_icon: { 16: icons[16], 32: icons[32] } },
   options_ui: { page: 'options.html', open_in_tab: true },
   host_permissions: ['<all_urls>'],
   content_scripts: [{ matches: ['<all_urls>'], js: ['content.js'], run_at: 'document_start', all_frames: true }],
@@ -153,6 +153,6 @@ for (const target of ['chromium', 'firefox']) {
   copyDir(join(root, 'static', 'icons'), join(out, 'icons'));
   copyDir(join(root, 'static', '_locales'), join(out, '_locales'));
   writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifests[target], null, 2) + '\n');
-  zipDir(out, join(outRoot, `prism-${target}.zip`));
-  console.log(`built ${relative(root, out)} + build/prism-${target}.zip`);
+  zipDir(out, join(outRoot, `nexus-${target}.zip`));
+  console.log(`built ${relative(root, out)} + build/nexus-${target}.zip`);
 }

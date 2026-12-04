@@ -114,7 +114,7 @@ export function Sidebar() {
       <div className="brand" data-tauri-drag-region>
         <BrandTile size={28} />
         <span className="brand__name" data-tauri-drag-region>
-          Prism
+          Nexus
         </span>
       </div>
       <nav className="nav" ref={navRef} data-more-below={moreBelow || undefined} data-more-above={moreAbove || undefined}>
@@ -281,7 +281,7 @@ function SideFooter() {
         type="button"
         className="side-foot__status"
         onClick={() => useUi.getState().openSheet({ kind: "settings", section: "browser" })}
-        data-tip={ok ? t("The browser extension is connected") : closed ? t("Prism connects when your browser is open") : t("Set up browser integration")}
+        data-tip={ok ? t("The browser extension is connected") : closed ? t("Nexus connects when your browser is open") : t("Set up browser integration")}
       >
         <Icon name="browser" size={15} />
         <span className="ellipsis">

@@ -1,12 +1,12 @@
 [workspace]
 resolver = "3"
 members = [
-  "crates/prism-engine",
-  "crates/prism-core",
-  "crates/prism-native-host",
-  "crates/prism-testserver",
-  "crates/prism-video",
-  "crates/prism-torrent",
+  "crates/nexus-engine",
+  "crates/nexus-core",
+  "crates/nexus-native-host",
+  "crates/nexus-testserver",
+  "crates/nexus-video",
+  "crates/nexus-torrent",
   "app/src-tauri",
 ]
 
@@ -14,7 +14,7 @@ members = [
 version = "1.3.0"
 edition = "2024"
 license = "MIT"
-authors = ["Prism contributors"]
+authors = ["Nexus contributors"]
 rust-version = "1.88"
 
 [workspace.dependencies]
@@ -39,9 +39,9 @@ tempfile = "3"
 sha2 = "0.11"
 sha1 = "0.11"
 md-5 = "0.11"
-prism-engine = { path = "crates/prism-engine" }
-prism-core = { path = "crates/prism-core" }
-prism-video = { path = "crates/prism-video" }
+nexus-engine = { path = "crates/nexus-engine" }
+nexus-core = { path = "crates/nexus-core" }
+nexus-video = { path = "crates/nexus-video" }
 
 [profile.release]
 lto = "thin"

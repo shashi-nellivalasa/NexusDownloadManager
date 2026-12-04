@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Prints the text of the README download badge (e.g. "2.7k") for owner/repo, or nothing when
 # GitHub can't be read. It counts the release files people get (installers, archives,
-# extensions), not latest.json, which every running Prism fetches on each update check, or
+# extensions), not latest.json, which every running Nexus fetches on each update check, or
 # SHA256SUMS.txt. Needs gh with GH_TOKEN (or a gh login).
 #
-#   bash scripts/downloads-badge.sh FortoGraphy/prism-download-manager
+#   bash scripts/downloads-badge.sh shashi-nellivalasa/NexusDownloadManager
 #
 # Used by .github/workflows/pages.yml (writes site/downloads.json) and badge-refresh.yml
 # (redeploys the site when the published text is out of date).

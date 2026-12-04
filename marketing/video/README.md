@@ -1,23 +1,23 @@
-# Prism — launch film
+# Nexus — launch film
 
 | File | What | Spec |
 |---|---|---|
-| `prism-promo-2min.mp4` | Main promo film, about 2 minutes | 1920×1080, 60 fps, H.264 High (2-pass, about 20 Mbit/s), AAC 320 kbit/s 48 kHz stereo, −14 LUFS / −1 dBTP |
-| `prism-teaser-30s.mp4` | 30 s recut of the strongest moments (cut on bar lines) | same |
-| `prism-vertical-20s.mp4` | 9:16 social cut with native vertical captions and end card | 1080×1920, 60 fps, same codecs |
-| `prism-promo-poster-frame.png` | Poster/thumbnail frame from the film | 1920×1080 |
+| `nexus-promo-2min.mp4` | Main promo film, about 2 minutes | 1920×1080, 60 fps, H.264 High (2-pass, about 20 Mbit/s), AAC 320 kbit/s 48 kHz stereo, −14 LUFS / −1 dBTP |
+| `nexus-teaser-30s.mp4` | 30 s recut of the strongest moments (cut on bar lines) | same |
+| `nexus-vertical-20s.mp4` | 9:16 social cut with native vertical captions and end card | 1080×1920, 60 fps, same codecs |
+| `nexus-promo-poster-frame.png` | Poster/thumbnail frame from the film | 1920×1080 |
 | `storyboard.md` | Shot list with timings, type, and sound for every beat | |
-| `../keyvisual/` | 4K key-visual stills of the 3D prism (plus portrait, square and alpha variants) | see its README |
+| `../keyvisual/` | 4K key-visual stills of the 3D nexus (plus portrait, square and alpha variants) | see its README |
 
 Everything in the film was made for it. There is no stock footage, no third-party music and no
-samples. The UI you see is the **real Prism UI**, captured frame by frame from the app's browser
+samples. The UI you see is the **real Nexus UI**, captured frame by frame from the app's browser
 demo.
 
 ## How it was made
 
 ```
 src/timeline.json           one clock for picture and sound (100 BPM: beat 0.6 s, bar 2.4 s)
-src/blender/prism_scene.py  procedural 3D scene (Blender 5.2, Cycles + OptiX): key visuals + film plates
+src/blender/nexus_scene.py  procedural 3D scene (Blender 5.2, Cycles + OptiX): key visuals + film plates
 src/capture/uicap.mjs       real-UI capture with a virtual clock (Playwright + Chromium)
 src/film/                   HTML/CSS/Canvas motion engine: 7 scenes, kinetic type, 2.5D windows
 src/post/post.py            "lens" pass: motion blur, shake, chromatic aberration, bloom, grain
@@ -26,19 +26,19 @@ src/assemble.py             ffmpeg mastering and encodes (promo, teaser, vertica
 src/edits.json              bar-aligned cut lists for the teaser and the vertical cut
 ```
 
-1. **3D (Blender, `prism_scene.py`).** The scene is built entirely in code: a beveled glass
-   prism (Principled BSDF with transmission and Cycles dispersion), a beam and rays made of
+1. **3D (Blender, `nexus_scene.py`).** The scene is built entirely in code: a beveled glass
+   nexus (Principled BSDF with transmission and Cycles dispersion), a beam and rays made of
    emissive tubes whose reveal, tail and falloff are driven from shader values, an emissive
    backdrop glow, softbox strips that only the glass sees (light linking), and compositor bloom
-   and streaks. Ray directions come from Snell's law on the real prism geometry with exaggerated
+   and streaks. Ray directions come from Snell's law on the real nexus geometry with exaggerated
    dispersion. Each frame is posed by a pure function of time, so any frame range can be
-   re-rendered on its own. Every frame also exports its projected 2D geometry (beam, rays, prism
+   re-rendered on its own. Every frame also exports its projected 2D geometry (beam, rays, nexus
    silhouette) as JSON. The 2D layers use it to lock sparks to the rays and to put the app icon
-   exactly on the prism's silhouette in the outro. Shots:
+   exactly on the nexus's silhouette in the outro. Shots:
    * `coldopen` (12.6 s): beam, hit, orbit.
    * `bridge` (9 s): a locked camera where the y=0 plane maps linearly to pixels, so the 16 rays
      bend exactly into the HTML lanes at `y = 252 + 38·k`.
-   * `outro` (5.4 s): rays retract and the prism turns to the camera.
+   * `outro` (5.4 s): rays retract and the nexus turns to the camera.
    All shots render at 1080p60 in Cycles with 64 spp and the OptiX denoiser, at about 2.5 s per
    frame on an RTX 4060 Laptop GPU. Volumetrics were tested and dropped: they were too slow and
    too noisy for animation.
@@ -116,7 +116,7 @@ Editing a time in `timeline.json` moves the picture and the sound together.
 
 * All benchmark numbers come from `docs/benchmarks.md`: 15× = scenario A (61.8 vs 4.0 MiB/s,
   1 GiB, 4 MiB/s per connection), 966 MiB/s = scenario B (2 GiB in 2.12 s), up to 32 connections,
-  crash-safe resume, and the measured 257 ms from a browser click to Prism.
+  crash-safe resume, and the measured 257 ms from a browser click to Nexus.
 * The browser and video site are generic mock-ups: no browser or site logos or brand marks.
   The video player plays the film itself.
 * The demo content is fictional (example.com hosts). Big Buck Bunny, in the real video

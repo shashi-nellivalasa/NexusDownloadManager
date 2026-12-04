@@ -1,4 +1,4 @@
-// Prism key visual: a glass prism splitting one white beam into segmented spectral rays.
+// Nexus key visual: a glass nexus splitting one white beam into segmented spectral rays.
 // Pure SVG (resolution independent). keyVisual({ theme, rays, segmented, floor }) → <svg> string,
 // drawn in a 1600 × 1000 viewBox; place it with CSS (object-fit-like via preserveAspectRatio).
 (function () {
@@ -9,7 +9,7 @@
     o = Object.assign({ theme: "dark", rays: 7, segmented: true, floor: false, beam: true, beamStart: -40, aspect: "xMidYMid slice" }, o || {});
     var id = "kv" + uid++;
     var light = o.theme === "light";
-    // Prism geometry (slightly rotated equilateral triangle).
+    // Nexus geometry (slightly rotated equilateral triangle).
     var A = [640, 250], B = [420, 700], C = [860, 700]; // apex, base-left, base-right
     var lerp = function (p, q, t) { return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; };
     var entry = lerp(A, B, 0.56); // on the left face
@@ -73,7 +73,7 @@
       s += '<path d="M' + f(b0) + "L" + f(entry) + '" stroke="url(#' + id + 'beam)" stroke-width="9" stroke-linecap="round"' + (light ? ' style="filter:drop-shadow(0 0 6px rgb(86 83 234 / .6))"' : "") + "/>";
     }
 
-    // Glass prism body.
+    // Glass nexus body.
     s += '<path d="M' + f(A) + "L" + f(B) + "L" + f(C) + 'Z" fill="' + (light ? "#ffffff" : "#0a0b14") + '" opacity="' + (light ? 0.35 : 0.22) + '"/>';
     s += '<path d="M' + f(A) + "L" + f(B) + "L" + f(C) + 'Z" fill="url(#' + id + 'glass)"/>';
     // Internal refraction: the beam crossing the glass, starting to split.

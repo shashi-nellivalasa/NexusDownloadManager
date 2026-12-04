@@ -3,7 +3,7 @@
 (function () {
   var q = new URLSearchParams(location.search);
   document.documentElement.dataset.theme = q.get("theme") || "dark";
-  document.documentElement.dataset.accent = "prism";
+  document.documentElement.dataset.accent = "nexus";
 
   /** <div data-crop="video" data-region="x,y,w,h" [data-theme]> — region in 1× window px; raw captures are 3–4×. */
   window.applyCrops = function () {

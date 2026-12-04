@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /demo/app/
 
-Sitemap: https://prismdl.site/sitemap.xml
+Sitemap: https://nexusdl.site/sitemap.xml

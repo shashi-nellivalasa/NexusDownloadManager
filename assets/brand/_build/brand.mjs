@@ -1,4 +1,4 @@
-// Generates the Prism brand SVGs into assets/brand/.
+// Generates the Nexus brand SVGs into assets/brand/.
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 // Run from anywhere: node assets/brand/_build/brand.mjs
 import { join, dirname, resolve } from "node:path";
@@ -10,7 +10,7 @@ const wm = JSON.parse(readFileSync(new URL("./wordmark.json", import.meta.url)))
 const svg = (vb, body, w, h) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"${w ? ` width="${w}" height="${h}"` : ""} fill="none">\n${body}\n</svg>\n`;
 
 // ---- shared 64-grid geometry --------------------------------------------
-const PRISM = "M24.4 9.6a3 3 0 0 1 5.2 0l20.3 37.3a3 3 0 0 1-2.6 4.4H6.7a3 3 0 0 1-2.6-4.4z";
+const NEXUS = "M24.4 9.6a3 3 0 0 1 5.2 0l20.3 37.3a3 3 0 0 1-2.6 4.4H6.7a3 3 0 0 1-2.6-4.4z";
 const BEAM = "M1.5 39.5L10.6 34.7";
 const INNER = "M11.5 34.6L41.2 33.8";
 const SPEC = "M22.6 14.2L9.4 38.6";
@@ -48,28 +48,28 @@ function markBody(id, mode) {
   return `${defs}
   <path d="${BEAM}" stroke="url(#${id}b)" stroke-width="3.2" stroke-linecap="round"/>
   ${rays()}
-  <path d="${PRISM}" fill="url(#${id}g)" stroke="url(#${id}r)" stroke-width="2"/>
+  <path d="${NEXUS}" fill="url(#${id}g)" stroke="url(#${id}r)" stroke-width="2"/>
   <path d="${INNER}" stroke="${W ? "#fff" : "#fff"}" stroke-opacity="${W ? ".55" : ".7"}" stroke-width="2" stroke-linecap="round"/>
   <path d="${SPEC}" stroke="#fff" stroke-opacity="${W ? ".7" : ".85"}" stroke-width="1.4" stroke-linecap="round"/>`;
 }
 
-writeFileSync(join(OUT, "logo-mark.svg"), svg("0 0 64 64", `  <title>Prism</title>\n  ${markBody("m", "universal")}`, 64, 64));
-writeFileSync(join(OUT, "logo-mark-on-dark.svg"), svg("0 0 64 64", `  <title>Prism</title>\n  ${markBody("m", "onDark")}`, 64, 64));
+writeFileSync(join(OUT, "logo-mark.svg"), svg("0 0 64 64", `  <title>Nexus</title>\n  ${markBody("m", "universal")}`, 64, 64));
+writeFileSync(join(OUT, "logo-mark-on-dark.svg"), svg("0 0 64 64", `  <title>Nexus</title>\n  ${markBody("m", "onDark")}`, 64, 64));
 writeFileSync(join(OUT, "logo-mark-mono.svg"), svg("0 0 64 64",
-  `  <title>Prism</title>
+  `  <title>Nexus</title>
   <g stroke="currentColor" stroke-linecap="round">
   <path d="${BEAM}" stroke-width="3.2"/>
   ${RAYS.map(([, d, da]) => `<path d="${d}" stroke-width="3.4" stroke-dasharray="${da}"/>`).join("\n  ")}
-  <path d="${PRISM}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="${NEXUS}" stroke-width="3" stroke-linejoin="round"/>
   <path d="${INNER}" stroke-width="2" stroke-opacity=".5"/>
   </g>`, 64, 64));
 
-// wordmarks: mark (64) + 24 gap + "Prism" set at 100px → scale to height 64
+// wordmarks: mark (64) + 24 gap + "Nexus" set at 100px → scale to height 64
 function wordmark(ink, mode) {
   const s = 0.46; // 100px font → cap 33.5
   const tx = 64 + 16, ty = 32 + (wm.capHeight * s) / 2;
   const w = Math.ceil(tx + wm.width * s + 2);
-  return svg(`0 0 ${w} 64`, `  <title>Prism</title>\n  ${markBody("w", mode)}\n  <path transform="translate(${tx} ${ty.toFixed(2)}) scale(${s})" fill="${ink}" d="${wm.d}"/>`, w, 64);
+  return svg(`0 0 ${w} 64`, `  <title>Nexus</title>\n  ${markBody("w", mode)}\n  <path transform="translate(${tx} ${ty.toFixed(2)}) scale(${s})" fill="${ink}" d="${wm.d}"/>`, w, 64);
 }
 writeFileSync(join(OUT, "logo-wordmark-dark.svg"), wordmark("#eceef4", "onDark")); // for DARK backgrounds
 writeFileSync(join(OUT, "logo-wordmark-light.svg"), wordmark("#111318", "universal")); // for LIGHT backgrounds
@@ -77,7 +77,7 @@ writeFileSync(join(OUT, "logo-wordmark-light.svg"), wordmark("#111318", "univers
 // ---- app icon 1024 ------------------------------------------------------
 const TILE = { x: 64, y: 64, w: 896, h: 896, r: 206 };
 const S = 11, TX = 512 - 33 * S, TY = 512 - 30.5 * S;
-const appIcon = svg("0 0 1024 1024", `  <title>Prism</title>
+const appIcon = svg("0 0 1024 1024", `  <title>Nexus</title>
   <defs>
     <clipPath id="tile"><rect x="${TILE.x}" y="${TILE.y}" width="${TILE.w}" height="${TILE.h}" rx="${TILE.r}"/></clipPath>
     <linearGradient id="bg" x1="512" y1="64" x2="512" y2="960" gradientUnits="userSpaceOnUse"><stop stop-color="#262741"/><stop offset=".55" stop-color="#11121c"/><stop offset="1" stop-color="#08090e"/></linearGradient>
@@ -100,8 +100,8 @@ const appIcon = svg("0 0 1024 1024", `  <title>Prism</title>
       <g filter="url(#blur)" opacity=".55" transform="scale(${1 / S}) "><g transform="scale(${S})">${rays(5, false, 12)}</g></g>
       <path d="M-6 43.5L10.6 34.7" stroke="url(#ab)" stroke-width="3.2" stroke-linecap="round"/>
       ${rays(3.4, true, 12)}
-      <path d="${PRISM}" fill="#0c0d16" fill-opacity=".2"/>
-      <path d="${PRISM}" fill="url(#ag)" stroke="url(#ar)" stroke-width="1.8"/>
+      <path d="${NEXUS}" fill="#0c0d16" fill-opacity=".2"/>
+      <path d="${NEXUS}" fill="url(#ag)" stroke="url(#ar)" stroke-width="1.8"/>
       <path d="${INNER}" stroke="#fff" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round"/>
       <path d="${SPEC}" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-linecap="round"/>
     </g>
@@ -111,7 +111,7 @@ const appIcon = svg("0 0 1024 1024", `  <title>Prism</title>
 writeFileSync(join(OUT, "app-icon.svg"), appIcon);
 
 // ---- small app icon (≤ 32 px), 32 grid ----------------------------------
-const small = svg("0 0 32 32", `  <title>Prism</title>
+const small = svg("0 0 32 32", `  <title>Nexus</title>
   <defs>
     <linearGradient id="bg" x1="16" y1="1" x2="16" y2="31" gradientUnits="userSpaceOnUse"><stop stop-color="#2c2d4a"/><stop offset="1" stop-color="#0b0c13"/></linearGradient>
     <radialGradient id="gl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(8 7) scale(18 16)"><stop stop-color="#7c78ff" stop-opacity=".6"/><stop offset="1" stop-color="#7c78ff" stop-opacity="0"/></radialGradient>

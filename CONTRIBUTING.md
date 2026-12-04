@@ -1,14 +1,14 @@
-# Contributing to Prism
+# Contributing to Nexus
 
-Thanks for helping make Prism better! Bug reports, ideas, translations, docs and code are all
+Thanks for helping make Nexus better! Bug reports, ideas, translations, docs and code are all
 welcome.
 
 ## Ways to help
 
 * ⭐ Star the repo and tell people about it — it genuinely helps.
-* 🐞 [Report bugs](https://github.com/FortoGraphy/prism-download-manager/issues/new/choose) —
+* 🐞 [Report bugs](https://github.com/shashi-nellivalasa/NexusDownloadManager/issues/new/choose) —
   Settings → Advanced → **Export diagnostics** gives us logs without anything private.
-* 💡 Suggest features in [Discussions](https://github.com/FortoGraphy/prism-download-manager/discussions).
+* 💡 Suggest features in [Discussions](https://github.com/shashi-nellivalasa/NexusDownloadManager/discussions).
 * 🧑‍💻 Send a pull request (see below).
 
 ## Development setup
@@ -26,12 +26,12 @@ npm run dev                       # UI only, in a normal browser, with a demo ba
 
 | Path | What lives there |
 |---|---|
-| `crates/prism-engine` | Download engine: segmented HTTP/FTP, HLS/DASH, resume, speed limiter |
-| `crates/prism-core` | App logic: download manager, SQLite, queues, scheduler, grabber, browser IPC |
-| `crates/prism-video` | yt-dlp / ffmpeg / deno management, quality choices, muxing |
-| `crates/prism-torrent` | BitTorrent / magnet support |
-| `crates/prism-native-host` | Native messaging host (browser ↔ app) and browser registration |
-| `crates/prism-testserver` | Configurable local HTTP server for tests and benchmarks |
+| `crates/nexus-engine` | Download engine: segmented HTTP/FTP, HLS/DASH, resume, speed limiter |
+| `crates/nexus-core` | App logic: download manager, SQLite, queues, scheduler, grabber, browser IPC |
+| `crates/nexus-video` | yt-dlp / ffmpeg / deno management, quality choices, muxing |
+| `crates/nexus-torrent` | BitTorrent / magnet support |
+| `crates/nexus-native-host` | Native messaging host (browser ↔ app) and browser registration |
+| `crates/nexus-testserver` | Configurable local HTTP server for tests and benchmarks |
 | `app/` | React UI (`src/`) and the Tauri shell (`src-tauri/`) |
 | `extension/` | Browser extension (Chromium + Firefox builds) |
 | `site/` | The project website (GitHub Pages) |
@@ -42,7 +42,7 @@ Architecture overview: [ARCHITECTURE.md](ARCHITECTURE.md) · Design system:
 ## Before you open a PR
 
 ```bash
-cargo test --workspace --exclude prism-app
+cargo test --workspace --exclude nexus-app
 cargo clippy --workspace --all-targets -- -D warnings
 npm test --prefix app && npm run typecheck --prefix app
 npm test --prefix extension && npm run typecheck --prefix extension
@@ -51,7 +51,7 @@ npm test --prefix extension && npm run typecheck --prefix extension
 * Keep changes focused; one topic per PR.
 * Match the surrounding code style (rustfmt / the existing TS style).
 * UI changes: include before/after screenshots in dark and light themes.
-* Engine changes: add a test against `prism-testserver` (throttling, drops, limits, …).
+* Engine changes: add a test against `nexus-testserver` (throttling, drops, limits, …).
 
 ## Code of conduct
 

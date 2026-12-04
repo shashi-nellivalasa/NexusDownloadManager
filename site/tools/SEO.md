@@ -1,4 +1,4 @@
-# Search engines and prismdl.site
+# Search engines and nexusdl.site
 
 How the site is set up for search, and what to run when it changes. `site/tools/` is not
 published (pages.yml deletes it before deploying).
@@ -15,7 +15,7 @@ published (pages.yml deletes it before deploying).
   (download faster on pc, chrome download slow fix, resume failed download, download large files,
   how to download magnet links, make torrents download faster, best download manager). Each has a
   visible byline, `published`/`updated` meta (Article JSON-LD), a FAQ and links to the other guides.
-  Rules: solve the reader's problem first and say plainly when Prism does *not* help; facts about other
+  Rules: solve the reader's problem first and say plainly when Nexus does *not* help; facts about other
   apps must be checkable and listed under "Sources"; re-check the comparison every few months and bump
   `updated`. No mass-produced pages (Google's scaled-content policy).
 - JSON-LD: `WebSite`, `Person`, `SoftwareApplication`, `SoftwareSourceCode` on the home page
@@ -45,10 +45,10 @@ published (pages.yml deletes it before deploying).
 Google Search Console (https://search.google.com/search-console), signed in with the owner's
 Google account:
 
-- **Domain property (recommended):** enter `prismdl.site`, copy the `google-site-verification=…`
+- **Domain property (recommended):** enter `nexusdl.site`, copy the `google-site-verification=…`
   TXT record into the domain's DNS at the registrar, wait until it resolves, click *Verify*.
   Covers http/https and every subdomain. Nothing changes in this repository.
-- **URL-prefix property** `https://prismdl.site/`, if DNS isn't at hand: either the *HTML tag*
+- **URL-prefix property** `https://nexusdl.site/`, if DNS isn't at hand: either the *HTML tag*
   method (put the `<meta name="google-site-verification" content="…">` tag where the comment
   in `index.html`'s `<head>` says) or the *HTML file* method (put `google<token>.html` into
   `site/`). Keep the tag or file for good: removing it un-verifies the site.
@@ -57,4 +57,4 @@ Then: *Sitemaps* → add `sitemap.xml`.
 
 Bing Webmaster Tools (https://www.bing.com/webmasters): *Import from Google Search Console*
 once Google is verified (no extra tag needed), or add the site with the `msvalidate.01` meta
-tag / `BingSiteAuth.xml` file. Submit `https://prismdl.site/sitemap.xml`.
+tag / `BingSiteAuth.xml` file. Submit `https://nexusdl.site/sitemap.xml`.

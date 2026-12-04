@@ -3,8 +3,8 @@
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use prism_engine::Url;
-use prism_engine::filename::{derive_file_name, parse_content_disposition, sanitize};
+use nexus_engine::Url;
+use nexus_engine::filename::{derive_file_name, parse_content_disposition, sanitize};
 
 fn check(name: &str) {
     assert!(!name.is_empty(), "empty name");

@@ -1,6 +1,6 @@
-// 7 · Outro (108.0 – 121.2 s): rays retract into the prism, the prism turns to camera and
+// 7 · Outro (108.0 – 121.2 s): rays retract into the nexus, the nexus turns to camera and
 // becomes the app icon (geometry-locked hand-off), wordmark, tagline, platforms, fade.
-import { h, st, clamp, lerp, seg, E, T, Seq, KText, drawSparks, glowDot, decay, noise1, spec, ASSET, GRAD_PRISM, C, SPECTRUM, setSrc } from "../lib.js";
+import { h, st, clamp, lerp, seg, E, T, Seq, KText, drawSparks, glowDot, decay, noise1, spec, ASSET, GRAD_NEXUS, C, SPECTRUM, setSrc } from "../lib.js";
 import { loadGeom } from "./common.js";
 
 const RAY_COLORS = ["#ff7f8f", "#f2c14e", "#7ad66a", "#2ed3a9", "#2fcbe6", "#46a8ff", "#6a8cff", "#8b7bff"];
@@ -28,11 +28,11 @@ export default {
     img.src = "/assets/brand/app-icon.svg";
     sheenBox = h("div", "", icon, { position: "absolute", left: "64px", top: "64px", width: "896px", height: "896px", borderRadius: "206px", overflow: "hidden", mixBlendMode: "screen" });
     sheen = h("div", "", sheenBox, { position: "absolute", top: "-30%", height: "160%", width: "26%", background: "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.35), rgba(255,255,255,0))", transform: "rotate(20deg)" });
-    word = new KText(root, "Prism", { x: LOCK.cx + LOCK.size / 2 + 40, y: LOCK.cy + 4, size: 196, weight: 660, tracking: -0.04, mask: true });
+    word = new KText(root, "Nexus", { x: LOCK.cx + LOCK.size / 2 + 40, y: LOCK.cy + 4, size: 196, weight: 660, tracking: -0.04, mask: true });
     word.anim("in", T("wordmark"), "rise", { dur: 0.8, stagger: 0.055 });
     tag = new KText(root, "Download everything, beautifully.", { x: 960, y: 690, size: 64, weight: 640, align: "center", tracking: -0.03 });
     tag.anim("in", T("tagline"), "track", { dur: 1.0, stagger: 0 });
-    oneb = new KText(root, "One beam. Many rays.", { x: 960, y: 780, size: 36, weight: 600, align: "center", tracking: -0.01, gradient: GRAD_PRISM, mask: true, seed: 2 });
+    oneb = new KText(root, "One beam. Many rays.", { x: 960, y: 780, size: 36, weight: 600, align: "center", tracking: -0.01, gradient: GRAD_NEXUS, mask: true, seed: 2 });
     oneb.anim("in", T("oneb"), "rise", { dur: 0.6, stagger: 0.02 });
     cta = h("div", "", root, { position: "absolute", left: "960px", top: "930px", transform: "translateX(-50%)", display: "flex", gap: "26px", alignItems: "center", fontFamily: "JetBrains Mono", fontSize: "22px", letterSpacing: "0.16em", color: "#a3a7b5", whiteSpace: "nowrap", opacity: "0" });
     cta.innerHTML = `<span>WINDOWS</span><span style="width:5px;height:5px;border-radius:50%;background:#6461f2"></span><span>LINUX</span><span style="width:5px;height:5px;border-radius:50%;background:#2fcbe6"></span><span>MACOS</span>`;
@@ -62,10 +62,10 @@ export default {
     }
     // flash at the hand-off
     if (g) glowDot(cx, g.centroid[0], g.centroid[1], 700, "rgba(235,235,255,0.95)", decay(t, tf, 3.5) * (t >= tf ? 1 : 0) + 0.25 * seg(t, tf - 0.8, tf, E.inCubic) * (t < tf ? 1 : 0));
-    // icon: appears exactly on the prism silhouette, then glides into the lockup
+    // icon: appears exactly on the nexus silhouette, then glides into the lockup
     const gF = G[Math.min(323, Math.round((tf - t0) * 60))];
     if (gF) {
-      const [A, B, Cc] = gF.prism;
+      const [A, B, Cc] = gF.nexus;
       const triW = Math.hypot(Cc[0] - B[0], Cc[1] - B[1]);
       const S0 = (triW / ICON_TRI_W) * 0.86;
       const x0 = gF.centroid[0] - ICON_CX * S0, y0 = gF.centroid[1] - ICON_CY * S0;

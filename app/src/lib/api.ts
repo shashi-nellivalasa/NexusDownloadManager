@@ -269,7 +269,7 @@ export const api = {
   startFileDrag: (id: string) => invoke<void>("start_file_drag", { id }),
   /** Shows a file selected in its folder. */
   openPath: (path: string) => invoke<void>("open_path", { path }),
-  /** A newer Prism release, or null when up to date. */
+  /** A newer Nexus release, or null when up to date. */
   checkUpdate: () => invoke<UpdateInfo | null>("check_update"),
   /** Downloads, installs and restarts into the update (progress: `update-progress` events). */
   installUpdate: () => invoke<void>("install_update"),
@@ -277,7 +277,7 @@ export const api = {
   extensionFolder: (firefox: boolean) => invoke<string | null>("extension_folder", { firefox }),
   /** Starts (or focuses) the browser. It can't be sent to `chrome://extensions` directly. */
   openBrowser: (browser: string) => invoke<void>("open_browser", { browser }),
-  /** Prism's Chrome Web Store page in that browser (the default browser if it can't start). */
+  /** Nexus's Chrome Web Store page in that browser (the default browser if it can't start). */
   openExtensionStore: (browser: string) => invoke<void>("open_extension_store", { browser }),
   /** Linux: a sound through the system's player (see NATIVE_SOUNDS). */
   /** Extract a finished ZIP into a folder beside it and open that folder (#56). */
@@ -390,7 +390,7 @@ export interface IntegrationStatus {
   appVersion?: string;
 }
 
-/** One entry of the quality picker (`prism_video::Choice`, camelCase). Echo it back unchanged in confirmVideo. */
+/** One entry of the quality picker (`nexus_video::Choice`, camelCase). Echo it back unchanged in confirmVideo. */
 export interface VideoChoice {
   id: string;
   kind: "video" | "audio";
@@ -461,10 +461,10 @@ export interface PlaylistInfo {
   entries: PlaylistEntry[];
 }
 
-/** Raw `prism_video::Probe` (internally tagged by `kind`). */
+/** Raw `nexus_video::Probe` (internally tagged by `kind`). */
 export type VideoProbe = VideoInfo | PlaylistInfo;
 
-/** Partial `prism_video::OutputOptions`; missing fields use the video settings. */
+/** Partial `nexus_video::OutputOptions`; missing fields use the video settings. */
 export interface VideoOutputOptions {
   container?: "mp4" | "mkv" | "webm";
   audioFormat?: "mp3" | "m4a" | "opus" | "flac" | "wav";
