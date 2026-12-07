@@ -9,6 +9,7 @@ import { api, onCoreEvent, type PlaylistEntry, type VideoChoice, type VideoProbe
 import { formatBytes, formatClock, hostOf } from "../lib/format";
 import { noSubtitlesFor, splitLangs } from "../lib/subtitles";
 import { t, tk } from "../lib/i18n";
+import { IS_MOBILE } from "../lib/platform";
 import { useApp } from "../lib/store";
 import { displayName } from "../lib/present";
 import type { SniffedStream, StartMode, VideoCapture, VideoSection } from "../lib/types";
@@ -485,20 +486,20 @@ export default function VideoWindow({ id }: { id: string }) {
         </button>
         <span className="spacer" />
         <div className="split">
-          <button type="button" className="btn" disabled={!picked || busy} onClick={() => confirm({ type: "later" })}>
+          <button type="button" className="btn" disabled={!picked || busy || (IS_MOBILE && !probe)} onClick={() => confirm({ type: "later" })}>
             {t("Later")}
           </button>
           <button
             type="button"
             className="btn"
             aria-label={t("Add to queue")}
-            disabled={!picked || busy}
+            disabled={!picked || busy || (IS_MOBILE && !probe)}
             onClick={(e) => openMenuAt(e.currentTarget, [{ heading: t("Add to queue") }, ...useApp.getState().queues.map((q) => ({ label: displayName(q.name), icon: "queue" as const, onSelect: () => void confirm({ type: "queue", queueId: q.id }) }))])}
           >
             <Icon name="chevron-down" size={13} strokeWidth={2.2} />
           </button>
         </div>
-        <button type="button" className="btn btn--primary" disabled={!picked || busy || (probe?.kind === "playlist" && !entries.size)} onClick={() => confirm({ type: "now" })}>
+        <button type="button" className="btn btn--primary" disabled={!picked || busy || (IS_MOBILE && !probe) || (probe?.kind === "playlist" && !entries.size)} onClick={() => confirm({ type: "now" })}>
           <Icon name="download" size={15} />
           {probe?.kind === "playlist"
             ? format === "mp3"

@@ -153,10 +153,21 @@ impl Core {
         let db = Db::open(&opts.data_dir.join("nexus.db")).context("open database")?;
         restrict_permissions(&opts.data_dir);
 
-        let settings: Settings = db
+        #[allow(unused_mut)]
+        let mut settings: Settings = db
             .get_setting("settings")?
             .and_then(|s| serde_json::from_str(&s).ok())
             .unwrap_or_default();
+        #[cfg(target_os = "android")]
+        if !paths::is_dir_writable(&settings.downloads.default_dir) {
+            let fallback = paths::default_download_dir();
+            tracing::warn!(
+                old = %settings.downloads.default_dir.display(),
+                fallback = %fallback.display(),
+                "saved download directory is not writable on Android; switching to fallback"
+            );
+            settings.downloads.default_dir = fallback;
+        }
 
         let mut categories = db.categories()?;
         if categories.is_empty() {

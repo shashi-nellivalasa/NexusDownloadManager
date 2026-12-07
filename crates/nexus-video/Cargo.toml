@@ -29,6 +29,9 @@ tempfile = { workspace = true }
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading"] }
 
+[target.'cfg(target_os = "android")'.dependencies]
+webpki-root-certs = "1"
+
 [dev-dependencies]
 # Encoder only for building test archives.
 lzma-rust2 = { version = "0.22", default-features = false, features = ["std", "xz", "encoder"] }

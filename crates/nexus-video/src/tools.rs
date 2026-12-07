@@ -544,6 +544,20 @@ fn build_http_client(
         .https_only(https_only)
         .connect_timeout(Duration::from_secs(20))
         .read_timeout(Duration::from_secs(60));
+    #[cfg(target_os = "android")]
+    {
+        static CERTS: std::sync::OnceLock<Vec<reqwest::Certificate>> = std::sync::OnceLock::new();
+        let certs = CERTS.get_or_init(|| {
+            webpki_root_certs::TLS_SERVER_ROOT_CERTS
+                .iter()
+                .filter_map(|c| reqwest::Certificate::from_der(c.as_ref()).ok())
+                .collect()
+        });
+        b = b.tls_certs_only(certs.iter().cloned());
+        if opts.proxy.is_none() {
+            b = b.no_proxy();
+        }
+    }
     if !follow_redirects {
         b = b.redirect(reqwest::redirect::Policy::none());
     }
@@ -915,6 +929,11 @@ impl YtDlpRelease {
 }
 
 pub(crate) async fn ytdlp_latest(http: &Http, channel: UpdateChannel) -> Result<YtDlpRelease> {
+    if ytdlp_unpacked_asset().is_none() && ytdlp_asset().is_none() {
+        return Err(VideoError::Unsupported(
+            "no yt-dlp build for this platform".into(),
+        ));
+    }
     let repo = ytdlp_repo(channel);
     let tag = http.latest_tag(repo).await?;
     let sums = parse_checksums(&http.text(&release_url(repo, &tag, "SHA2-256SUMS")).await?);

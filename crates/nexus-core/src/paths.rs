@@ -56,6 +56,26 @@ pub fn tools_dir() -> PathBuf {
     data_dir().join("tools")
 }
 
+/// Returns `true` when `dir` exists (or can be created) and accepts file creation.
+pub fn is_dir_writable(dir: &std::path::Path) -> bool {
+    if std::fs::create_dir_all(dir).is_err() {
+        return false;
+    }
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.subsec_nanos());
+    let probe = dir.join(format!(".nexus-write-probe-{}-{nanos}", std::process::id()));
+    let ok = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&probe)
+        .is_ok();
+    if ok {
+        let _ = std::fs::remove_file(&probe);
+    }
+    ok
+}
+
 /// Default folder for finished downloads (`~/Downloads/Nexus` style is avoided:
 /// IDM users expect category sub-folders directly under Downloads).
 pub fn default_download_dir() -> PathBuf {
@@ -64,7 +84,7 @@ pub fn default_download_dir() -> PathBuf {
     }
     if cfg!(target_os = "android") {
         let public = PathBuf::from("/storage/emulated/0/Download");
-        if public.is_dir() {
+        if is_dir_writable(&public) {
             return public;
         }
     }

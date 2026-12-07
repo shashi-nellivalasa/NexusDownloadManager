@@ -62,6 +62,22 @@ pub fn expand_batch_pattern(pattern: &str) -> Result<Vec<String>, BatchError> {
     Ok(out)
 }
 
+/// Formats a `tokio::task::JoinError` from a panicked or cancelled worker task.
+pub fn join_error_message(err: tokio::task::JoinError) -> String {
+    match err.try_into_panic() {
+        Ok(payload) => {
+            if let Some(msg) = payload.downcast_ref::<&str>() {
+                format!("download task panicked: {msg}")
+            } else if let Some(msg) = payload.downcast_ref::<String>() {
+                format!("download task panicked: {msg}")
+            } else {
+                "download task panicked".into()
+            }
+        }
+        Err(e) => format!("download task ended unexpectedly: {e}"),
+    }
+}
+
 fn parse(pattern: &str) -> Result<Vec<Part>, BatchError> {
     let mut parts = Vec::new();
     let mut lit = String::new();

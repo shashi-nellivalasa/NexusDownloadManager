@@ -267,17 +267,12 @@ pub async fn crawl(
     } else {
         &config.user_agent
     };
-    let client = match reqwest::Client::builder()
-        .user_agent(ua)
-        .cookie_store(true)
-        .timeout(Duration::from_secs(30))
-        .build()
-    {
+    let client = match build_grabber_client(ua, true, Duration::from_secs(30)) {
         Ok(c) => c,
-        Err(e) => {
+        Err(error) => {
             send(GrabberEvent::PageError {
                 url: start.to_string(),
-                error: e.to_string(),
+                error,
             });
             send(GrabberEvent::Finished {
                 pages: 0,
@@ -473,6 +468,21 @@ pub async fn crawl(
     });
 }
 
+fn build_grabber_client(
+    user_agent: &str,
+    cookie_store: bool,
+    timeout: Duration,
+) -> Result<reqwest::Client, String> {
+    let mut builder = reqwest::Client::builder()
+        .user_agent(user_agent)
+        .timeout(timeout);
+    if cookie_store {
+        builder = builder.cookie_store(true);
+    }
+    let builder = nexus_engine::configure_reqwest(builder).map_err(|e| e.to_string())?;
+    builder.build().map_err(|e| e.to_string())
+}
+
 /// Fill in sizes/MIME types of found files with HEAD requests (bounded concurrency).
 ///
 /// `start` scopes the cookie: files on other hosts (`files_any_host`) get a plain HEAD.
@@ -487,11 +497,7 @@ pub async fn fetch_sizes(
     } else {
         user_agent
     };
-    let Ok(client) = reqwest::Client::builder()
-        .user_agent(ua)
-        .timeout(Duration::from_secs(15))
-        .build()
-    else {
+    let Ok(client) = build_grabber_client(ua, false, Duration::from_secs(15)) else {
         return files;
     };
     use futures_util::StreamExt;

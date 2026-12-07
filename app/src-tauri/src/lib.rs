@@ -201,13 +201,17 @@ pub fn run() {
                     unsafe { std::env::set_var(nexus_core::paths::DATA_DIR_ENV, &dir) };
                 }
                 if std::env::var_os(nexus_core::paths::DOWNLOAD_DIR_ENV).is_none() {
-                    let public_dl = std::path::PathBuf::from("/storage/emulated/0/Download");
-                    let chosen = if public_dl.is_dir() {
-                        Some(public_dl)
-                    } else {
-                        app.path().download_dir().ok()
-                    };
-                    if let Some(dl) = chosen {
+                    let candidates = [
+                        Some(std::path::PathBuf::from("/storage/emulated/0/Download")),
+                        app.path().download_dir().ok(),
+                        app.path().app_data_dir().ok().map(|d| d.join("Downloads")),
+                    ];
+                    if let Some(dl) = candidates
+                        .into_iter()
+                        .flatten()
+                        .find(|dir| nexus_core::paths::is_dir_writable(dir))
+                    {
+                        // SAFETY: single-threaded during Tauri setup before spawning Core workers.
                         unsafe { std::env::set_var(nexus_core::paths::DOWNLOAD_DIR_ENV, &dl) };
                     }
                 }

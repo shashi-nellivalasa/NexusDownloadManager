@@ -700,7 +700,9 @@ fn spawn_engine(core: &Core, item: &DownloadItem, media: bool) -> Result<Job> {
     // Outcome reporter.
     let core3 = core.clone();
     let id = item.id.clone();
-    tokio::spawn(async move {
+    let core_watch = core.clone();
+    let id_watch = item.id.clone();
+    let task = tokio::spawn(async move {
         let result = handle.wait().await;
         // Learn the real file name (Content-Disposition) before reporting.
         if let Some(name) = handle.snapshot().file_name {
@@ -730,7 +732,25 @@ fn spawn_engine(core: &Core, item: &DownloadItem, media: bool) -> Result<Job> {
         };
         let _ = core3.0.outcomes.send(JobOutcome { id, result });
     });
+    monitor_job_outcome(core_watch, id_watch, task);
     Ok(Job::Engine(job))
+}
+
+fn monitor_job_outcome(core: Core, id: String, task: tokio::task::JoinHandle<()>) {
+    tokio::spawn(async move {
+        if let Err(err) = task.await {
+            let error = nexus_engine::util::join_error_message(err);
+            tracing::error!(id = %id, "{error}");
+            let _ = core.0.outcomes.send(JobOutcome {
+                id,
+                result: JobResult::Failed {
+                    error,
+                    resume: None,
+                    resumable: None,
+                },
+            });
+        }
+    });
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -777,7 +797,9 @@ impl VideoJob {
         let core = core.clone();
         let item = item.clone();
         let j = job.clone();
-        tokio::spawn(async move {
+        let core_watch = core.clone();
+        let id_watch = item.id.clone();
+        let task = tokio::spawn(async move {
             let result = j.run(&core, &item).await;
             let stop = *j.stop.lock();
             let resume = j.resume_json();
@@ -801,6 +823,7 @@ impl VideoJob {
                 result,
             });
         });
+        monitor_job_outcome(core_watch, id_watch, task);
         Job::Video(job)
     }
 
@@ -1573,7 +1596,9 @@ impl TorrentJob {
         let j = job.clone();
         let core = core.clone();
         let item = item.clone();
-        tokio::spawn(async move {
+        let core_watch = core.clone();
+        let id_watch = item.id.clone();
+        let task = tokio::spawn(async move {
             let result = j.run(&core, &item).await;
             let result = match result {
                 Ok(Some((path, size))) => JobResult::Completed { path, size },
@@ -1589,6 +1614,7 @@ impl TorrentJob {
                 result,
             });
         });
+        monitor_job_outcome(core_watch, id_watch, task);
         Job::Torrent(job)
     }
 

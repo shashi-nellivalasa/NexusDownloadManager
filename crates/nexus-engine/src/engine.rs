@@ -222,7 +222,8 @@ impl Engine {
             shared: job.clone(),
         };
         let engine = self.inner.clone();
-        tokio::spawn(async move {
+        let job_watch = job.clone();
+        let task = tokio::spawn(async move {
             let (result, state) = match scheme.as_str() {
                 "http" | "https" => {
                     http::download::run(engine, job.clone(), req, resume, extra_limiters, cmd_rx)
@@ -240,6 +241,7 @@ impl Engine {
             };
             job.finish(result, state);
         });
+        monitor_job_task(task, job_watch);
         handle
     }
 
@@ -255,7 +257,8 @@ impl Engine {
             shared: job.clone(),
         };
         let engine = self.inner.clone();
-        tokio::spawn(async move {
+        let job_watch = job.clone();
+        let task = tokio::spawn(async move {
             let (result, state) = if matches!(req.url.scheme(), "http" | "https") {
                 media::run(engine, job.clone(), req, resume, extra_limiters, cmd_rx).await
             } else {
@@ -268,6 +271,17 @@ impl Engine {
             };
             job.finish(result, state);
         });
+        monitor_job_task(task, job_watch);
         handle
     }
+}
+
+fn monitor_job_task(task: tokio::task::JoinHandle<()>, job: Arc<JobShared>) {
+    tokio::spawn(async move {
+        if let Err(err) = task.await {
+            let msg = crate::util::join_error_message(err);
+            tracing::error!("{msg}");
+            job.finish(Err(EngineError::internal(msg)), None);
+        }
+    });
 }

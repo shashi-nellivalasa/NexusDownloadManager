@@ -253,9 +253,14 @@ impl VideoService {
         &self,
         progress: impl Fn(ToolProgress) + Send + Sync,
     ) -> Result<ToolStatus> {
-        let _guard = self.inner.install_lock.lock().await;
         let o = self.options();
         let d = self.inner.tools_dir.clone();
+        if cfg!(target_os = "android") && tools::resolve(Tool::YtDlp, &d, &o).0.is_none() {
+            return Err(VideoError::Unsupported(
+                "Video-site downloads (such as YouTube) require desktop yt-dlp/ffmpeg and are not supported on Android yet. Direct HTTP/HTTPS, HLS/DASH, and Torrent links work normally.".into(),
+            ));
+        }
+        let _guard = self.inner.install_lock.lock().await;
         let http = self.http()?;
         let mut errors = Vec::new();
 

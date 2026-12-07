@@ -2,9 +2,8 @@
 
 import { api, inTauri } from "./api";
 import { demoHost } from "./demoHost";
+import { IS_MOBILE } from "./platform";
 import { useUi } from "./ui";
-
-const isMobile = typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
 async function current() {
   if (!inTauri) return null;
@@ -14,7 +13,7 @@ async function current() {
 
 export const win = {
   show: async () => {
-    if (isMobile) return;
+    if (IS_MOBILE) return;
     const w = await current();
     if (w) {
       await w.show().catch(() => {});
@@ -29,17 +28,17 @@ export const win = {
       return;
     }
     demoHost()?.close(window);
-    if (isMobile) return;
+    if (IS_MOBILE) return;
     const w = await current();
     if (!w) return;
     if (w.label === "main") await w.close();
     else await api.disposeWindow().catch(() => w.destroy());
   },
-  minimize: async () => (isMobile ? undefined : (await current())?.minimize().catch(() => {})),
-  toggleMaximize: async () => (isMobile ? undefined : (await current())?.toggleMaximize().catch(() => {})),
-  isMaximized: async () => (isMobile ? false : ((await (await current())?.isMaximized().catch(() => false)) ?? false)),
-  onResized: async (cb: () => void) => (isMobile ? undefined : (await current())?.onResized(cb).catch(() => undefined)),
-  setAlwaysOnTop: async (on: boolean) => (isMobile ? undefined : (await current())?.setAlwaysOnTop(on).catch(() => {})),
+  minimize: async () => (IS_MOBILE ? undefined : (await current())?.minimize().catch(() => {})),
+  toggleMaximize: async () => (IS_MOBILE ? undefined : (await current())?.toggleMaximize().catch(() => {})),
+  isMaximized: async () => (IS_MOBILE ? false : ((await (await current())?.isMaximized().catch(() => false)) ?? false)),
+  onResized: async (cb: () => void) => (IS_MOBILE ? undefined : (await current())?.onResized(cb).catch(() => undefined)),
+  setAlwaysOnTop: async (on: boolean) => (IS_MOBILE ? undefined : (await current())?.setAlwaysOnTop(on).catch(() => {})),
 };
 
 /** Folder picker (plugin-dialog). Returns null when cancelled or outside Tauri. */
@@ -67,7 +66,7 @@ export async function pickSavePath(defaultPath: string, filters: { name: string;
 // for navigator.clipboard.readText().
 export async function copyText(text: string) {
   try {
-    if (inTauri && !isMobile) {
+    if (inTauri && !IS_MOBILE) {
       const { invoke } = await import("@tauri-apps/api/core");
       await invoke("clipboard_write", { text });
     } else {
@@ -81,7 +80,7 @@ export async function copyText(text: string) {
 
 export async function readClipboardText(): Promise<string> {
   try {
-    if (inTauri && !isMobile) {
+    if (inTauri && !IS_MOBILE) {
       const { invoke } = await import("@tauri-apps/api/core");
       return await invoke<string>("clipboard_read");
     }

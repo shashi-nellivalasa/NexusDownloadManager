@@ -12,17 +12,57 @@ use crate::request::{HttpPreference, ProxyConfig};
 pub(crate) const MAX_REDIRECTS: usize = 10;
 
 /// Builds the base rustls configuration: aws-lc-rs provider + the OS trust store
-/// (rustls-platform-verifier). Cloning it shares the TLS session cache, so workers of the same
-/// download resume TLS sessions instead of doing full handshakes.
+/// (rustls-platform-verifier on desktop; bundled webpki root CAs on Android so we do not require
+/// Android JNI verifier setup and Gradle Maven artifacts). Cloning it shares the TLS session cache,
+/// so workers of the same download resume TLS sessions instead of doing full handshakes.
 pub(crate) fn base_tls_config() -> Result<rustls::ClientConfig, String> {
-    use rustls_platform_verifier::BuilderVerifierExt;
-    let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
-    rustls::ClientConfig::builder_with_provider(provider)
-        .with_safe_default_protocol_versions()
-        .map_err(|e| e.to_string())?
-        .with_platform_verifier()
-        .map_err(|e| e.to_string())
-        .map(|b| b.with_no_client_auth())
+    #[cfg(target_os = "android")]
+    {
+        static ANDROID_TLS: std::sync::OnceLock<Result<rustls::ClientConfig, String>> =
+            std::sync::OnceLock::new();
+        ANDROID_TLS
+            .get_or_init(|| {
+                let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+                let builder = rustls::ClientConfig::builder_with_provider(provider)
+                    .with_safe_default_protocol_versions()
+                    .map_err(|e| e.to_string())?;
+                let mut roots = rustls::RootCertStore::empty();
+                let (added, _) = roots.add_parsable_certificates(
+                    webpki_root_certs::TLS_SERVER_ROOT_CERTS.iter().cloned(),
+                );
+                if added == 0 {
+                    return Err("no root CA certificates available".into());
+                }
+                Ok(builder.with_root_certificates(roots).with_no_client_auth())
+            })
+            .clone()
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        use rustls_platform_verifier::BuilderVerifierExt;
+        let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+        rustls::ClientConfig::builder_with_provider(provider)
+            .with_safe_default_protocol_versions()
+            .map_err(|e| e.to_string())?
+            .with_platform_verifier()
+            .map_err(|e| e.to_string())
+            .map(|b| b.with_no_client_auth())
+    }
+}
+
+/// Applies mobile-safe TLS (bundled WebPKI roots on Android) and disables desktop system-proxy
+/// probing on [`reqwest::ClientBuilder`].
+pub fn configure_reqwest(
+    #[allow(unused_mut)] mut b: reqwest::ClientBuilder,
+) -> Result<reqwest::ClientBuilder, EngineError> {
+    #[cfg(target_os = "android")]
+    {
+        let tls = base_tls_config().map_err(|e| EngineError::Network {
+            message: format!("TLS setup failed: {e}"),
+        })?;
+        b = b.tls_backend_preconfigured(tls).no_proxy();
+    }
+    Ok(b)
 }
 
 /// Everything needed to build a client for a download.
@@ -105,7 +145,17 @@ pub(crate) fn build_client(spec: &ClientSpec) -> Result<reqwest::Client, EngineE
     };
     b = match &spec.proxy {
         ProxyConfig::None => b.no_proxy(),
-        ProxyConfig::System => b,
+        ProxyConfig::System => {
+            #[cfg(target_os = "android")]
+            {
+                // Android does not expose a desktop system proxy environment cleanly via reqwest.
+                b.no_proxy()
+            }
+            #[cfg(not(target_os = "android"))]
+            {
+                b
+            }
+        }
         ProxyConfig::Http {
             url,
             username,
